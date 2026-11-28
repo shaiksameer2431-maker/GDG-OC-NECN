@@ -8,72 +8,89 @@ interface BronzeMilestoneIntroProps {
   onPreload?: () => void;
 }
 
-interface LuxuryCaption {
-  text: string;
-  theme: 'pink' | 'cyan' | 'violet' | 'gold' | 'rainbow';
+interface LuxuryScene {
+  lines: string[];
+  theme: 'pink' | 'cyan' | 'violet' | 'gold' | 'white';
   duration: number; // in milliseconds
   isCelebration?: boolean;
 }
 
-// Master Sequence: Exact Captions and Groups Provided by User
-const LUXURY_CAPTIONS: LuxuryCaption[] = [
-  // ### Group 1
-  { text: 'IT WAS NEVER\nAN EASY JOURNEY.', theme: 'pink', duration: 2500 },
-  { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 2500 },
-  { text: 'BUT WE NEVER\nGAVE UP.', theme: 'pink', duration: 2600 },
+// 5 Master Scenes requested by user + Grand Finale (12 - 15 seconds total)
+const LUXURY_SCENES: LuxuryScene[] = [
+  // ### Scene 1
+  {
+    lines: [
+      'IT WAS NEVER AN EASY JOURNEY.',
+      'EVERY CHALLENGE MADE US STRONGER.',
+      'BUT WE NEVER GAVE UP.',
+    ],
+    theme: 'pink',
+    duration: 2700,
+  },
 
-  // ### Group 2
-  { text: 'COUNTLESS LABS.', theme: 'violet', duration: 2200 },
-  { text: 'LATE NIGHTS.', theme: 'violet', duration: 2200 },
-  { text: 'ONE GOAL.', theme: 'cyan', duration: 2200 },
-  { text: 'WE KEPT MOVING\nFORWARD.', theme: 'pink', duration: 2600 },
+  // ### Scene 2
+  {
+    lines: [
+      'COUNTLESS LABS.',
+      'LATE NIGHTS.',
+      'ONE GOAL.',
+      'WE KEPT MOVING FORWARD.',
+    ],
+    theme: 'violet',
+    duration: 2700,
+  },
 
-  // ### Group 3
-  { text: "WE DIDN'T\nDO IT ALONE.", theme: 'cyan', duration: 2400 },
-  { text: 'WE LEARNED\nTOGETHER.', theme: 'cyan', duration: 2400 },
-  { text: 'EVERY EFFORT\nCOUNTED.', theme: 'pink', duration: 2600 },
+  // ### Scene 3
+  {
+    lines: [
+      '438 STUDENTS.',
+      'UNSTOPPABLE DETERMINATION.',
+      'AND FINALLY...',
+    ],
+    theme: 'cyan',
+    duration: 2600,
+  },
 
-  // ### Group 4
-  { text: '438 STUDENTS.', theme: 'cyan', duration: 2400 },
-  { text: 'ONE COMMUNITY.', theme: 'pink', duration: 2400 },
-  { text: 'ONE UNSTOPPABLE\nTEAM.', theme: 'cyan', duration: 2500 },
-  { text: 'AND FINALLY...', theme: 'violet', duration: 2300 },
+  // ### Scene 4 — The Gold Reveal
+  {
+    lines: [
+      'THE WAIT IS OVER.',
+      'WE DID IT!',
+      'WE REACHED GOLD!',
+    ],
+    theme: 'gold',
+    duration: 2800,
+    isCelebration: true,
+  },
 
-  // ### Group 5 — The Gold Reveal
-  { text: 'THE WAIT IS OVER.', theme: 'gold', duration: 2400 },
-  { text: 'WE DID IT!', theme: 'gold', duration: 2400, isCelebration: true },
-  { text: 'WE REACHED\nGOLD!', theme: 'gold', duration: 3400, isCelebration: true },
+  // ### Scene 5 — The Achievements
+  {
+    lines: [
+      '280 ACHIEVERS.',
+      '2,661 SKILL BADGES.',
+    ],
+    theme: 'gold',
+    duration: 2800,
+    isCelebration: true,
+  },
 
-  // ### Group 6 — Achievements
-  { text: '280 ACHIEVERS.', theme: 'gold', duration: 2600 },
-  { text: '2,661\nSKILL BADGES.', theme: 'gold', duration: 2800 },
-
-  // ### Group 7 — Finale
-  { text: 'THIS GOLD BELONGS\nTO EVERYONE.', theme: 'pink', duration: 2600 },
-  { text: 'ONE TEAM.', theme: 'cyan', duration: 2200 },
-  { text: 'ONE COMMUNITY.', theme: 'violet', duration: 2200 },
-  { text: 'ONE GOLDEN\nMILESTONE.', theme: 'gold', duration: 2600 },
-  { text: 'WE MADE IT HAPPEN.', theme: 'rainbow', duration: 3500, isCelebration: true },
-
-  // Final Screen: GDG ON-CAMPUS NECN Grand Reveal
-  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 5000, isCelebration: true },
+  // Grand Finale Scene (exactly matching attached final reference)
+  {
+    lines: [
+      'GDG ON-CAMPUS NECN',
+      'WE MADE IT HAPPEN',
+    ],
+    theme: 'gold',
+    duration: 10000,
+    isCelebration: true,
+  },
 ];
-
-interface LaserPhoton {
-  t: number;
-  speed: number;
-  size: number;
-  color: string;
-  glyph?: string;
-  offset: number;
-}
 
 /**
  * Concentric Multi-Tube Neon Cloud Logo Component
- * Modeled on the concentric neon heart reference
  */
 export const ConcentricNeonCloud: React.FC<{ size?: number; className?: string }> = ({
-  size = 54,
+  size = 64,
   className = '',
 }) => {
   return (
@@ -162,15 +179,13 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   onComplete,
   onPreload,
 }) => {
-  const [captionIndex, setCaptionIndex] = useState<number>(0);
+  const [sceneIndex, setSceneIndex] = useState<number>(0);
   const [isExiting, setIsExiting] = useState<boolean>(false);
 
   const confettiCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const photonCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const partyConfettiRef = useRef<confetti.CreateTypes | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const animFrameRef = useRef<number | null>(null);
 
   const onCompleteRef = useRef(onComplete);
   const onPreloadRef = useRef(onPreload);
@@ -180,14 +195,14 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     onPreloadRef.current = onPreload;
   });
 
-  // Multi-Neon Confetti Palette
-  const multiNeonCelebrationColors = [
-    '#00F0FF', // Electric Cyan
-    '#FF007F', // Hot Magenta
-    '#A855F7', // Neon Violet
-    '#FFD700', // 24K Gold
-    '#00FF88', // Electric Lime
-    '#FFFFFF', // Specular White
+  // Pure Metallic Gold Paper Confetti Palette (Replaces colourful party papers)
+  const goldPaperColors = [
+    '#FFD700', // 24K Pure Gold
+    '#F59E0B', // Rich Amber Gold
+    '#D4AF37', // Metallic Gold Leaf
+    '#FFE57F', // Light Shimmer Gold
+    '#FFF275', // Sparkling Pale Gold
+    '#E6C200', // Vibrant Imperial Gold
   ];
 
   // Initialize Confetti
@@ -204,277 +219,126 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     };
   }, []);
 
-  // Ensure HD video autoplay plays reliably across all browsers
+  // Ensure video autoplay plays reliably across all devices
   useEffect(() => {
     if (videoRef.current) {
-      videoRef.current.play().catch(() => {
-        // Autoplay policy fallback handled cleanly
-      });
+      videoRef.current.play().catch(() => {});
     }
   }, []);
 
-  // -------------------------------------------------------------------------
-  // COHERENT PHOTONICS LASER ANIMATION ENGINE
-  // Renders real streaming photons, fiber-optic laser pulses, and data particles
-  // traveling along the curved trajectory of the Coherent hero graphic
-  // -------------------------------------------------------------------------
-  useEffect(() => {
-    const canvas = photonCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener('resize', handleResize);
-
-    // Quadratic Bezier Curve evaluation for the Coherent photonics arc
-    const getCurvePoint = (t: number, offset: number) => {
-      const p0 = { x: width * 0.04, y: height * 0.08 };
-      const p1 = { x: width * 0.36, y: height * 0.94 };
-      const p2 = { x: width * 0.98, y: height * 0.58 };
-
-      const u = 1 - t;
-      const tt = t * t;
-      const uu = u * u;
-
-      // Base point on quadratic bezier
-      const bx = uu * p0.x + 2 * u * t * p1.x + tt * p2.x;
-      const by = uu * p0.y + 2 * u * t * p1.y + tt * p2.y;
-
-      // Normal vector to create multiple concentric fiber cables
-      const dx = 2 * u * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
-      const dy = 2 * u * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
-      const len = Math.hypot(dx, dy) || 1;
-      const nx = -dy / len;
-      const ny = dx / len;
-
-      return {
-        x: bx + nx * offset,
-        y: by + ny * offset,
-      };
-    };
-
-    // Initialize 48 streaming laser photons
-    const laserColors = ['#00F0FF', '#FF007F', '#A855F7', '#3B82F6', '#FFFFFF'];
-    const photons: LaserPhoton[] = [];
-    for (let i = 0; i < 48; i++) {
-      photons.push({
-        t: Math.random(),
-        speed: 0.0018 + Math.random() * 0.0035,
-        size: 1.5 + Math.random() * 2.8,
-        color: laserColors[Math.floor(Math.random() * laserColors.length)],
-        glyph: i % 7 === 0 ? (Math.random() > 0.5 ? '1' : '0') : undefined,
-        offset: (Math.random() - 0.5) * 55, // Spreads across multiple fiber strands
-      });
-    }
-
-    let isRunning = true;
-    let laserPulseT = 0;
-
-    const render = () => {
-      if (!isRunning) return;
-      ctx.clearRect(0, 0, width, height);
-
-      // 1. Advance & Draw Traveling Soliton Laser Wave Pulse
-      laserPulseT += 0.0045;
-      if (laserPulseT > 1) laserPulseT = 0;
-
-      const pulseHead = getCurvePoint(laserPulseT, 0);
-      const pulseGrad = ctx.createRadialGradient(
-        pulseHead.x,
-        pulseHead.y,
-        0,
-        pulseHead.x,
-        pulseHead.y,
-        width * 0.18
-      );
-      pulseGrad.addColorStop(0, 'rgba(0, 240, 255, 0.45)');
-      pulseGrad.addColorStop(0.35, 'rgba(255, 0, 127, 0.28)');
-      pulseGrad.addColorStop(0.7, 'rgba(168, 85, 247, 0.12)');
-      pulseGrad.addColorStop(1, 'transparent');
-
-      ctx.save();
-      ctx.fillStyle = pulseGrad;
-      ctx.beginPath();
-      ctx.arc(pulseHead.x, pulseHead.y, width * 0.18, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // 2. Advance & Draw Streaming Photons
-      ctx.font = 'bold 11px monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      photons.forEach((p) => {
-        // Advance progress
-        const prevT = p.t;
-        p.t += p.speed;
-        if (p.t > 1) {
-          p.t = 0;
-          p.offset = (Math.random() - 0.5) * 55;
-        }
-
-        const curr = getCurvePoint(p.t, p.offset);
-        const prev = getCurvePoint(Math.max(0, prevT - 0.025), p.offset);
-
-        ctx.save();
-        ctx.strokeStyle = p.color;
-        ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = p.size * 5;
-
-        // Glowing light streak tail
-        ctx.lineWidth = p.size;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(prev.x, prev.y);
-        ctx.lineTo(curr.x, curr.y);
-        ctx.stroke();
-
-        // Spark / Glyph at the head
-        if (p.glyph) {
-          ctx.fillText(p.glyph, curr.x, curr.y);
-        } else {
-          ctx.beginPath();
-          ctx.arc(curr.x, curr.y, p.size * 0.9, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      });
-
-      animFrameRef.current = requestAnimationFrame(render);
-    };
-
-    animFrameRef.current = requestAnimationFrame(render);
-
-    return () => {
-      isRunning = false;
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  // Fire multi-neon confetti on major achievements
-  const fireCelebration = useCallback(() => {
+  // Fire Pure Metallic Gold Paper Effect
+  const fireGoldPaper = useCallback(() => {
     const party = partyConfettiRef.current;
     if (!party) return;
 
+    // Launch rich golden paper burst from left and right
     party({
-      particleCount: 85,
-      angle: 60,
+      particleCount: 65,
       spread: 75,
-      origin: { x: 0.1, y: 0.8 },
-      colors: multiNeonCelebrationColors,
-      scalar: 1.25,
-      startVelocity: 45,
+      origin: { x: 0.12, y: 0.65 },
+      colors: goldPaperColors,
+      shapes: ['square'],
+      scalar: 1.15,
+      drift: 0.2,
       gravity: 0.8,
-      ticks: 260,
-      disableForReducedMotion: true,
+      ticks: 220,
     });
 
     party({
-      particleCount: 85,
-      angle: 120,
+      particleCount: 65,
       spread: 75,
-      origin: { x: 0.9, y: 0.8 },
-      colors: multiNeonCelebrationColors,
-      scalar: 1.25,
-      startVelocity: 45,
+      origin: { x: 0.88, y: 0.65 },
+      colors: goldPaperColors,
+      shapes: ['square'],
+      scalar: 1.15,
+      drift: -0.2,
       gravity: 0.8,
-      ticks: 260,
-      disableForReducedMotion: true,
+      ticks: 220,
     });
-
-    setTimeout(() => {
-      party({
-        particleCount: 115,
-        spread: 120,
-        origin: { x: 0.5, y: 0.35 },
-        colors: multiNeonCelebrationColors,
-        scalar: 1.35,
-        startVelocity: 38,
-        gravity: 0.72,
-        ticks: 280,
-        disableForReducedMotion: true,
-      });
-    }, 280);
   }, []);
 
-  // Advance to next caption
-  const advanceNext = useCallback(() => {
-    if (captionIndex < LUXURY_CAPTIONS.length - 1) {
-      const nextIdx = captionIndex + 1;
-      setCaptionIndex(nextIdx);
-
-      // Preload dashboard data before final screens
-      if (nextIdx >= 14) {
-        onPreloadRef.current?.();
-      }
-
-      // Trigger celebratory confetti when reaching major gold moments
-      if (LUXURY_CAPTIONS[nextIdx]?.isCelebration) {
-        fireCelebration();
-      }
-    } else {
-      // Final exit
-      onPreloadRef.current?.();
-      setIsExiting(true);
-      setTimeout(() => {
-        onCompleteRef.current?.();
-      }, 900);
-    }
-  }, [captionIndex, fireCelebration]);
-
-  // Attractive cinematic timing
+  // Continuous Gentle Gold Paper Falling for Grand Finale
   useEffect(() => {
-    if (timerRef.current) clearTimeout(timerRef.current);
+    const isFinalScreen = sceneIndex === LUXURY_SCENES.length - 1;
+    if (!isFinalScreen) return;
 
-    const currentItem = LUXURY_CAPTIONS[captionIndex];
-    if (!currentItem) return;
+    fireGoldPaper();
 
-    timerRef.current = setTimeout(advanceNext, currentItem.duration);
+    const interval = setInterval(() => {
+      const party = partyConfettiRef.current;
+      if (!party) return;
+      party({
+        particleCount: 22,
+        spread: 100,
+        origin: { x: Math.random() * 0.8 + 0.1, y: -0.05 },
+        colors: goldPaperColors,
+        shapes: ['square'],
+        scalar: 1.1,
+        gravity: 0.7,
+        ticks: 250,
+      });
+    }, 900);
+
+    return () => clearInterval(interval);
+  }, [sceneIndex, fireGoldPaper]);
+
+  // Advance to next scene or trigger final exit
+  const advanceNext = useCallback(() => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+
+    if (sceneIndex < LUXURY_SCENES.length - 1) {
+      setSceneIndex((prev) => prev + 1);
+    }
+  }, [sceneIndex]);
+
+  // Handle scene timer transitions (~12-14 seconds total to grand finale)
+  useEffect(() => {
+    if (sceneIndex >= LUXURY_SCENES.length - 1) return;
+
+    const currentScene = LUXURY_SCENES[sceneIndex];
+
+    if (currentScene.isCelebration) {
+      fireGoldPaper();
+    }
+
+    timerRef.current = setTimeout(() => {
+      advanceNext();
+    }, currentScene.duration);
 
     return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
     };
-  }, [captionIndex, advanceNext]);
+  }, [sceneIndex, advanceNext, fireGoldPaper]);
 
-  // Complete immediately on final button click
-  const handleComplete = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation();
-      onPreloadRef.current?.();
-      setIsExiting(true);
-      setTimeout(() => {
-        onCompleteRef.current?.();
-      }, 350);
-    },
-    []
-  );
+  const handleComplete = () => {
+    setIsExiting(true);
+    setTimeout(() => {
+      if (onCompleteRef.current) {
+        onCompleteRef.current();
+      }
+    }, 700);
+  };
 
-  const currentItem = LUXURY_CAPTIONS[captionIndex];
-  const isFinalScreen = captionIndex === LUXURY_CAPTIONS.length - 1;
+  const currentScene = LUXURY_SCENES[sceneIndex] || LUXURY_SCENES[0];
+  const isFinalScreen = sceneIndex === LUXURY_SCENES.length - 1;
 
-  // Map theme to neon tube style
-  const getTubeClass = (theme: LuxuryCaption['theme']): string => {
+  // Resolve CSS class for neon tube color
+  const getTubeClass = (theme: string) => {
     switch (theme) {
-      case 'pink':
-        return 'bmi-tube-pink';
       case 'cyan':
         return 'bmi-tube-cyan';
       case 'violet':
         return 'bmi-tube-violet';
       case 'gold':
         return 'bmi-tube-gold';
-      case 'rainbow':
-        return 'bmi-tube-rainbow';
+      case 'white':
+        return 'bmi-tube-white';
       default:
         return 'bmi-tube-pink';
     }
@@ -486,7 +350,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Google Cloud Gold Milestone Celebration"
-      onClick={advanceNext} // Click anywhere to step forward
+      onClick={!isFinalScreen ? advanceNext : undefined}
     >
       {/* 1. Official Coherent Photonics HD Video Loop */}
       <video
@@ -502,67 +366,75 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         <source src="/coherent-bg.mp4" type="video/mp4" />
       </video>
 
-      {/* 2. Living Animated Coherent Photonics Video Layer (Fallback & ambient drift) */}
+      {/* 2. Living Animated Background Motion Layer (Active Fluid Breathing & Shimmer) */}
       <div className="bmi-bg-animated-layer" aria-hidden="true" />
 
-      {/* 3. Optical Laser Vignette */}
+      {/* 3. Optical Laser Vignette for High Contrast & Text Legibility */}
       <div className="bmi-ambient-wall" aria-hidden="true" />
 
-      {/* 4. Real 60FPS Streaming Photonics Laser & Data Pulse Canvas */}
-      <canvas ref={photonCanvasRef} className="bmi-photon-canvas" aria-hidden="true" />
-
-      {/* 5. Confetti Canvas */}
+      {/* 4. Metallic Gold Paper Canvas (No rainbow party paper, strictly gold paper) */}
       <canvas ref={confettiCanvasRef} className="bmi-confetti-canvas" aria-hidden="true" />
 
       {/* 5. Pure Full-Screen Center Stage */}
       <main className="bmi-fullscreen-stage">
         <div
-          key={captionIndex}
-          className="bmi-caption-ignition w-full flex flex-col items-center justify-center"
+          key={sceneIndex}
+          className="bmi-caption-ignition w-full flex flex-col items-center justify-center text-center px-4"
         >
           {isFinalScreen ? (
-            /* Grand Finale Reveal: GDG ON-CAMPUS NECN */
-            <div className="w-full flex flex-col items-center justify-center space-y-5 sm:space-y-7">
+            /* Grand Finale Scene: Exactly matches user's attached final reference (media_1795868775084_cf2d67c2.jpg) */
+            <div className="w-full flex flex-col items-center justify-center space-y-4 sm:space-y-6">
+              {/* Top Google Cloud Neon Logo */}
               <div className="mb-2 animate-pulse">
-                <ConcentricNeonCloud size={115} />
+                <ConcentricNeonCloud size={105} />
               </div>
 
-              <h2 className="bmi-luxury-neon-text bmi-tube-cyan text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black">
-                GDG ON-CAMPUS NECN
-              </h2>
+              {/* GDG ON-CAMPUS NECN (Cyan Neon Tube) */}
+              <h1 className="bmi-luxury-neon-text bmi-tube-cyan text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-wider uppercase leading-tight">
+                GDG ON-CAMPUS<br />NECN
+              </h1>
 
-              <p className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.25em] text-purple-300/90 text-shadow-[0_0_10px_#A855F7]">
+              {/* Tagline dots */}
+              <p className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.25em] text-purple-200/90 text-shadow-[0_0_12px_#A855F7] px-4">
                 • ONE TEAM • ONE COMMUNITY • ONE GOLDEN MILESTONE •
               </p>
 
-              <h1 className="bmi-luxury-neon-text bmi-tube-rainbow text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black">
+              {/* WE MADE IT HAPPEN (White / Hot Glow Tube) */}
+              <h2 className="bmi-luxury-neon-text bmi-tube-white text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-wide uppercase leading-tight">
                 WE MADE IT HAPPEN
-              </h1>
+              </h2>
 
-              <div className="mt-8 pt-3">
+              {/* Enter Button with Cyan to Magenta Gradient */}
+              <div className="mt-8 pt-4">
                 <button onClick={handleComplete} className="bmi-enter-btn">
-                  <span>Enter Chapter Leaderboard & Dashboard</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>ENTER CHAPTER LEADERBOARD &amp; DASHBOARD</span>
+                  <ArrowRight className="w-4 h-4 ml-2" />
                 </button>
               </div>
             </div>
           ) : (
-            /* Standard and Climax Captions (100% Full-Screen Centered Neon Text) */
-            <h1 className="w-full max-w-5xl text-center">
-              {currentItem.text.split('\n').map((line, idx) => (
-                <span
-                  key={idx}
-                  className={`bmi-luxury-neon-text ${getTubeClass(currentItem.theme)}`}
-                >
-                  {line}
-                </span>
-              ))}
-            </h1>
+            /* Scene Captions (Lines rendered cleanly with authentic hollow neon tube) */
+            <div className="flex flex-col items-center justify-center space-y-3 sm:space-y-5 max-w-4xl">
+              {currentScene.lines.map((line, idx) => {
+                // For Gold scene (e.g. 2,661 / SKILL BADGES), size appropriately
+                const isBigNumber = line.includes('2,661') || line.includes('438') || line.includes('280') || line === 'WE REACHED GOLD!';
+                return (
+                  <div
+                    key={idx}
+                    className={`bmi-luxury-neon-text ${getTubeClass(currentScene.theme)} ${
+                      isBigNumber
+                        ? 'text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black'
+                        : 'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold'
+                    } uppercase tracking-wider leading-tight`}
+                  >
+                    {line}
+                  </div>
+                );
+              })}
+            </div>
           )}
         </div>
       </main>
     </div>
   );
 };
-
-export default BronzeMilestoneIntro;
