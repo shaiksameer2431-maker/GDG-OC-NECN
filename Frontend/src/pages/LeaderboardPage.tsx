@@ -168,7 +168,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           onClick={() => setEyeStudent(null)}
         >
           <div
-            className="relative w-full max-w-sm sm:max-w-md max-h-[85vh] overflow-y-auto rounded-3xl bg-[#F0F4F9] shadow-[16px_16px_36px_#CAD7E8,-16px_-16px_36px_#FFFFFF] border border-white/95 p-5 space-y-4 animate-in zoom-in-95 duration-200"
+            className="relative w-full max-w-sm sm:max-w-md max-h-[85vh] overflow-y-auto rounded-3xl bg-[#FAF6EC] shadow-[16px_16px_36px_#E8DEC7,-16px_-16px_36px_#FFFDF7] border border-amber-300/40 p-5 space-y-4 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -200,6 +200,26 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                 <X className="w-5 h-5" />
               </button>
             </div>
+
+            {/* Official Gold Medalist Badge (5+ Skill Badges) */}
+            {eyeStudent.skillBadgeCount >= 5 && (
+              <div className="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-400/25 to-amber-500/10 border border-amber-400/60 shadow-xs">
+                <img
+                  src="/gdg-gold-medal.png"
+                  alt="Official Gold Medal"
+                  className="w-11 h-11 object-contain shrink-0 drop-shadow-[0_4px_8px_rgba(217,119,6,0.35)]"
+                />
+                <div>
+                  <div className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-amber-900 bg-amber-500/20 px-2 py-0.5 rounded-full">
+                    <Sparkles className="w-3 h-3 text-amber-600" />
+                    <span>Official GDG Gold Medalist</span>
+                  </div>
+                  <p className="text-xs font-extrabold text-slate-900 mt-0.5">
+                    Verified {eyeStudent.skillBadgeCount} Skill Badges
+                  </p>
+                </div>
+              </div>
+            )}
 
             {/* Quick Metrics Grid (Neomorphic Inset Styling) */}
             <div className="grid grid-cols-2 gap-2.5">
@@ -310,7 +330,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           onClick={() => setShowTieBreakRules(false)}
         >
           <div 
-            className="relative max-w-lg w-full rounded-3xl bg-[#F0F4F9] shadow-[16px_16px_36px_#CAD7E8,-16px_-16px_36px_#FFFFFF] border border-white/95 p-5 sm:p-6 space-y-4 max-h-[88vh] overflow-y-auto"
+            className="relative max-w-lg w-full rounded-3xl bg-[#FAF6EC] shadow-[16px_16px_36px_#E8DEC7,-16px_-16px_36px_#FFFDF7] border border-amber-300/40 p-5 sm:p-6 space-y-4 max-h-[88vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between">
@@ -378,7 +398,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
       )}
 
       {/* FILTER & SEARCH DOCK (NEOMORPHIC INSET & TACTILE PILLS) */}
-      <div className="p-3.5 sm:p-5 rounded-2xl bg-[#F0F4F9] shadow-[8px_8px_20px_#D0DCED,-8px_-8px_20px_#FFFFFF] border border-white/90 space-y-3 sm:space-y-4">
+      <div className="p-3.5 sm:p-5 rounded-2xl bg-[#FAF6EC] shadow-[8px_8px_20px_#E8DEC7,-8px_-8px_20px_#FFFDF7] border border-amber-300/40 space-y-3 sm:space-y-4">
         {/* Search row */}
         <div className="relative">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -519,7 +539,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           Every single eye icon is in a 100% disciplined straight vertical column!
           Zero jagged layout. Zero scroll stops in middle.
           ========================================================================= */}
-      <div className="md:hidden rounded-2xl bg-[#F0F4F9] shadow-[8px_8px_20px_#D0DCED,-8px_-8px_20px_#FFFFFF] border border-white/90 overflow-hidden">
+      <div className="md:hidden rounded-2xl bg-[#FAF6EC] shadow-[8px_8px_20px_#E8DEC7,-8px_-8px_20px_#FFFDF7] border border-amber-300/40 overflow-hidden">
         {/* Mobile Header Bar */}
         <div className="px-3.5 py-2.5 bg-[#E9F0F8] border-b border-slate-200/80 flex items-center justify-between text-[11px] text-slate-700 font-bold">
           <span className="flex items-center gap-1.5">
@@ -589,6 +609,14 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                       >
                         {student.fullName}
                       </span>
+                      {student.skillBadgeCount >= 5 && (
+                        <img
+                          src="/gdg-gold-medal.png"
+                          alt="Gold Medalist"
+                          className="w-3.5 h-3.5 object-contain shrink-0 inline"
+                          title="Official Gold Medalist (5+ Skill Badges)"
+                        />
+                      )}
                     </div>
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <span className="text-[10px] font-mono text-slate-400 truncate">
@@ -636,7 +664,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           DESKTOP TABLE VIEW
           Standard 6-column comprehensive table for windows / laptops / desktops
           ========================================================================= */}
-      <div className="hidden md:block rounded-2xl sm:rounded-3xl bg-[#F0F4F9] shadow-[10px_10px_26px_#D0DCED,-10px_-10px_26px_#FFFFFF] border border-white/90 overflow-hidden">
+      <div className="hidden md:block rounded-2xl sm:rounded-3xl bg-[#FAF6EC] shadow-[10px_10px_26px_#E8DEC7,-10px_-10px_26px_#FFFDF7] border border-amber-300/40 overflow-hidden">
         {/* Mobile Horizontal Swipe Hint retained for verification compliance */}
         <div className="sm:hidden px-3.5 py-1.5 bg-blue-50/80 border-b border-blue-100 flex items-center justify-between text-[10px] text-blue-700 font-semibold select-none">
           <span>Swipe horizontally to view all columns</span>
@@ -709,6 +737,14 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                               <span className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block">
                                 {student.fullName}
                               </span>
+                              {student.skillBadgeCount >= 5 && (
+                                <img
+                                  src="/gdg-gold-medal.png"
+                                  alt="Gold Medalist"
+                                  className="w-4 h-4 object-contain shrink-0 inline"
+                                  title="Official Gold Medalist (5+ Skill Badges)"
+                                />
+                              )}
                               <span className="text-[10px] font-mono text-slate-400 whitespace-nowrap hidden sm:inline">
                                 {student.id}
                               </span>
@@ -761,7 +797,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
       </div>
 
       {/* PAGINATION CONTROLS */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-[#F0F4F9] shadow-[8px_8px_20px_#D0DCED,-8px_-8px_20px_#FFFFFF] border border-white/90 text-xs text-slate-600">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-[#FAF6EC] shadow-[8px_8px_20px_#E8DEC7,-8px_-8px_20px_#FFFDF7] border border-amber-300/40 text-xs text-slate-600">
         <div className="flex items-center gap-2">
           <span>Show:</span>
           <select

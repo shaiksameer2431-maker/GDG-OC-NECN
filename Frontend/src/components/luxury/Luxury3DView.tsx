@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
+import { Sparkles } from 'lucide-react';
 import type { Student, CohortStats, OfficialCourse } from '../../types';
 import { Avatar } from '../common/Avatar';
 import { SwagGiftExperience } from '../swags/SwagGiftExperience';
@@ -29,6 +30,133 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const siRef = useRef<HTMLDivElement | null>(null);
+  const crackersCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const crackerBurstsRef = useRef<Array<{ x: number; y: number; color: string }>>([]);
+
+  const fireCrackers = useCallback(() => {
+    const canvas = crackersCanvasRef.current;
+    if (!canvas) return;
+    const w = canvas.width;
+    const h = canvas.height;
+    const colors = ['#FFD700', '#FFA500', '#FF4500', '#00F0FF', '#FF007F', '#FFFFFF'];
+    for (let i = 0; i < 5; i++) {
+      setTimeout(() => {
+        crackerBurstsRef.current.push({
+          x: w * (0.2 + Math.random() * 0.6),
+          y: h * (0.15 + Math.random() * 0.45),
+          color: colors[Math.floor(Math.random() * colors.length)],
+        });
+      }, i * 140);
+    }
+  }, []);
+
+  // 60FPS Crackers Animation Engine
+  useEffect(() => {
+    const canvas = crackersCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = (canvas.width = canvas.parentElement?.clientWidth || 800);
+    let h = (canvas.height = canvas.parentElement?.clientHeight || 450);
+
+    const handleResize = () => {
+      if (!canvas || !canvas.parentElement) return;
+      w = canvas.width = canvas.parentElement.clientWidth;
+      h = canvas.height = canvas.parentElement.clientHeight;
+    };
+    window.addEventListener('resize', handleResize);
+
+    interface Spark {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      alpha: number;
+      decay: number;
+      color: string;
+      size: number;
+      flicker: boolean;
+    }
+
+    const sparks: Spark[] = [];
+    let isRunning = true;
+
+    const createBurst = (bx: number, by: number, bcolor: string) => {
+      const count = 38;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.4 + Math.random() * 3.6;
+        sparks.push({
+          x: bx,
+          y: by,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          alpha: 1,
+          decay: 0.016 + Math.random() * 0.024,
+          color: Math.random() > 0.3 ? bcolor : '#FFD700',
+          size: 1.2 + Math.random() * 2.4,
+          flicker: Math.random() > 0.4,
+        });
+      }
+    };
+
+    let ticker = 0;
+    const render = () => {
+      if (!isRunning) return;
+      ctx.clearRect(0, 0, w, h);
+
+      // Handle queued bursts
+      while (crackerBurstsRef.current.length > 0) {
+        const b = crackerBurstsRef.current.shift();
+        if (b) createBurst(b.x, b.y, b.color);
+      }
+
+      ticker++;
+      // Subtle ambient sparkle crackers when stage is in view
+      if (podiumInView && ticker % 40 === 0) {
+        createBurst(
+          w * 0.15 + Math.random() * (w * 0.7),
+          h * 0.2 + Math.random() * (h * 0.4),
+          ['#FFD700', '#FFA500', '#00F0FF', '#FF007F'][Math.floor(Math.random() * 4)]
+        );
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.065; // gravity
+        s.vx *= 0.982;
+        s.vy *= 0.982;
+        s.alpha -= s.decay;
+
+        if (s.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = s.flicker && Math.random() > 0.5 ? s.alpha * 0.4 : s.alpha;
+        ctx.fillStyle = s.color;
+        ctx.shadowColor = s.color;
+        ctx.shadowBlur = s.size * 3.5;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(render);
+    };
+
+    const animId = requestAnimationFrame(render);
+    return () => {
+      isRunning = false;
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [podiumInView]);
 
   // Top 3 champions for the 3D podium
   const champion1 = students[0];
@@ -398,113 +526,166 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
       </section>
 
       {/* =========================================================================
-          SECTION 3: THE CHAMPIONS' PODIUM
+          SECTION 3: THE GOLD MEDAL ACHIEVEMENT & CHAMPIONS
           ========================================================================= */}
       <section id="leaderboard" className="max-w-[1180px] mx-auto px-5 py-16 text-center">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 backdrop-blur-md shadow-sm mb-3 luxury-rv">
+          <Sparkles className="w-4 h-4 text-amber-700 animate-spin" style={{ animationDuration: '6s' }} />
+          <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-amber-900">
+            Official Gold Milestone Celebration
+          </span>
+        </div>
+
         <h2 className="luxury-serif text-3xl sm:text-5xl font-black mb-2 luxury-rv">
-          <span className="luxury-gold">The Champions' Podium</span>
+          <span className="luxury-gold">The Gold Medal Achievement</span>
         </h2>
         <p className="text-slate-700 font-semibold max-w-lg mx-auto text-base sm:text-lg luxury-rv mb-2">
-          Where excellence takes the spotlight.
+          Where excellence, unity, and chapter victory take the spotlight.
         </p>
         <p className="text-slate-500 max-w-md mx-auto mb-10 text-xs sm:text-sm luxury-rv">
-          Move your mouse across the stage to rotate the 3D podium. Click any champion to view their verified profile.
+          Honoring 280 verified achievers and 2,661 skill badges completed. Tap anywhere or click the medal to launch celebratory crackers!
         </p>
 
-        {/* 3D Interactive Stage */}
-        <div ref={stageRef} id="stage" className="luxury-stage luxury-rv">
-          <div ref={siRef} id="si" className="luxury-si">
-            {/* Rank 2 (Silver) */}
+        {/* Interactive Gold Medal & Champions Stage with 60FPS Crackers */}
+        <div
+          ref={stageRef}
+          id="stage"
+          onClick={fireCrackers}
+          className="relative min-h-[460px] rounded-3xl bg-gradient-to-b from-[#FFFDF7] via-[#FDF8EC] to-[#FBF4DE] border-2 border-amber-300/70 shadow-[0_20px_50px_rgba(217,119,6,0.15),12px_12px_32px_#E8DEC7,-12px_-12px_32px_#FFFDF5] p-6 sm:p-8 overflow-hidden luxury-rv cursor-pointer"
+        >
+          {/* Crackers Canvas Background */}
+          <canvas
+            ref={crackersCanvasRef}
+            className="absolute inset-0 w-full h-full pointer-events-none z-10"
+          />
+
+          <div ref={siRef} id="si" className="relative z-20 flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8">
+            {/* Rank 2 (Silver) Champion Card */}
             <div
-              onClick={() => champion2 && onNavigate('students', champion2.id)}
-              className={`luxury-pod luxury-p2 ${podiumInView ? 'pod-in' : ''} cursor-pointer group hover:brightness-105 transition-all`}
+              onClick={(e) => {
+                e.stopPropagation();
+                champion2 && onNavigate('students', champion2.id);
+              }}
+              className="w-full max-w-[260px] p-5 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-[6px_6px_18px_#E4D8BE,-6px_-6px_18px_#FFFDF5] hover:shadow-[8px_8px_24px_#DFD1B3,-8px_-8px_24px_#FFFDF5] hover:-translate-y-1 transition-all duration-300 cursor-pointer text-center group"
               title={champion2 ? `Click to view verified profile of ${champion2.fullName}` : undefined}
             >
-              {/* Champion Avatar */}
-              <div className="relative mb-2 shrink-0 z-10">
+              <div className="relative mb-3 flex justify-center">
                 <Avatar
                   name={champion2 ? champion2.fullName : 'Champion #2'}
                   rank={2}
                   size="lg"
-                  className="shadow-xl ring-2 sm:ring-4 ring-slate-300/90 transform transition-transform group-hover:scale-105 duration-300"
+                  className="shadow-xl ring-4 ring-slate-300/80 transform transition-transform group-hover:scale-105"
                 />
               </div>
-
-              {/* Rank Number */}
-              <b className="text-xl sm:text-2xl md:text-3xl text-slate-900 leading-none mb-1 font-black">2</b>
-
-              {/* Full Name (No Ellipsis, Clean Multi-line Wrap) */}
-              <span className="text-[11px] sm:text-xs md:text-sm font-extrabold text-slate-900 px-1 sm:px-2 text-center whitespace-normal break-words leading-tight tracking-tight">
+              <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-black bg-slate-100 text-slate-800 mb-1 border border-slate-300/60">
+                RANK #2
+              </span>
+              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2">
                 {champion2 ? champion2.fullName : 'Champion #2'}
-              </span>
-
-              {/* Points & Badges */}
-              <span className="text-[9px] sm:text-[10px] md:text-xs font-mono text-slate-800 font-bold mt-1.5 px-2 py-0.5 rounded-full bg-slate-900/10">
+              </h3>
+              <div className="mt-2 text-xs font-mono font-bold text-slate-700 bg-slate-100/80 py-1 px-2.5 rounded-lg border border-slate-200">
                 {champion2 ? `${champion2.points} pts · 10 Badges` : ''}
-              </span>
+              </div>
             </div>
 
-            {/* Rank 1 (Gold with Crown) */}
+            {/* Centerpiece: The Grand Official Gold Medal Achievement Display */}
             <div
-              onClick={() => champion1 && onNavigate('students', champion1.id)}
-              className={`luxury-pod luxury-p1 ${podiumInView ? 'pod-in' : ''} cursor-pointer group hover:brightness-105 transition-all`}
-              title={champion1 ? `Click to view verified profile of ${champion1.fullName}` : undefined}
+              onClick={(e) => {
+                e.stopPropagation();
+                fireCrackers();
+              }}
+              className="relative flex flex-col items-center justify-center p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-amber-500/15 via-yellow-400/25 to-amber-600/15 border-2 border-amber-400/80 shadow-[0_16px_40px_rgba(217,119,6,0.25),8px_8px_24px_#E8DEC7,-8px_-8px_24px_#FFFDF5] backdrop-blur-xl max-w-sm w-full transition-transform hover:scale-102 duration-300 group"
+              title="Click to launch celebration crackers!"
             >
-              {/* Floating Crown Bobbing Above Avatar */}
-              <i className="luxury-crown" aria-hidden="true">👑</i>
-
-              {/* Champion Avatar */}
-              <div className="relative mb-2 shrink-0 z-10">
-                <Avatar
-                  name={champion1 ? champion1.fullName : 'Champion #1'}
-                  rank={1}
-                  size="lg"
-                  className="shadow-2xl ring-2 sm:ring-4 ring-amber-300/90 transform transition-transform group-hover:scale-105 duration-300"
-                />
+              <div className="absolute -inset-4 bg-radial from-amber-400/35 to-transparent blur-2xl pointer-events-none animate-pulse" />
+              <img
+                src="/gdg-gold-medal.png"
+                alt="Official GDG Gold Medal Achievement"
+                className="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-[0_12px_28px_rgba(180,120,0,0.5)] transform transition-transform group-hover:scale-105 duration-300"
+              />
+              <div className="mt-3 text-center space-y-1.5 relative z-10">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/30 text-amber-950 border border-amber-500/50 text-xs font-black uppercase tracking-wider shadow-xs">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+                  <span>Gold Medalist Chapter</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                  280 Achievers · 2,661 Badges
+                </h3>
+                <p className="text-xs text-slate-700 font-bold">
+                  GDG On-Campus NECN · Gold Milestone
+                </p>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    fireCrackers();
+                  }}
+                  className="mt-2.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-extrabold text-xs shadow-md shadow-amber-500/30 transition-all active:scale-95 flex items-center gap-1.5 mx-auto cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Launch Crackers</span>
+                </button>
               </div>
-
-              {/* Rank Number */}
-              <b className="text-2xl sm:text-3xl md:text-4xl text-[#1a1405] leading-none mb-1 font-black">1</b>
-
-              {/* Full Name (No Ellipsis, Clean Multi-line Wrap) */}
-              <span className="text-xs sm:text-sm md:text-base font-black text-[#1a1405] px-1 sm:px-2 text-center whitespace-normal break-words leading-tight tracking-tight">
-                {champion1 ? champion1.fullName : 'Champion #1'}
-              </span>
-
-              {/* Points & Badges */}
-              <span className="text-[10px] sm:text-xs font-mono text-[#1a1405] font-bold mt-1.5 px-2.5 py-0.5 rounded-full bg-[#1a1405]/10">
-                {champion1 ? `${champion1.points} pts · 10 Badges` : ''}
-              </span>
             </div>
 
-            {/* Rank 3 (Bronze) */}
-            <div
-              onClick={() => champion3 && onNavigate('students', champion3.id)}
-              className={`luxury-pod luxury-p3 ${podiumInView ? 'pod-in' : ''} cursor-pointer group hover:brightness-105 transition-all`}
-              title={champion3 ? `Click to view verified profile of ${champion3.fullName}` : undefined}
-            >
-              {/* Champion Avatar */}
-              <div className="relative mb-2 shrink-0 z-10">
-                <Avatar
-                  name={champion3 ? champion3.fullName : 'Champion #3'}
-                  rank={3}
-                  size="lg"
-                  className="shadow-xl ring-2 sm:ring-4 ring-amber-700/70 transform transition-transform group-hover:scale-105 duration-300"
-                />
+            {/* Rank 1 & Rank 3 Champion Cards */}
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-4 w-full max-w-[260px]">
+              {/* Rank 1 (Gold with Crown) */}
+              <div
+                onClick={(e) => {
+                  e.stopPropagation();
+                  champion1 && onNavigate('students', champion1.id);
+                }}
+                className="w-full p-4.5 rounded-2xl bg-gradient-to-b from-amber-50/90 to-yellow-50/90 backdrop-blur-md border border-amber-300/80 shadow-[6px_6px_18px_#E4D8BE,-6px_-6px_18px_#FFFDF5] hover:shadow-[8px_8px_24px_#DFD1B3,-8px_-8px_24px_#FFFDF5] hover:-translate-y-1 transition-all duration-300 cursor-pointer text-center group relative"
+                title={champion1 ? `Click to view verified profile of ${champion1.fullName}` : undefined}
+              >
+                <div className="relative mb-2 flex justify-center">
+                  <i className="absolute -top-7 text-2xl animate-bounce" aria-hidden="true">👑</i>
+                  <Avatar
+                    name={champion1 ? champion1.fullName : 'Champion #1'}
+                    rank={1}
+                    size="lg"
+                    className="shadow-xl ring-4 ring-amber-400/90 transform transition-transform group-hover:scale-105"
+                  />
+                </div>
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-black bg-amber-500/20 text-amber-900 mb-1 border border-amber-400/60">
+                  RANK #1 · CHAMPION
+                </span>
+                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
+                  {champion1 ? champion1.fullName : 'Champion #1'}
+                </h3>
+                <div className="mt-1.5 text-xs font-mono font-bold text-amber-900 bg-amber-500/15 py-1 px-2 rounded-lg border border-amber-300/50">
+                  {champion1 ? `${champion1.points} pts · 10 Badges` : ''}
+                </div>
               </div>
 
-              {/* Rank Number */}
-              <b className="text-xl sm:text-2xl md:text-3xl text-[#1a1405] leading-none mb-1 font-black">3</b>
-
-              {/* Full Name (No Ellipsis, Clean Multi-line Wrap) */}
-              <span className="text-[11px] sm:text-xs md:text-sm font-extrabold text-[#1a1405] px-1 sm:px-2 text-center whitespace-normal break-words leading-tight tracking-tight">
-                {champion3 ? champion3.fullName : 'Champion #3'}
-              </span>
-
-              {/* Points & Badges */}
-              <span className="text-[9px] sm:text-[10px] md:text-xs font-mono text-[#1a1405] font-bold mt-1.5 px-2 py-0.5 rounded-full bg-[#1a1405]/10">
-                {champion3 ? `${champion3.points} pts · 10 Badges` : ''}
-              </span>
+              {/* Rank 3 (Bronze) */}
+              <div
+                onClick={(e) => {
+                  e.stopPropagation();
+                  champion3 && onNavigate('students', champion3.id);
+                }}
+                className="w-full p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-amber-700/30 shadow-[6px_6px_18px_#E4D8BE,-6px_-6px_18px_#FFFDF5] hover:shadow-[8px_8px_24px_#DFD1B3,-8px_-8px_24px_#FFFDF5] hover:-translate-y-1 transition-all duration-300 cursor-pointer text-center group"
+                title={champion3 ? `Click to view verified profile of ${champion3.fullName}` : undefined}
+              >
+                <div className="relative mb-2 flex justify-center">
+                  <Avatar
+                    name={champion3 ? champion3.fullName : 'Champion #3'}
+                    rank={3}
+                    size="md"
+                    className="shadow-lg ring-4 ring-amber-700/60 transform transition-transform group-hover:scale-105"
+                  />
+                </div>
+                <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-mono font-black bg-amber-700/15 text-amber-900 mb-1 border border-amber-700/30">
+                  RANK #3
+                </span>
+                <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
+                  {champion3 ? champion3.fullName : 'Champion #3'}
+                </h3>
+                <div className="mt-1 text-[11px] font-mono font-bold text-slate-700 bg-slate-100/80 py-0.5 px-2 rounded-lg border border-slate-200">
+                  {champion3 ? `${champion3.points} pts · 10 Badges` : ''}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -513,7 +694,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
         <div className="pt-10 flex flex-col items-center gap-3">
           <button
             onClick={() => onNavigate('leaderboard')}
-            className="px-6 py-3 rounded-2xl bg-white/80 backdrop-blur-md border border-amber-300/60 shadow-md text-xs font-extrabold text-slate-800 hover:text-blue-600 transition-all active:scale-95 flex items-center gap-2 cursor-pointer"
+            className="px-6 py-3 rounded-2xl bg-white/90 backdrop-blur-md border border-amber-400/60 shadow-[4px_4px_12px_#E4D8BE,-4px_-4px_12px_#FFFDF5] text-xs font-extrabold text-slate-800 hover:text-amber-700 hover:border-amber-500 transition-all active:scale-95 flex items-center gap-2 cursor-pointer"
           >
             <span>📊</span>
             <span>View Complete 438-Student Cohort Leaderboard</span>

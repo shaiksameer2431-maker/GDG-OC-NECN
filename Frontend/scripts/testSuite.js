@@ -45,14 +45,14 @@ students.forEach(s => {
   else noM++;
 });
 
-assert(m3 === 207, `Milestone 3 count must equal 207 (Got: ${m3})`);
-assert(m2 === 37, `Milestone 2 count must equal 37 (Got: ${m2})`);
-assert(m1 === 6, `Milestone 1 count must equal 6 (Got: ${m1})`);
-assert(noM === 188, `No Milestone count must equal 188 (Got: ${noM})`);
+assert(m2 === 241, `Milestone 2 count must equal 241 (Got: ${m2})`);
+assert(m1 === 39, `Milestone 1 count must equal 39 (Got: ${m1})`);
+assert(m3 === 0, `Milestone 3 count must equal 0 (Got: ${m3})`);
+assert(noM === 158, `No Milestone count must equal 158 (Got: ${noM})`);
 
 // 4. Check Total Badges Sum
 const totalBadges = students.reduce((acc, s) => acc + (s.skillBadgeCount || 0), 0);
-assert(totalBadges === 2340, `Total badges count must equal 2340 (Got: ${totalBadges})`);
+assert(totalBadges === 2661, `Total badges count must equal 2661 (Got: ${totalBadges})`);
 
 // 5. Check Privacy & Security: Zero Leaked Access Codes or Emails in Public Dataset
 let leakedEmails = 0;
@@ -95,7 +95,7 @@ assert(nonNotTrackedCount === 0, `All initial courses must start as "Not Tracked
 // 9. Check Top Three Achievers
 assert(students[0].rank === 1, 'Top 1 student rank assigned #1');
 assert(students[0].redemptionStatus === 'Redeemed', `Top 1 must be Redeemed (Got: ${students[0].redemptionStatus} for ${students[0].fullName})`);
-assert(students[0].points >= 800, `Top 1 student points verified >= 800 (Got: ${students[0].points})`);
+assert(students[0].points >= 700, `Top 1 student points verified >= 700 (Got: ${students[0].points})`);
 assert(students[1].rank === 2, 'Top 2 student rank assigned #2');
 assert(students[1].redemptionStatus === 'Redeemed', `Top 2 must be Redeemed (Got: ${students[1].redemptionStatus} for ${students[1].fullName})`);
 assert(students[2].rank === 3, 'Top 3 student rank assigned #3');

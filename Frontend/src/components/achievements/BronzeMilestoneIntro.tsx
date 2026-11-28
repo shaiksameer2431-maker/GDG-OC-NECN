@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import confetti from 'canvas-confetti';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import './BronzeMilestoneIntro.css';
 
 interface BronzeMilestoneIntroProps {
@@ -10,140 +9,63 @@ interface BronzeMilestoneIntroProps {
 
 interface LuxuryCaption {
   text: string;
-  theme: 'pink' | 'cyan' | 'violet' | 'gold' | 'rainbow' | 'white';
+  theme: 'pink' | 'cyan' | 'violet' | 'gold' | 'rainbow';
   duration: number; // in milliseconds
   isCelebration?: boolean;
 }
 
-// Master Sequence: Exact Captions and Groups Provided by User (Total ~13.8 seconds)
+// Master Sequence: Exact Captions and Groups Provided by User
 const LUXURY_CAPTIONS: LuxuryCaption[] = [
   // ### Group 1
-  { text: 'IT WAS NEVER\nAN EASY JOURNEY.', theme: 'pink', duration: 900 },
-  { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 900 },
-  { text: 'BUT WE NEVER\nGAVE UP.', theme: 'pink', duration: 950 },
+  { text: 'IT WAS NEVER\nAN EASY JOURNEY.', theme: 'pink', duration: 2500 },
+  { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 2500 },
+  { text: 'BUT WE NEVER\nGAVE UP.', theme: 'pink', duration: 2600 },
 
   // ### Group 2
-  { text: 'COUNTLESS LABS.', theme: 'violet', duration: 850 },
-  { text: 'LATE NIGHTS.', theme: 'violet', duration: 850 },
-  { text: 'ONE GOAL.', theme: 'cyan', duration: 850 },
-  { text: 'WE KEPT MOVING\nFORWARD.', theme: 'pink', duration: 950 },
+  { text: 'COUNTLESS LABS.', theme: 'violet', duration: 2200 },
+  { text: 'LATE NIGHTS.', theme: 'violet', duration: 2200 },
+  { text: 'ONE GOAL.', theme: 'cyan', duration: 2200 },
+  { text: 'WE KEPT MOVING\nFORWARD.', theme: 'pink', duration: 2600 },
 
   // ### Group 3
-  { text: '438 STUDENTS.', theme: 'cyan', duration: 900 },
-  { text: 'UNSTOPPABLE\nDETERMINATION', theme: 'cyan', duration: 950 },
-  { text: 'AND FINALLY...', theme: 'violet', duration: 950 },
+  { text: "WE DIDN'T\nDO IT ALONE.", theme: 'cyan', duration: 2400 },
+  { text: 'WE LEARNED\nTOGETHER.', theme: 'cyan', duration: 2400 },
+  { text: 'EVERY EFFORT\nCOUNTED.', theme: 'pink', duration: 2600 },
 
-  // ### Group 4 — The Gold Reveal
-  { text: 'THE WAIT IS OVER.', theme: 'gold', duration: 900 },
-  { text: 'WE DID IT!', theme: 'gold', duration: 950, isCelebration: true },
-  { text: 'WE REACHED\nGOLD!', theme: 'gold', duration: 1050, isCelebration: true },
+  // ### Group 4
+  { text: '438 STUDENTS.', theme: 'cyan', duration: 2400 },
+  { text: 'ONE COMMUNITY.', theme: 'pink', duration: 2400 },
+  { text: 'ONE UNSTOPPABLE\nTEAM.', theme: 'cyan', duration: 2500 },
+  { text: 'AND FINALLY...', theme: 'violet', duration: 2300 },
 
-  // ### Group 5 — Achievements
-  { text: '280 ACHIEVERS.', theme: 'gold', duration: 950 },
-  { text: '2,661\nSKILL BADGES.', theme: 'gold', duration: 1100, isCelebration: true },
+  // ### Group 5 — The Gold Reveal
+  { text: 'THE WAIT IS OVER.', theme: 'gold', duration: 2400 },
+  { text: 'WE DID IT!', theme: 'gold', duration: 2400, isCelebration: true },
+  { text: 'WE REACHED\nGOLD!', theme: 'gold', duration: 3400, isCelebration: true },
 
-  // Final Screen: GDG ON-CAMPUS NECN Grand Reveal (Matching media_1795872410782_c40b5626.png)
-  { text: 'GDG ON-CAMPUS\nNECN', theme: 'cyan', duration: 12000, isCelebration: true },
+  // ### Group 6 — Achievements
+  { text: '280 ACHIEVERS.', theme: 'gold', duration: 2600 },
+  { text: '2,661\nSKILL BADGES.', theme: 'gold', duration: 2800 },
+
+  // ### Group 7 — Finale
+  { text: 'THIS GOLD BELONGS\nTO EVERYONE.', theme: 'pink', duration: 2600 },
+  { text: 'ONE TEAM.', theme: 'cyan', duration: 2200 },
+  { text: 'ONE COMMUNITY.', theme: 'violet', duration: 2200 },
+  { text: 'ONE GOLDEN\nMILESTONE.', theme: 'gold', duration: 2600 },
+  { text: 'WE MADE IT HAPPEN.', theme: 'rainbow', duration: 3500, isCelebration: true },
+
+  // Final Screen: Grand Gold Medal Reveal
+  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 15000, isCelebration: true },
 ];
 
 interface LaserPhoton {
   t: number;
   speed: number;
-  size: number;
   color: string;
-  glyph?: string;
+  size: number;
   offset: number;
+  pulsePhase: number;
 }
-
-/**
- * Concentric Multi-Tube Neon Cloud Logo Component
- * Modeled on the concentric neon heart reference
- */
-export const ConcentricNeonCloud: React.FC<{ size?: number; className?: string }> = ({
-  size = 54,
-  className = '',
-}) => {
-  return (
-    <svg
-      width={size}
-      height={size * 0.65}
-      viewBox="0 0 160 105"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`bmi-concentric-cloud ${className}`}
-      aria-label="Google Cloud Neon Logo"
-    >
-      <defs>
-        <linearGradient id="bmiLuxuryCloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#00F0FF" />
-          <stop offset="28%" stopColor="#3B82F6" />
-          <stop offset="55%" stopColor="#A855F7" />
-          <stop offset="82%" stopColor="#FF007F" />
-          <stop offset="100%" stopColor="#FF3366" />
-        </linearGradient>
-
-        <filter id="bmiLuxuryGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="3.5" result="coloredBlur" />
-          <feMerge>
-            <feMergeNode in="coloredBlur" />
-            <feMergeNode in="coloredBlur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      {/* Outer Tube Ambient Glow */}
-      <path
-        d="M 38 78 C 24 78 14 66 14 52 C 14 39 24 28 37 27 C 42 15 54 8 68 8 C 84 8 98 19 101 34 C 105 32 110 31 115 31 C 130 31 142 43 142 58 C 142 59 142 60 142 61 C 145 61 146 61 146 61 C 151 61 156 66 156 71 C 156 75 151 78 146 78 Z"
-        stroke="url(#bmiLuxuryCloudGrad)"
-        strokeWidth="7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.5"
-        filter="url(#bmiLuxuryGlow)"
-      />
-
-      {/* Outer Loop */}
-      <path
-        d="M 38 78 C 24 78 14 66 14 52 C 14 39 24 28 37 27 C 42 15 54 8 68 8 C 84 8 98 19 101 34 C 105 32 110 31 115 31 C 130 31 142 43 142 58 C 142 59 142 60 142 61 C 145 61 146 61 146 61 C 151 61 156 66 156 71 C 156 75 151 78 146 78 Z"
-        stroke="url(#bmiLuxuryCloudGrad)"
-        strokeWidth="3.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {/* Middle Loop */}
-      <path
-        d="M 44 71 C 33 71 25 62 25 51 C 25 41 33 33 43 32 C 47 23 57 17 68 17 C 81 17 92 25 94 37 C 98 36 102 35 106 35 C 118 35 128 45 128 57 C 128 58 128 59 128 60 C 132 60 136 63 136 67 C 136 71 132 71 128 71 Z"
-        stroke="url(#bmiLuxuryCloudGrad)"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.9"
-      />
-
-      {/* Inner Core */}
-      <path
-        d="M 50 64 C 42 64 36 57 36 49 C 36 41 42 35 50 35 C 53 29 60 25 68 25 C 77 25 84 31 86 39 C 89 38 92 37 95 37 C 104 37 111 44 111 53 C 111 59 106 64 100 64 Z"
-        stroke="url(#bmiLuxuryCloudGrad)"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.8"
-      />
-
-      {/* White-Hot Filament */}
-      <path
-        d="M 38 78 C 24 78 14 66 14 52 C 14 39 24 28 37 27 C 42 15 54 8 68 8 C 84 8 98 19 101 34 C 105 32 110 31 115 31 C 130 31 142 43 142 58 C 142 59 142 60 142 61 C 145 61 146 61 146 61 C 151 61 156 66 156 71 C 156 75 151 78 146 78 Z"
-        stroke="#FFFFFF"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.92"
-      />
-    </svg>
-  );
-};
 
 export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   onComplete,
@@ -152,12 +74,12 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const [captionIndex, setCaptionIndex] = useState<number>(0);
   const [isExiting, setIsExiting] = useState<boolean>(false);
 
-  const confettiCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const fireworksCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const photonCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const partyConfettiRef = useRef<confetti.CreateTypes | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const animFrameRef = useRef<number | null>(null);
+  const burstQueueRef = useRef<Array<{ x: number; y: number; color: string; isBig: boolean }>>([]);
 
   const onCompleteRef = useRef(onComplete);
   const onPreloadRef = useRef(onPreload);
@@ -167,30 +89,176 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     onPreloadRef.current = onPreload;
   });
 
-  // Pure Luxury Metallic Gold Foil & Shimmer Paper Palette (Replacing colourful papers)
-  const goldPaperCelebrationColors = [
-    '#FFD700', // 24K Pure Gold
-    '#FFDF00', // Shimmering Gold
-    '#F59E0B', // Warm Amber Gold
-    '#FFEAA7', // Light Gold Foil
-    '#D4AF37', // Metallic Gold Leaf
-    '#FFF8DC', // Specular Gold
-    '#FFFFFF', // White Flash Sparkles
-  ];
+  const currentItem = LUXURY_CAPTIONS[captionIndex];
+  const isFinalScreen = captionIndex === LUXURY_CAPTIONS.length - 1;
+  const isGoldClimax = currentItem?.theme === 'gold' || !!currentItem?.isCelebration;
 
-  // Initialize Confetti
+  // -------------------------------------------------------------------------
+  // LUXURY FIREWORKS & CRACKERS ENGINE
+  // Multi-tier fireworks rockets, exploding cracker sparks, glowing ember trails
+  // -------------------------------------------------------------------------
   useEffect(() => {
-    if (!confettiCanvasRef.current) return;
-    const partyConfetti = confetti.create(confettiCanvasRef.current, {
-      resize: true,
-      useWorker: true,
-    });
-    partyConfettiRef.current = partyConfetti;
+    const canvas = fireworksCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const handleResize = () => {
+      if (!canvas) return;
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', handleResize);
+
+    const fireworkColors = [
+      '#FFD700', // 24K Gold
+      '#FFA500', // Deep Amber
+      '#00F0FF', // Cyan Flash
+      '#FF007F', // Neon Magenta
+      '#A855F7', // Violet
+      '#00FF88', // Emerald Spark
+      '#FFFFFF', // Specular White
+    ];
+
+    interface Particle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      alpha: number;
+      color: string;
+      size: number;
+      decay: number;
+      flicker: boolean;
+    }
+
+    interface Rocket {
+      x: number;
+      y: number;
+      targetY: number;
+      vy: number;
+      color: string;
+    }
+
+    const particles: Particle[] = [];
+    const rockets: Rocket[] = [];
+    let isRunning = true;
+
+    const explode = (x: number, y: number, color: string, isBig: boolean = false) => {
+      const count = isBig ? 95 : 55;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const speed = (isBig ? 3.6 : 2.4) + Math.random() * (isBig ? 4.8 : 3.2);
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: Math.random() > 0.25 ? color : '#FFD700',
+          size: 1.5 + Math.random() * 2.4,
+          decay: 0.012 + Math.random() * 0.016,
+          flicker: Math.random() > 0.35,
+        });
+      }
+    };
+
+    let launchTimer = 0;
+    const render = () => {
+      if (!isRunning) return;
+      ctx.clearRect(0, 0, width, height);
+
+      // Process manual trigger bursts from burstQueueRef
+      while (burstQueueRef.current.length > 0) {
+        const b = burstQueueRef.current.shift();
+        if (b) {
+          explode(b.x, b.y, b.color, b.isBig);
+        }
+      }
+
+      launchTimer++;
+      // Launch rockets periodically (intense during gold/final phases)
+      const interval = isFinalScreen || isGoldClimax ? 14 : 32;
+      if (launchTimer % interval === 0) {
+        const startX = width * 0.12 + Math.random() * (width * 0.76);
+        const targetY = height * 0.08 + Math.random() * (height * 0.48);
+        rockets.push({
+          x: startX,
+          y: height,
+          targetY,
+          vy: -(8.5 + Math.random() * 4.5),
+          color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)],
+        });
+      }
+
+      // Update & Draw Rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.y += r.vy;
+
+        // Draw rocket head & tail spark
+        ctx.save();
+        ctx.strokeStyle = r.color;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.shadowColor = r.color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(r.x, r.y);
+        ctx.lineTo(r.x, r.y - r.vy * 2.4);
+        ctx.stroke();
+        ctx.restore();
+
+        if (r.y <= r.targetY || r.vy >= 0) {
+          explode(r.x, r.y, r.color, isFinalScreen || isGoldClimax);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Update & Draw Particles (Explosion Crackers)
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.065; // gravity
+        p.vx *= 0.982; // air resistance
+        p.vy *= 0.982;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.flicker && Math.random() > 0.5 ? p.alpha * 0.4 : p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = p.size * 4;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(render);
+    };
+
+    const animId = requestAnimationFrame(render);
 
     return () => {
-      partyConfetti.reset();
+      isRunning = false;
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', handleResize);
     };
-  }, []);
+  }, [isFinalScreen, isGoldClimax]);
 
   // Ensure HD video autoplay plays reliably across all browsers
   useEffect(() => {
@@ -232,108 +300,104 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       const tt = t * t;
       const uu = u * u;
 
-      // Base point on quadratic bezier
-      const bx = uu * p0.x + 2 * u * t * p1.x + tt * p2.x;
-      const by = uu * p0.y + 2 * u * t * p1.y + tt * p2.y;
+      let x = uu * p0.x + 2 * u * t * p1.x + tt * p2.x;
+      let y = uu * p0.y + 2 * u * t * p1.y + tt * p2.y;
 
-      // Normal vector to create multiple concentric fiber cables
-      const dx = 2 * u * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
-      const dy = 2 * u * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
+      const dx = 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
+      const dy = 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
       const len = Math.hypot(dx, dy) || 1;
       const nx = -dy / len;
       const ny = dx / len;
 
       return {
-        x: bx + nx * offset,
-        y: by + ny * offset,
+        x: x + nx * offset,
+        y: y + ny * offset,
       };
     };
 
-    // Initialize 48 streaming laser photons
-    const laserColors = ['#00F0FF', '#FF007F', '#A855F7', '#3B82F6', '#FFFFFF'];
+    const laserColors = [
+      '#00F0FF', // Coherent Cyan
+      '#FF007F', // Magenta Laser
+      '#A855F7', // Violet Beam
+      '#FFD700', // Gold Pulse
+      '#FFFFFF', // Core White
+    ];
+
     const photons: LaserPhoton[] = [];
-    for (let i = 0; i < 48; i++) {
+    const photonCount = 55;
+    for (let i = 0; i < photonCount; i++) {
       photons.push({
         t: Math.random(),
         speed: 0.0018 + Math.random() * 0.0035,
-        size: 1.5 + Math.random() * 2.8,
         color: laserColors[Math.floor(Math.random() * laserColors.length)],
-        glyph: i % 7 === 0 ? (Math.random() > 0.5 ? '1' : '0') : undefined,
-        offset: (Math.random() - 0.5) * 55, // Spreads across multiple fiber strands
+        size: 1.8 + Math.random() * 3.2,
+        offset: (Math.random() - 0.5) * 65,
+        pulsePhase: Math.random() * Math.PI * 2,
       });
     }
 
     let isRunning = true;
-    let laserPulseT = 0;
+    let frame = 0;
 
     const render = () => {
       if (!isRunning) return;
+      frame++;
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Advance & Draw Traveling Soliton Laser Wave Pulse
-      laserPulseT += 0.0045;
-      if (laserPulseT > 1) laserPulseT = 0;
-
-      const pulseHead = getCurvePoint(laserPulseT, 0);
-      const pulseGrad = ctx.createRadialGradient(
-        pulseHead.x,
-        pulseHead.y,
-        0,
-        pulseHead.x,
-        pulseHead.y,
-        width * 0.18
-      );
-      pulseGrad.addColorStop(0, 'rgba(0, 240, 255, 0.45)');
-      pulseGrad.addColorStop(0.35, 'rgba(255, 0, 127, 0.28)');
-      pulseGrad.addColorStop(0.7, 'rgba(168, 85, 247, 0.12)');
-      pulseGrad.addColorStop(1, 'transparent');
-
+      // 1. Draw Subtle Glowing Photonics Trajectory Wave
       ctx.save();
-      ctx.fillStyle = pulseGrad;
+      ctx.lineWidth = 2.0;
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.18)';
+      ctx.shadowColor = '#00F0FF';
+      ctx.shadowBlur = 15;
       ctx.beginPath();
-      ctx.arc(pulseHead.x, pulseHead.y, width * 0.18, 0, Math.PI * 2);
-      ctx.fill();
+      for (let s = 0; s <= 50; s++) {
+        const pt = getCurvePoint(s / 50, 0);
+        if (s === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(255, 0, 127, 0.15)';
+      ctx.shadowColor = '#FF007F';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      for (let s = 0; s <= 50; s++) {
+        const pt = getCurvePoint(s / 50, 18);
+        if (s === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
       ctx.restore();
 
-      // 2. Advance & Draw Streaming Photons
-      ctx.font = 'bold 11px monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
+      // 2. Stream Optical Photons along the Laser Channel
       photons.forEach((p) => {
-        // Advance progress
-        const prevT = p.t;
         p.t += p.speed;
         if (p.t > 1) {
           p.t = 0;
-          p.offset = (Math.random() - 0.5) * 55;
+          p.offset = (Math.random() - 0.5) * 65;
         }
 
         const curr = getCurvePoint(p.t, p.offset);
-        const prev = getCurvePoint(Math.max(0, prevT - 0.025), p.offset);
+        const prev = getCurvePoint(Math.max(0, p.t - 0.025), p.offset);
 
         ctx.save();
         ctx.strokeStyle = p.color;
         ctx.fillStyle = p.color;
         ctx.shadowColor = p.color;
-        ctx.shadowBlur = p.size * 5;
+        ctx.shadowBlur = 12;
 
-        // Glowing light streak tail
         ctx.lineWidth = p.size;
-        ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(prev.x, prev.y);
         ctx.lineTo(curr.x, curr.y);
         ctx.stroke();
 
-        // Spark / Glyph at the head
-        if (p.glyph) {
-          ctx.fillText(p.glyph, curr.x, curr.y);
-        } else {
-          ctx.beginPath();
-          ctx.arc(curr.x, curr.y, p.size * 0.9, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(curr.x, curr.y, p.size * 0.7, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       });
 
@@ -349,78 +413,24 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     };
   }, []);
 
-  // Fire metallic gold confetti paper on major achievements
+  // Trigger high-burst fireworks crackers on celebratory moments
   const fireCelebration = useCallback(() => {
-    const party = partyConfettiRef.current;
-    if (!party) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const colors = ['#FFD700', '#FFA500', '#00F0FF', '#FF007F', '#A855F7'];
 
-    party({
-      particleCount: 85,
-      angle: 60,
-      spread: 75,
-      origin: { x: 0.1, y: 0.8 },
-      colors: goldPaperCelebrationColors,
-      scalar: 1.25,
-      startVelocity: 45,
-      gravity: 0.8,
-      ticks: 260,
-      disableForReducedMotion: true,
-    });
-
-    party({
-      particleCount: 85,
-      angle: 120,
-      spread: 75,
-      origin: { x: 0.9, y: 0.8 },
-      colors: goldPaperCelebrationColors,
-      scalar: 1.25,
-      startVelocity: 45,
-      gravity: 0.8,
-      ticks: 260,
-      disableForReducedMotion: true,
-    });
-
-    setTimeout(() => {
-      party({
-        particleCount: 125,
-        spread: 120,
-        origin: { x: 0.5, y: 0.35 },
-        colors: goldPaperCelebrationColors,
-        scalar: 1.35,
-        startVelocity: 38,
-        gravity: 0.72,
-        ticks: 280,
-        disableForReducedMotion: true,
-      });
-    }, 280);
+    // Schedule 4 multi-position cracker bursts
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => {
+        burstQueueRef.current.push({
+          x: w * (0.2 + Math.random() * 0.6),
+          y: h * (0.2 + Math.random() * 0.4),
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isBig: true,
+        });
+      }, i * 180);
+    }
   }, []);
-
-  // Continuous gentle gold paper rain on the final scene
-  const isFinalScreen = captionIndex === LUXURY_CAPTIONS.length - 1;
-  useEffect(() => {
-    if (!isFinalScreen) return;
-    fireCelebration();
-
-    const interval = setInterval(() => {
-      const party = partyConfettiRef.current;
-      if (!party) return;
-      party({
-        particleCount: 22,
-        angle: 90,
-        spread: 95,
-        origin: { x: Math.random(), y: -0.05 },
-        colors: goldPaperCelebrationColors,
-        scalar: 1.25,
-        startVelocity: 15,
-        gravity: 0.7,
-        drift: (Math.random() - 0.5) * 0.4,
-        ticks: 240,
-        disableForReducedMotion: true,
-      });
-    }, 650);
-
-    return () => clearInterval(interval);
-  }, [isFinalScreen, fireCelebration]);
 
   // Advance to next caption
   const advanceNext = useCallback(() => {
@@ -433,7 +443,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         onPreloadRef.current?.();
       }
 
-      // Trigger celebratory confetti when reaching major gold moments
+      // Trigger fireworks when reaching major gold moments
       if (LUXURY_CAPTIONS[nextIdx]?.isCelebration) {
         fireCelebration();
       }
@@ -443,7 +453,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       setIsExiting(true);
       setTimeout(() => {
         onCompleteRef.current?.();
-      }, 900);
+      }, 700);
     }
   }, [captionIndex, fireCelebration]);
 
@@ -451,10 +461,10 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   useEffect(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
 
-    const currentItem = LUXURY_CAPTIONS[captionIndex];
-    if (!currentItem) return;
+    const current = LUXURY_CAPTIONS[captionIndex];
+    if (!current) return;
 
-    timerRef.current = setTimeout(advanceNext, currentItem.duration);
+    timerRef.current = setTimeout(advanceNext, current.duration);
 
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
@@ -474,8 +484,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     []
   );
 
-  const currentItem = LUXURY_CAPTIONS[captionIndex];
-
   // Map theme to neon tube style
   const getTubeClass = (theme: LuxuryCaption['theme']): string => {
     switch (theme) {
@@ -489,8 +497,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         return 'bmi-tube-gold';
       case 'rainbow':
         return 'bmi-tube-rainbow';
-      case 'white':
-        return 'bmi-tube-white';
       default:
         return 'bmi-tube-pink';
     }
@@ -527,35 +533,51 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       {/* 4. Real 60FPS Streaming Photonics Laser & Data Pulse Canvas */}
       <canvas ref={photonCanvasRef} className="bmi-photon-canvas" aria-hidden="true" />
 
-      {/* 5. Confetti Canvas */}
-      <canvas ref={confettiCanvasRef} className="bmi-confetti-canvas" aria-hidden="true" />
+      {/* 5. Real 60FPS Fireworks & Crackers Canvas */}
+      <canvas ref={fireworksCanvasRef} className="bmi-fireworks-canvas" aria-hidden="true" />
 
-      {/* 5. Pure Full-Screen Center Stage */}
+      {/* 6. Pure Full-Screen Center Stage */}
       <main className="bmi-fullscreen-stage">
         <div
           key={captionIndex}
           className="bmi-caption-ignition w-full flex flex-col items-center justify-center"
         >
           {isFinalScreen ? (
-            /* Grand Finale Reveal: GDG ON-CAMPUS NECN */
-            <div className="w-full flex flex-col items-center justify-center space-y-5 sm:space-y-7">
-              <div className="mb-2 animate-pulse">
-                <ConcentricNeonCloud size={115} />
+            /* =========================================================================
+               GRAND GOLD MEDAL REVEAL (Smooth, stylish floating medal + fireworks)
+               ========================================================================= */
+            <div className="bmi-medal-reveal-wrapper flex flex-col items-center justify-center space-y-5 sm:space-y-6">
+              {/* Floating 3D Gold Medal with Radiant Golden Aura */}
+              <div className="bmi-medal-stage relative flex items-center justify-center">
+                <div className="bmi-medal-aura" aria-hidden="true" />
+                <div className="bmi-medal-rays" aria-hidden="true" />
+                <img
+                  src="/gdg-gold-medal.png"
+                  alt="GDG OC NECN Official Gold Medal"
+                  className="bmi-gold-medal-hero"
+                />
               </div>
 
-              <h2 className="bmi-luxury-neon-text bmi-tube-cyan text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black">
-                GDG ON-CAMPUS NECN
-              </h2>
+              {/* Title & Stats */}
+              <div className="space-y-2 text-center max-w-2xl px-4">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 backdrop-blur-md shadow-[0_0_20px_rgba(255,215,0,0.3)]">
+                  <Sparkles className="w-4 h-4 text-amber-300 animate-spin" style={{ animationDuration: '6s' }} />
+                  <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-amber-300">
+                    Official Gold Milestone Achieved
+                  </span>
+                </div>
 
-              <p className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.25em] text-purple-300/90 text-shadow-[0_0_10px_#A855F7]">
-                • ONE TEAM • ONE COMMUNITY • ONE GOLDEN MILESTONE •
-              </p>
+                <h1 className="bmi-luxury-neon-text bmi-tube-gold text-3xl sm:text-5xl md:text-6xl font-black">
+                  GDG ON-CAMPUS NECN
+                </h1>
 
-              <h1 className="bmi-luxury-neon-text bmi-tube-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black">
-                WE MADE IT HAPPEN
-              </h1>
+                <p className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.25em] text-amber-200/90 text-shadow-[0_0_12px_#F59E0B]">
+                  • 280 ACHIEVERS • 2,661 SKILL BADGES • WE MADE IT HAPPEN •
+                </p>
+              </div>
 
-              <div className="mt-8 pt-3">
+              {/* Action Button to Leaderboard */}
+              <div className="pt-3">
                 <button onClick={handleComplete} className="bmi-enter-btn">
                   <span>Enter Chapter Leaderboard & Dashboard</span>
                   <ArrowRight className="w-4 h-4" />

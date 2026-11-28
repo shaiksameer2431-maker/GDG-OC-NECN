@@ -196,7 +196,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
       </div>
 
       {/* PROFILE HEADER HERO (NEOMORPHIC GLASS FLUID CARD) */}
-      <div className="rounded-3xl bg-white/85 backdrop-blur-xl shadow-[0_10px_32px_rgba(20,43,112,0.06),8px_8px_20px_#D0DCED,-8px_-8px_20px_#FFFFFF] border border-white/95 p-5 sm:p-7">
+      <div className="rounded-3xl bg-[#FFFDF7]/90 backdrop-blur-xl shadow-[0_10px_32px_rgba(180,130,20,0.07),8px_8px_22px_#E8DEC7,-8px_-8px_22px_#FFFDF7] border border-amber-300/40 p-5 sm:p-7">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
             <Avatar name={student.fullName} rank={student.rank} size="xl" />
@@ -209,6 +209,12 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 shadow-xs">
                   Rank #{student.rank}
                 </span>
+                {student.skillBadgeCount >= 5 && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-900 border border-amber-400/60 shadow-xs" title="Official Gold Medalist (5+ Skill Badges)">
+                    <img src="/gdg-gold-medal.png" alt="Gold Medal" className="w-4 h-4 object-contain inline-block" />
+                    <span>Gold Medalist</span>
+                  </span>
+                )}
                 <span className="text-xs font-mono text-slate-400">
                   {student.id}
                 </span>
@@ -277,6 +283,36 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
         </div>
       </div>
 
+      {/* OFFICIAL GDG GOLD MEDAL ACHIEVEMENT CARD (For Students with 5+ Skill Badges) */}
+      {student.skillBadgeCount >= 5 && (
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-500/15 via-yellow-400/25 to-amber-600/15 backdrop-blur-xl border-2 border-amber-400/60 shadow-[0_12px_32px_rgba(217,119,6,0.18),8px_8px_24px_#E8DEC7,-8px_-8px_24px_#FFFDF5] p-5 sm:p-7 transition-all duration-300">
+          <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
+          <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 relative z-10">
+            <div className="relative shrink-0">
+              <div className="absolute -inset-3 bg-gradient-to-r from-amber-400 to-yellow-300 rounded-full blur-xl opacity-60 animate-pulse" />
+              <img
+                src="/gdg-gold-medal.png"
+                alt="GDG OC NECN Official Gold Medal"
+                className="relative w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_10px_20px_rgba(180,120,0,0.45)] hover:scale-105 transition-transform"
+              />
+            </div>
+            <div className="text-center sm:text-left space-y-1.5 flex-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/25 text-amber-900 border border-amber-500/40 shadow-xs">
+                <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+                <span>Official GDG Gold Medalist</span>
+                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-600/20 text-amber-950 font-bold">5+ Badges</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                Gold Milestone Achievement Verified
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed max-w-2xl">
+                Honoring exceptional technical dedication. <strong>{student.fullName}</strong> successfully earned <strong>{student.skillBadgeCount} Official Google Cloud Skill Badges</strong>, driving GDG On-Campus NECN to reach the ultimate Gold Milestone Chapter distinction.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* =========================================================================
           INTERACTIVE 10-LAB ROADMAP PATHWAY
           Inspired by Image 3: Numbered Circles along a Progress Path
@@ -285,7 +321,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
           - Cursor hover over any circle displays the full lab name & status tooltip!
           - Tap/click selects active lab spotlight below
           ========================================================================= */}
-      <div className="rounded-3xl bg-white/90 backdrop-blur-xl shadow-[0_10px_32px_rgba(20,43,112,0.06),8px_8px_20px_#D0DCED,-8px_-8px_20px_#FFFFFF] border border-white/95 p-5 sm:p-7 space-y-6">
+      <div className="rounded-3xl bg-[#FFFDF7]/90 backdrop-blur-xl shadow-[0_10px_32px_rgba(180,130,20,0.07),8px_8px_22px_#E8DEC7,-8px_-8px_22px_#FFFDF7] border border-amber-300/40 p-5 sm:p-7 space-y-6">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/60 pb-4">
           <div className="flex items-center gap-3">

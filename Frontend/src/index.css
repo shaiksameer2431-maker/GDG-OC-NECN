@@ -4,16 +4,18 @@
 
 @layer base {
   :root {
-    --bg-primary: #F0F4F9;
-    --text-primary: #0F172A;
-    --text-muted: #64748B;
-    --neo-light: #FFFFFF;
-    --neo-shadow: #D0DCED;
+    --bg-primary: #FAF6EC;
+    --text-primary: #1C1917;
+    --text-muted: #78716C;
+    --neo-light: #FFFDF7;
+    --neo-shadow: #E8DEC7;
+    --gold-accent: #D4AF37;
+    --gold-glow: rgba(245, 158, 11, 0.28);
   }
 
   *, *::before, *::after {
     box-sizing: border-box;
-    border-color: rgba(209, 223, 236, 0.7);
+    border-color: rgba(232, 214, 180, 0.65);
     -webkit-tap-highlight-color: transparent !important;
   }
 
@@ -34,8 +36,8 @@
   }
 
   body {
-    background-color: #F0F4F9;
-    color: #0F172A;
+    background-color: #FAF6EC;
+    color: #1C1917;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: hidden;
     width: 100%;
@@ -55,110 +57,111 @@
     height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #E8EEF5;
+    background: #F3EBD8;
   }
   ::-webkit-scrollbar-thumb {
-    background: #CBD5E1;
+    background: #D8CCA8;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #94A3B8;
+    background: #BFA878;
   }
 }
 
 @layer components {
-  /* ================= NEOMORPHISM UI SYSTEM (SOFT TACTILE DESIGN) ================= */
+  /* ================= NEOMORPHISM UI SYSTEM (LUXURY GOLD TACTILE DESIGN) ================= */
   
-  /* Extruded soft Neomorphic card */
+  /* Extruded soft Neomorphic card with warm gold highlights */
   .neo-card {
-    background: #F0F4F9;
-    box-shadow: 8px 8px 20px #D0DCED, -8px -8px 20px #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: #FAF6EC;
+    box-shadow: 8px 8px 22px #E8DEC7, -8px -8px 22px #FFFDF7;
+    border: 1px solid rgba(245, 158, 11, 0.22);
     border-radius: 1.5rem;
   }
 
   /* Deep Neomorphic container for hero & main modules */
   .neo-container {
-    background: #F0F4F9;
-    box-shadow: 12px 12px 30px #CFDCEE, -12px -12px 30px #FFFFFF;
-    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    background: #FAF6EC;
+    box-shadow: 12px 12px 32px #E2D6BB, -12px -12px 32px #FFFDF7;
+    border: 1.5px solid rgba(245, 158, 11, 0.32);
     border-radius: 2rem;
   }
 
   /* Sunken / Inset Neomorphic element (inputs, search, wells) */
   .neo-inset {
-    background: #EEF3F8;
-    box-shadow: inset 3px 3px 7px #CAD7E8, inset -3px -3px 7px #FFFFFF;
-    border: 1px solid rgba(209, 223, 236, 0.5);
+    background: #F5EEDC;
+    box-shadow: inset 3px 3px 7px #E2D6BB, inset -3px -3px 7px #FFFDF7;
+    border: 1px solid rgba(217, 119, 6, 0.18);
   }
 
   /* Neomorphic button with tactile press */
   .neo-btn {
-    background: #F0F4F9;
-    box-shadow: 4px 4px 10px #D0DCED, -4px -4px 10px #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: #FAF6EC;
+    box-shadow: 4px 4px 12px #E8DEC7, -4px -4px 12px #FFFDF7;
+    border: 1px solid rgba(245, 158, 11, 0.28);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .neo-btn:hover {
-    box-shadow: 2px 2px 6px #D0DCED, -2px -2px 6px #FFFFFF;
+    box-shadow: 2px 2px 7px #E8DEC7, -2px -2px 7px #FFFDF7;
+    border-color: rgba(245, 158, 11, 0.45);
     transform: translateY(-1px);
   }
   .neo-btn:active {
-    box-shadow: inset 3px 3px 6px #CAD7E8, inset -3px -3px 6px #FFFFFF;
+    box-shadow: inset 3px 3px 6px #E2D6BB, inset -3px -3px 6px #FFFDF7;
     transform: translateY(0);
   }
 
   /* Primary Accent Neomorphic button */
   .neo-btn-primary {
-    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-    box-shadow: 4px 4px 14px rgba(37, 99, 235, 0.35), -3px -3px 10px #FFFFFF;
+    background: linear-gradient(135deg, #D4AF37 0%, #B48A1E 100%);
+    box-shadow: 4px 4px 14px rgba(212, 175, 55, 0.38), -3px -3px 10px #FFFDF7;
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .neo-btn-primary:hover {
-    box-shadow: 2px 2px 8px rgba(37, 99, 235, 0.45), -1px -1px 4px #FFFFFF;
+    box-shadow: 2px 2px 8px rgba(212, 175, 55, 0.5), -1px -1px 4px #FFFDF7;
     transform: translateY(-1px);
   }
   .neo-btn-primary:active {
-    box-shadow: inset 2px 2px 5px rgba(15, 23, 42, 0.35);
+    box-shadow: inset 2px 2px 5px rgba(120, 53, 15, 0.45);
     transform: translateY(0);
   }
 
   /* Small Neomorphic pill / chip */
   .neo-pill {
-    background: #F0F4F9;
-    box-shadow: 3px 3px 7px #D2DEED, -3px -3px 7px #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: #FAF6EC;
+    box-shadow: 3px 3px 8px #E8DEC7, -3px -3px 8px #FFFDF7;
+    border: 1px solid rgba(245, 158, 11, 0.25);
   }
 
   /* Pressed Neomorphic state for active filters / active nav pills */
   .neo-pressed {
-    background: #EBF0F7;
-    box-shadow: inset 3px 3px 6px #CAD7E8, inset -3px -3px 6px #FFFFFF;
-    border: 1px solid rgba(209, 223, 236, 0.7);
+    background: #F3EBD8;
+    box-shadow: inset 3px 3px 6px #E2D6BB, inset -3px -3px 6px #FFFDF7;
+    border: 1px solid rgba(217, 119, 6, 0.28);
   }
 
   /* Glass Fluid Premium Card Finish across the website */
   .glass-fluid-card {
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(254, 252, 246, 0.88);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 10px 30px rgba(20, 43, 112, 0.05), 6px 6px 18px #D0DCED, -6px -6px 18px #FFFFFF;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    box-shadow: 0 10px 30px rgba(180, 130, 20, 0.08), 6px 6px 18px #E8DEC7, -6px -6px 18px #FFFDF7;
   }
 
   /* Legacy Apple Card compatibility (upgraded with Neomorphism depth) */
   .apple-card-outer {
-    @apply relative p-1 rounded-2xl bg-[#F0F4F9] border border-white/80 shadow-[6px_6px_18px_#D0DCED,-6px_-6px_18px_#FFFFFF] transition-all duration-300;
+    @apply relative p-1 rounded-2xl bg-[#FAF6EC] border border-amber-300/40 shadow-[6px_6px_18px_#E8DEC7,-6px_-6px_18px_#FFFDF7] transition-all duration-300;
   }
   
   .apple-card-inner {
-    @apply relative w-full h-full p-5 rounded-[calc(1rem-0.0625rem)] bg-[#F0F4F9] shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.9)];
+    @apply relative w-full h-full p-5 rounded-[calc(1rem-0.0625rem)] bg-[#FAF6EC] shadow-[inset_0_1px_2px_0_rgba(255,253,247,0.95)];
   }
 
   .apple-glass {
-    @apply bg-white/85 backdrop-blur-xl border border-white/80 shadow-[6px_6px_18px_#D0DCED,-6px_-6px_18px_#FFFFFF];
+    @apply bg-[#FFFDF7]/88 backdrop-blur-xl border border-amber-300/40 shadow-[6px_6px_18px_#E8DEC7,-6px_-6px_18px_#FFFDF7];
   }
 
   .apple-pill-btn {
