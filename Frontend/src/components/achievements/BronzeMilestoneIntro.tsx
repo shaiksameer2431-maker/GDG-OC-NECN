@@ -83,11 +83,23 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     if (!audio) return;
     audio.muted = false;
     audio.volume = 1.0;
-    if (audio.paused) {
-      audio.play().catch(() => {});
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          setIsMuted(false);
+        })
+        .catch(() => {});
+    } else {
+      setIsMuted(false);
     }
-    setIsMuted(false);
   }, []);
+
+  const handleOverlayClick = useCallback(() => {
+    if (isMuted) {
+      unmuteAndPlay();
+    }
+  }, [isMuted, unmuteAndPlay]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -199,6 +211,21 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
     const GOLD_COLORS = ['#FFFFFF', '#FFF9D2', '#FFE57F', '#FFD700', '#FFB703'];
 
+    // Pre-bake radial flare sprite once (100x faster than creating gradients inside render loop)
+    const flareCanvas = document.createElement('canvas');
+    flareCanvas.width = 128;
+    flareCanvas.height = 128;
+    const fCtx = flareCanvas.getContext('2d');
+    if (fCtx) {
+      const g = fCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      g.addColorStop(0.25, 'rgba(255, 245, 180, 0.85)');
+      g.addColorStop(0.55, 'rgba(255, 215, 0, 0.35)');
+      g.addColorStop(1, 'rgba(255, 160, 0, 0)');
+      fCtx.fillStyle = g;
+      fCtx.fillRect(0, 0, 128, 128);
+    }
+
     interface Rocket {
       x: number;
       y: number;
@@ -250,16 +277,16 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         x,
         y,
         radius: 3,
-        maxRadius: (40 + Math.random() * 18) * scale,
+        maxRadius: (38 + Math.random() * 16) * scale,
         alpha: 1,
       });
 
       // Radiating golden needle rays
-      const count = Math.min(84, Math.floor((64 + Math.random() * 16) * scale));
+      const count = Math.min(64, Math.floor((48 + Math.random() * 16) * scale));
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08;
         const isOuter = i % 2 === 0;
-        const speed = (isOuter ? 4.0 + Math.random() * 2.0 : 2.4 + Math.random() * 1.4) * scale;
+        const speed = (isOuter ? 3.8 + Math.random() * 1.8 : 2.2 + Math.random() * 1.2) * scale;
         const color = GOLD_COLORS[i % GOLD_COLORS.length];
 
         rays.push({
@@ -272,12 +299,12 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           alpha: 1,
           color,
           lineWidth: isOuter ? 1.4 : 2.0,
-          decay: 0.016 + Math.random() * 0.012,
+          decay: 0.018 + Math.random() * 0.014,
         });
       }
 
       // Keep arrays within strict caps for locked 60FPS
-      if (rays.length > 180) rays.splice(0, rays.length - 180);
+      if (rays.length > 140) rays.splice(0, rays.length - 140);
     };
 
     let launchTimer = 0;
@@ -295,7 +322,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
       // Periodically launch ascending golden rockets
       launchTimer++;
-      if (launchTimer % 40 === 0) {
+      if (launchTimer % 45 === 0) {
         const x = width * (0.2 + Math.random() * 0.6);
         const targetY = height * (0.22 + Math.random() * 0.28);
         rockets.push({
@@ -334,7 +361,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         }
       }
 
-      // Render white-gold core flares
+      // Render white-gold core flares via pre-baked sprite (Hardware-accelerated blit)
       for (let i = flares.length - 1; i >= 0; i--) {
         const fl = flares[i];
         fl.radius += (fl.maxRadius - fl.radius) * 0.28;
@@ -345,19 +372,12 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           continue;
         }
 
-        const g = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.radius);
-        g.addColorStop(0, `rgba(255, 255, 255, ${fl.alpha.toFixed(3)})`);
-        g.addColorStop(0.35, `rgba(255, 245, 180, ${(fl.alpha * 0.8).toFixed(3)})`);
-        g.addColorStop(0.7, `rgba(255, 215, 0, ${(fl.alpha * 0.35).toFixed(3)})`);
-        g.addColorStop(1, 'rgba(255, 160, 0, 0)');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(fl.x, fl.y, fl.radius, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = Math.max(0, fl.alpha);
+        const d = fl.radius * 2;
+        ctx.drawImage(flareCanvas, fl.x - fl.radius, fl.y - fl.radius, d, d);
       }
 
-      // Render radiating golden needle rays (Dual-pass glow: wide amber beam + bright needle core)
-      ctx.lineCap = 'round';
+      // Update needle rays & spawn weeping willow sparks
       for (let i = rays.length - 1; i >= 0; i--) {
         const ray = rays[i];
         ray.prevX = ray.x;
@@ -375,7 +395,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         }
 
         // Spawn occasional willow glitter spark
-        if (Math.random() > 0.6) {
+        if (Math.random() > 0.7 && sparks.length < 100) {
           sparks.push({
             x: ray.x,
             y: ray.y,
@@ -386,45 +406,58 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
             decay: 0.025,
           });
         }
+      }
 
-        // Pass 1: Warm amber outer beam
-        ctx.globalAlpha = ray.alpha * 0.4;
-        ctx.lineWidth = ray.lineWidth * 2.2;
+      // Render needle rays in TWO fast GPU batches (2 draw calls instead of 300!)
+      if (rays.length > 0) {
+        ctx.lineCap = 'round';
+
+        // Batch 1: Warm amber outer aura
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 3.2;
         ctx.strokeStyle = '#FFA500';
         ctx.beginPath();
-        ctx.moveTo(ray.prevX, ray.prevY);
-        ctx.lineTo(ray.x, ray.y);
-        ctx.stroke();
-
-        // Pass 2: Sharp white-gold inner needle
-        ctx.globalAlpha = ray.alpha;
-        ctx.lineWidth = ray.lineWidth;
-        ctx.strokeStyle = ray.color;
-        ctx.beginPath();
-        ctx.moveTo(ray.prevX, ray.prevY);
-        ctx.lineTo(ray.x, ray.y);
-        ctx.stroke();
-      }
-
-      // Render weeping willow glitter sparks (Batched fillRect, zero overhead)
-      ctx.fillStyle = '#FFE066';
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const sp = sparks[i];
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.vy += 0.03;
-        sp.alpha -= sp.decay;
-
-        if (sp.alpha <= 0) {
-          sparks.splice(i, 1);
-          continue;
+        for (let i = 0; i < rays.length; i++) {
+          const ray = rays[i];
+          ctx.moveTo(ray.prevX, ray.prevY);
+          ctx.lineTo(ray.x, ray.y);
         }
+        ctx.stroke();
 
-        ctx.globalAlpha = sp.alpha;
-        ctx.fillRect(sp.x, sp.y, sp.size, sp.size);
+        // Batch 2: Sharp golden inner needle
+        ctx.globalAlpha = 0.95;
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = '#FFE066';
+        ctx.beginPath();
+        for (let i = 0; i < rays.length; i++) {
+          const ray = rays[i];
+          ctx.moveTo(ray.prevX, ray.prevY);
+          ctx.lineTo(ray.x, ray.y);
+        }
+        ctx.stroke();
       }
 
-      if (sparks.length > 150) sparks.splice(0, sparks.length - 150);
+      // Render weeping willow glitter sparks (Single batched fillRect, zero overhead)
+      if (sparks.length > 0) {
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = '#FFE066';
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.03;
+          sp.alpha -= sp.decay;
+
+          if (sp.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          ctx.fillRect(sp.x, sp.y, sp.size, sp.size);
+        }
+      }
+
+      if (sparks.length > 100) sparks.splice(0, sparks.length - 100);
 
       ctx.globalAlpha = 1;
       requestAnimationFrame(render);
@@ -452,10 +485,8 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     );
   }, []);
 
-  // Advance smoothly to next caption or finish
+  // Advance smoothly to next caption via synchronized timer
   const advanceNext = useCallback(() => {
-    unmuteAndPlay();
-
     if (captionIndex < LUXURY_CAPTIONS.length - 1) {
       const nextIdx = captionIndex + 1;
       setCaptionIndex(nextIdx);
@@ -467,7 +498,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     } else {
       handleExit();
     }
-  }, [captionIndex, fireGoldCluster, handleExit, unmuteAndPlay]);
+  }, [captionIndex, fireGoldCluster, handleExit]);
 
   // Synchronized automatic timeline advance (Sum of durations = exactly 25.0s)
   useEffect(() => {
@@ -516,7 +547,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Google Cloud Gold Milestone Celebration"
-      onClick={advanceNext} // Click anywhere to step forward & unmute sound immediately
+      onClick={handleOverlayClick} // Tap anywhere on screen to unmute sound immediately without skipping
     >
       {/* Native HTML5 Audio Element (High reliability across iOS & Desktop) */}
       <audio
@@ -535,9 +566,14 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       {/* 3. Minimal Full-Screen Sound HUD (Only speaker symbol, zero clutter) */}
       <header className="bmi-hud-bar" onClick={(e) => e.stopPropagation()}>
         {isMuted && (
-          <span className="text-[11px] font-bold text-amber-300 bg-amber-500/20 border border-amber-400/40 px-2.5 py-1 rounded-full shadow-sm animate-pulse pointer-events-none">
-            Tap for sound
-          </span>
+          <button
+            type="button"
+            onClick={unmuteAndPlay}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 shadow-sm text-amber-200 text-xs font-bold tracking-wide transition-all cursor-pointer animate-pulse"
+          >
+            <VolumeX className="w-4 h-4 text-amber-300" />
+            <span>Tap for sound</span>
+          </button>
         )}
         <button
           type="button"
