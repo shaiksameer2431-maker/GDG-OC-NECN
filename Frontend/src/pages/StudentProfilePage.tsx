@@ -3,7 +3,7 @@ import type { Student, OfficialCourse } from '../types';
 import { Avatar } from '../components/common/Avatar';
 import { MilestonePill, RedemptionPill } from '../components/common/BadgePill';
 import { ProgressRing } from '../components/common/ProgressRing';
-import { GoldMilestoneMedal } from '../components/achievements/GoldMilestoneMedal';
+import goldMilestoneMedal from '../assets/gdg-gold-medal.png';
 import { 
   ArrowLeft, 
   ExternalLink, 
@@ -212,7 +212,11 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                 </span>
                 {student.skillBadgeCount >= 5 && (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-900 border border-amber-400/60 shadow-xs" title="Gold Milestone Achieved (5+ Skill Badges)">
-                    <GoldMilestoneMedal size={16} animate={false} showRibbon={false} />
+                    <img
+                      src={goldMilestoneMedal}
+                      alt="GDG OC NECN gold milestone medal"
+                      className="h-5 w-5 object-contain mix-blend-screen"
+                    />
                     <span>Milestone Achieved</span>
                   </span>
                 )}
@@ -290,7 +294,11 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
           <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
           <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 relative z-10">
             <div className="relative shrink-0 flex items-center justify-center">
-              <GoldMilestoneMedal size={130} animate={true} showRibbon={true} />
+              <img
+                src={goldMilestoneMedal}
+                alt="GDG OC NECN gold milestone medal"
+                className="h-[130px] w-[130px] object-contain mix-blend-screen drop-shadow-[0_10px_10px_rgba(113,70,0,0.28)] motion-safe:animate-[luxuryMedalFloat_4.5s_ease-in-out_infinite]"
+              />
             </div>
             <div className="text-center sm:text-left space-y-1.5 flex-1">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/25 text-amber-900 border border-amber-500/40 shadow-xs">
