@@ -313,16 +313,22 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
     const heartX = Math.min(W * 0.82, W - heart.w * 0.42);
     const heartY = H * 0.68;
 
-    // Glowing heartbeat acoustic shockwave ring
-    if (!reduced && hb > 0.06) {
+    // Glowing heartbeat acoustic shockwave ring (Fast dual stroke, zero shadowBlur overhead)
+    if (!reduced && hb > 0.05) {
       ctx.save();
       ctx.translate(heartX, heartY);
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = `rgba(255, 63, 127, ${(hb * 0.75).toFixed(3)})`;
-      ctx.shadowColor = '#FF3F7F';
-      ctx.shadowBlur = 20;
+      const ringRadius = (heart.w * 0.44) * (1 + hb * 0.6);
+      // Soft outer ring
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = `rgba(255, 63, 127, ${(hb * 0.4).toFixed(3)})`;
       ctx.beginPath();
-      ctx.arc(0, 0, (heart.w * 0.44) * (1 + hb * 0.6), 0, Math.PI * 2);
+      ctx.arc(0, 0, ringRadius, 0, Math.PI * 2);
+      ctx.stroke();
+      // Sharp inner highlight
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = `rgba(255, 220, 240, ${(hb * 0.9).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(0, 0, ringRadius, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }

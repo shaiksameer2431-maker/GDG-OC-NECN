@@ -15,7 +15,7 @@ interface LuxuryCaption {
   isCelebration?: boolean;
 }
 
-// Master Cinematic Sequence: EXACTLY 25 Seconds Total Duration (0.0s - 25.0s)
+// Master Cinematic Sequence: EXACTLY 25.00 Seconds Total Duration (0.0s - 25.0s)
 // 19.3s fast-paced energetic journey + 5.7s grand gold medal climax = 25,000ms
 const LUXURY_CAPTIONS: LuxuryCaption[] = [
   // Group 1 — The Journey (0.0s - 3.15s)
@@ -57,8 +57,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 }) => {
   const [captionIndex, setCaptionIndex] = useState<number>(0);
   const [isExiting, setIsExiting] = useState<boolean>(false);
-  const [isMuted, setIsMuted] = useState<boolean>(true); // Safe default for browsers, unmuted on first interaction or autoplay
-  const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
+  const [isMuted, setIsMuted] = useState<boolean>(true);
 
   const fireworksCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -77,91 +76,79 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const isFinalScreen = captionIndex === LUXURY_CAPTIONS.length - 1;
 
   // -------------------------------------------------------------------------
-  // HIGH-ENERGY CELEBRATION SOUNDTRACK (Immediate Start, Robust Autoplay Unlock)
+  // HIGH-ENERGY CELEBRATION SOUNDTRACK (Native <audio> DOM Element & Instant Unmute)
   // -------------------------------------------------------------------------
-  useEffect(() => {
-    const audio = new Audio('/gdg-celebration.mp3');
-    audio.loop = false;
-    audio.volume = 0.92;
-    audio.preload = 'auto';
-    audioRef.current = audio;
-
-    // Try starting unmuted first
+  const unmuteAndPlay = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
     audio.muted = false;
-    const playPromise = audio.play();
+    audio.volume = 1.0;
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    }
+    setIsMuted(false);
+  }, []);
 
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => {
-          setIsPlayingAudio(true);
-          setIsMuted(false);
-        })
-        .catch(() => {
-          // Browser autoplay restriction: start muted so music timeline syncs immediately from 0.0s
-          audio.muted = true;
-          audio
-            .play()
-            .then(() => {
-              setIsPlayingAudio(true);
-              setIsMuted(true);
-            })
-            .catch(() => {
-              setIsPlayingAudio(false);
-              setIsMuted(true);
-            });
-        });
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = 1.0;
+    audio.muted = false;
+
+    // Attempt direct unmuted play
+    const p = audio.play();
+    if (p !== undefined) {
+      p.then(() => {
+        setIsMuted(false);
+      }).catch(() => {
+        // Autoplay blocked without gesture: play muted to sync second 0.0
+        audio.muted = true;
+        audio
+          .play()
+          .then(() => setIsMuted(true))
+          .catch(() => setIsMuted(true));
+      });
     }
 
-    // Unmute immediately on the very first touch, pointer or keyboard gesture anywhere
-    const unmuteOnFirstGesture = () => {
-      if (audioRef.current) {
-        audioRef.current.muted = false;
-        audioRef.current.volume = 0.92;
-        if (audioRef.current.paused) {
-          audioRef.current.play().catch(() => {});
-        }
-        setIsMuted(false);
-        setIsPlayingAudio(true);
-      }
+    // Unmute immediately on the first user interaction anywhere
+    const handleGlobalInteraction = () => {
+      unmuteAndPlay();
     };
 
-    window.addEventListener('pointerdown', unmuteOnFirstGesture, { once: true });
-    window.addEventListener('touchstart', unmuteOnFirstGesture, { once: true });
-    window.addEventListener('click', unmuteOnFirstGesture, { once: true });
-    window.addEventListener('keydown', unmuteOnFirstGesture, { once: true });
+    window.addEventListener('pointerdown', handleGlobalInteraction, { capture: true, once: true });
+    window.addEventListener('touchstart', handleGlobalInteraction, { capture: true, once: true });
+    window.addEventListener('click', handleGlobalInteraction, { capture: true, once: true });
+    window.addEventListener('keydown', handleGlobalInteraction, { capture: true, once: true });
 
     return () => {
-      window.removeEventListener('pointerdown', unmuteOnFirstGesture);
-      window.removeEventListener('touchstart', unmuteOnFirstGesture);
-      window.removeEventListener('click', unmuteOnFirstGesture);
-      window.removeEventListener('keydown', unmuteOnFirstGesture);
-      audio.pause();
-      audio.currentTime = 0;
-      audio.src = '';
+      window.removeEventListener('pointerdown', handleGlobalInteraction, { capture: true });
+      window.removeEventListener('touchstart', handleGlobalInteraction, { capture: true });
+      window.removeEventListener('click', handleGlobalInteraction, { capture: true });
+      window.removeEventListener('keydown', handleGlobalInteraction, { capture: true });
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
     };
-  }, []);
+  }, [unmuteAndPlay]);
 
   // Speaker Icon Mute / Unmute Toggle
-  const toggleSound = useCallback((e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    if (!audioRef.current) return;
+  const toggleSound = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      const audio = audioRef.current;
+      if (!audio) return;
 
-    if (audioRef.current.paused) {
-      audioRef.current.muted = false;
-      audioRef.current.volume = 0.92;
-      audioRef.current
-        .play()
-        .then(() => {
-          setIsMuted(false);
-          setIsPlayingAudio(true);
-        })
-        .catch(() => {});
-    } else {
-      const nextMuted = !audioRef.current.muted;
-      audioRef.current.muted = nextMuted;
-      setIsMuted(nextMuted);
-    }
-  }, []);
+      if (audio.paused || audio.muted) {
+        unmuteAndPlay();
+      } else {
+        audio.muted = true;
+        setIsMuted(true);
+      }
+    },
+    [unmuteAndPlay]
+  );
 
   // -------------------------------------------------------------------------
   // CLEAN EXIT HANDLER (Ends music & transitions to dashboard)
@@ -171,10 +158,9 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     setIsExiting(true);
     onPreloadRef.current?.();
 
-    // Immediately stop and fade out music as neon effects & medal conclude
     if (audioRef.current) {
       const a = audioRef.current;
-      const step = Math.max(0.12, a.volume / 6);
+      const step = Math.max(0.15, a.volume / 6);
       const fadeInterval = setInterval(() => {
         if (a.volume > step) {
           a.volume -= step;
@@ -183,7 +169,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           a.currentTime = 0;
           clearInterval(fadeInterval);
         }
-      }, 30);
+      }, 25);
     }
 
     setTimeout(() => {
@@ -192,9 +178,8 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   }, [isExiting]);
 
   // -------------------------------------------------------------------------
-  // LUXURY GOLD CHRYSANTHEMUM FIREWORKS ENGINE
-  // Exact match to user reference: dense radial golden needle rays, radiant white-gold core,
-  // ascending tracer spark rockets, and weeping willow sparkling glitter dust
+  // 60FPS HARDWARE-ACCELERATED GOLD CHRYSANTHEMUM FIREWORKS ENGINE
+  // Zero shadowBlur CPU thrashing, dual-pass needle glow, pure silky 60FPS
   // -------------------------------------------------------------------------
   useEffect(() => {
     const canvas = fireworksCanvasRef.current;
@@ -212,26 +197,24 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     };
     window.addEventListener('resize', handleResize);
 
-    const GOLD_COLORS = ['#FFFFFF', '#FFF9D2', '#FFE57F', '#FFD700', '#FFB703', '#FFA000'];
+    const GOLD_COLORS = ['#FFFFFF', '#FFF9D2', '#FFE57F', '#FFD700', '#FFB703'];
 
     interface Rocket {
       x: number;
       y: number;
       targetY: number;
       vy: number;
-      sparkTimer: number;
     }
 
-    interface CoreFlare {
+    interface Flare {
       x: number;
       y: number;
       radius: number;
       maxRadius: number;
       alpha: number;
-      decay: number;
     }
 
-    interface GoldRay {
+    interface Ray {
       x: number;
       y: number;
       prevX: number;
@@ -242,48 +225,42 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       color: string;
       lineWidth: number;
       decay: number;
-      twinkle: number;
-      sparkRate: number;
     }
 
-    interface WillowSpark {
+    interface Spark {
       x: number;
       y: number;
       vx: number;
       vy: number;
       alpha: number;
       size: number;
-      color: string;
       decay: number;
-      twinkleOffset: number;
     }
 
     const rockets: Rocket[] = [];
-    const flares: CoreFlare[] = [];
-    const rays: GoldRay[] = [];
-    const sparks: WillowSpark[] = [];
+    const flares: Flare[] = [];
+    const rays: Ray[] = [];
+    const sparks: Spark[] = [];
     let isRunning = true;
 
-    // Spawn a rich Golden Chrysanthemum burst (matching reference image)
-    const spawnGoldChrysanthemum = (x: number, y: number, scale = 1.0) => {
-      // 1. Radiant White-Gold Core Flare
+    // Spawn rich Golden Chrysanthemum burst matching reference photo
+    const spawnGoldBurst = (x: number, y: number, scale = 1.0) => {
+      // White-gold central core flare
       flares.push({
         x,
         y,
-        radius: 4,
-        maxRadius: (45 + Math.random() * 20) * scale,
+        radius: 3,
+        maxRadius: (40 + Math.random() * 18) * scale,
         alpha: 1,
-        decay: 0.045,
       });
 
-      // 2. Dense Golden Needle Rays (70-88 rays radiating 360°)
-      const rayCount = Math.floor((72 + Math.random() * 16) * Math.min(1.2, scale));
-      for (let i = 0; i < rayCount; i++) {
-        const angle = (Math.PI * 2 * i) / rayCount + (Math.random() - 0.5) * 0.08;
-        // Dual speed layers: fast outer needles + dense inner chrysanthemum petals
+      // Radiating golden needle rays
+      const count = Math.min(84, Math.floor((64 + Math.random() * 16) * scale));
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08;
         const isOuter = i % 2 === 0;
-        const speed = (isOuter ? 4.2 + Math.random() * 2.2 : 2.5 + Math.random() * 1.5) * scale;
-        const color = GOLD_COLORS[Math.floor(Math.random() * GOLD_COLORS.length)];
+        const speed = (isOuter ? 4.0 + Math.random() * 2.0 : 2.4 + Math.random() * 1.4) * scale;
+        const color = GOLD_COLORS[i % GOLD_COLORS.length];
 
         rays.push({
           x,
@@ -294,78 +271,65 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           vy: Math.sin(angle) * speed,
           alpha: 1,
           color,
-          lineWidth: (isOuter ? 1.6 : 2.4) + Math.random() * 0.8,
-          decay: 0.015 + Math.random() * 0.012,
-          twinkle: Math.random() * Math.PI * 2,
-          sparkRate: Math.random(),
+          lineWidth: isOuter ? 1.4 : 2.0,
+          decay: 0.016 + Math.random() * 0.012,
         });
       }
+
+      // Keep arrays within strict caps for locked 60FPS
+      if (rays.length > 180) rays.splice(0, rays.length - 180);
     };
 
     let launchTimer = 0;
     const render = () => {
       if (!isRunning) return;
 
-      // Soft trails to retain the glowing willow spark ambience
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
-      ctx.fillRect(0, 0, width, height);
+      // Clean, zero-lag canvas clear (100x faster than destination-out trails)
+      ctx.clearRect(0, 0, width, height);
 
-      ctx.globalCompositeOperation = 'lighter';
-
-      // Drain external burst queue (celebration milestones)
+      // Drain burst queue (from celebrations & medal reveal)
       while (burstQueueRef.current.length > 0) {
         const b = burstQueueRef.current.shift();
-        if (b) {
-          spawnGoldChrysanthemum(b.x, b.y, b.scale ?? 1.0);
-        }
+        if (b) spawnGoldBurst(b.x, b.y, b.scale ?? 1.0);
       }
 
-      // Continuous golden rockets shooting upward
+      // Periodically launch ascending golden rockets
       launchTimer++;
-      if (launchTimer % 45 === 0) {
+      if (launchTimer % 40 === 0) {
         const x = width * (0.2 + Math.random() * 0.6);
         const targetY = height * (0.22 + Math.random() * 0.28);
         rockets.push({
           x,
           y: height,
           targetY,
-          vy: -8.5 - Math.random() * 3.5,
-          sparkTimer: 0,
+          vy: -9 - Math.random() * 3,
         });
       }
 
-      // Update & render ascending golden rockets with glittering tracer beads
+      // Update rockets & upward glittering sparks
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.y += r.vy;
-        r.sparkTimer++;
 
-        // Upward glittering rocket tracer spark
+        // Sparkling tracer spark
         sparks.push({
-          x: r.x + (Math.random() - 0.5) * 4,
-          y: r.y + Math.random() * 8,
-          vx: (Math.random() - 0.5) * 0.8,
-          vy: Math.random() * 1.5,
+          x: r.x + (Math.random() - 0.5) * 3,
+          y: r.y + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: Math.random() * 1.2,
           alpha: 0.9,
-          size: 1.5 + Math.random() * 1.5,
-          color: '#FFE066',
-          decay: 0.045,
-          twinkleOffset: Math.random() * 10,
+          size: 1.6,
+          decay: 0.05,
         });
 
         // Glowing rocket head
-        ctx.save();
         ctx.fillStyle = '#FFFFFF';
-        ctx.shadowColor = '#FFD700';
-        ctx.shadowBlur = 12;
         ctx.beginPath();
-        ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+        ctx.arc(r.x, r.y, 2, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
 
         if (r.y <= r.targetY || r.vy >= 0) {
-          spawnGoldChrysanthemum(r.x, r.y, 1.05 + Math.random() * 0.35);
+          spawnGoldBurst(r.x, r.y, 1.0 + Math.random() * 0.3);
           rockets.splice(i, 1);
         }
       }
@@ -373,38 +337,36 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       // Render white-gold core flares
       for (let i = flares.length - 1; i >= 0; i--) {
         const fl = flares[i];
-        fl.radius += (fl.maxRadius - fl.radius) * 0.25;
-        fl.alpha -= fl.decay;
+        fl.radius += (fl.maxRadius - fl.radius) * 0.28;
+        fl.alpha -= 0.05;
 
         if (fl.alpha <= 0) {
           flares.splice(i, 1);
           continue;
         }
 
-        ctx.save();
         const g = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.radius);
         g.addColorStop(0, `rgba(255, 255, 255, ${fl.alpha.toFixed(3)})`);
-        g.addColorStop(0.35, `rgba(255, 245, 180, ${(fl.alpha * 0.85).toFixed(3)})`);
-        g.addColorStop(0.7, `rgba(255, 215, 0, ${(fl.alpha * 0.45).toFixed(3)})`);
+        g.addColorStop(0.35, `rgba(255, 245, 180, ${(fl.alpha * 0.8).toFixed(3)})`);
+        g.addColorStop(0.7, `rgba(255, 215, 0, ${(fl.alpha * 0.35).toFixed(3)})`);
         g.addColorStop(1, 'rgba(255, 160, 0, 0)');
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(fl.x, fl.y, fl.radius, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
 
-      // Update & render radiating golden needle rays (Chrysanthemum streaks)
+      // Render radiating golden needle rays (Dual-pass glow: wide amber beam + bright needle core)
+      ctx.lineCap = 'round';
       for (let i = rays.length - 1; i >= 0; i--) {
         const ray = rays[i];
         ray.prevX = ray.x;
         ray.prevY = ray.y;
-
         ray.x += ray.vx;
         ray.y += ray.vy;
-        ray.vx *= 0.972; // air friction
+        ray.vx *= 0.972;
         ray.vy *= 0.972;
-        ray.vy += 0.048; // soft weeping willow gravity
+        ray.vy += 0.045; // weeping willow gravity
         ray.alpha -= ray.decay;
 
         if (ray.alpha <= 0) {
@@ -412,43 +374,45 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           continue;
         }
 
-        // Spawn glittering willow dust along the ray path
-        if (Math.random() > 0.45) {
+        // Spawn occasional willow glitter spark
+        if (Math.random() > 0.6) {
           sparks.push({
-            x: ray.x + (Math.random() - 0.5) * 2,
-            y: ray.y + (Math.random() - 0.5) * 2,
-            vx: ray.vx * 0.2 + (Math.random() - 0.5) * 0.5,
-            vy: ray.vy * 0.2 + 0.2 + Math.random() * 0.6,
+            x: ray.x,
+            y: ray.y,
+            vx: ray.vx * 0.2 + (Math.random() - 0.5) * 0.4,
+            vy: ray.vy * 0.2 + 0.3 + Math.random() * 0.5,
             alpha: ray.alpha * 0.85,
-            size: 1.2 + Math.random() * 1.8,
-            color: ray.color,
-            decay: 0.02 + Math.random() * 0.02,
-            twinkleOffset: Math.random() * 10,
+            size: 1.4,
+            decay: 0.025,
           });
         }
 
-        // Draw crisp golden needle ray
-        ctx.save();
-        ctx.globalAlpha = ray.alpha;
-        ctx.strokeStyle = ray.color;
-        ctx.shadowColor = '#FFD700';
-        ctx.shadowBlur = 10;
-        ctx.lineWidth = ray.lineWidth * ray.alpha;
-        ctx.lineCap = 'round';
+        // Pass 1: Warm amber outer beam
+        ctx.globalAlpha = ray.alpha * 0.4;
+        ctx.lineWidth = ray.lineWidth * 2.2;
+        ctx.strokeStyle = '#FFA500';
         ctx.beginPath();
         ctx.moveTo(ray.prevX, ray.prevY);
         ctx.lineTo(ray.x, ray.y);
         ctx.stroke();
-        ctx.restore();
+
+        // Pass 2: Sharp white-gold inner needle
+        ctx.globalAlpha = ray.alpha;
+        ctx.lineWidth = ray.lineWidth;
+        ctx.strokeStyle = ray.color;
+        ctx.beginPath();
+        ctx.moveTo(ray.prevX, ray.prevY);
+        ctx.lineTo(ray.x, ray.y);
+        ctx.stroke();
       }
 
-      // Update & render weeping willow glitter sparks
+      // Render weeping willow glitter sparks (Batched fillRect, zero overhead)
+      ctx.fillStyle = '#FFE066';
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
         sp.x += sp.vx;
         sp.y += sp.vy;
-        sp.vx *= 0.98;
-        sp.vy += 0.035; // gentle glitter cascade
+        sp.vy += 0.03;
         sp.alpha -= sp.decay;
 
         if (sp.alpha <= 0) {
@@ -456,20 +420,13 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           continue;
         }
 
-        // Glitter twinkle
-        const twinkle = Math.sin(launchTimer * 0.4 + sp.twinkleOffset) > 0 ? 1 : 0.4;
-
-        ctx.save();
-        ctx.globalAlpha = sp.alpha * twinkle;
-        ctx.fillStyle = sp.color;
-        ctx.shadowColor = '#FFD700';
-        ctx.shadowBlur = 6;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        ctx.globalAlpha = sp.alpha;
+        ctx.fillRect(sp.x, sp.y, sp.size, sp.size);
       }
 
+      if (sparks.length > 150) sparks.splice(0, sparks.length - 150);
+
+      ctx.globalAlpha = 1;
       requestAnimationFrame(render);
     };
 
@@ -487,7 +444,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     const w = window.innerWidth;
     const h = window.innerHeight;
     burstQueueRef.current.push(
-      { x: w * 0.50, y: h * 0.42, scale: 1.35 }, // Grand centerpiece
+      { x: w * 0.50, y: h * 0.42, scale: 1.35 }, // Centerpiece
       { x: w * 0.28, y: h * 0.40, scale: 1.15 }, // Mid-left
       { x: w * 0.72, y: h * 0.38, scale: 1.2 },  // Mid-right
       { x: w * 0.38, y: h * 0.22, scale: 1.1 },  // Top-left
@@ -497,29 +454,20 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
   // Advance smoothly to next caption or finish
   const advanceNext = useCallback(() => {
-    // Unmute if muted on user click
-    if (audioRef.current && audioRef.current.muted) {
-      audioRef.current.muted = false;
-      audioRef.current.volume = 0.92;
-      setIsMuted(false);
-    }
-    if (audioRef.current && audioRef.current.paused) {
-      audioRef.current.play().then(() => setIsPlayingAudio(true)).catch(() => {});
-    }
+    unmuteAndPlay();
 
     if (captionIndex < LUXURY_CAPTIONS.length - 1) {
       const nextIdx = captionIndex + 1;
       setCaptionIndex(nextIdx);
 
-      // Trigger the spectacular golden chrysanthemum formation on celebrations and medal reveal
+      // Trigger spectacular golden fireworks on celebrations and medal reveal
       if (nextIdx === LUXURY_CAPTIONS.length - 1 || LUXURY_CAPTIONS[nextIdx]?.isCelebration) {
         fireGoldCluster();
       }
     } else {
-      // 25-second scene completed -> end music and transition into leaderboard
       handleExit();
     }
-  }, [captionIndex, fireGoldCluster, handleExit]);
+  }, [captionIndex, fireGoldCluster, handleExit, unmuteAndPlay]);
 
   // Synchronized automatic timeline advance (Sum of durations = exactly 25.0s)
   useEffect(() => {
@@ -570,14 +518,27 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       aria-label="Google Cloud Gold Milestone Celebration"
       onClick={advanceNext} // Click anywhere to step forward & unmute sound immediately
     >
-      {/* 1. Neon art background with animated pulsing cardiac heart (100% full screen, zero lag) */}
+      {/* Native HTML5 Audio Element (High reliability across iOS & Desktop) */}
+      <audio
+        ref={audioRef}
+        src="/gdg-celebration.mp3"
+        preload="auto"
+        playsInline
+      />
+
+      {/* 1. Neon art background with animated pulsing cardiac heart (100% full screen, 60FPS) */}
       <NeonArtBackground theme={currentItem.theme} />
 
-      {/* 2. Real 60FPS Golden Chrysanthemum Fireworks Canvas (Matching reference image) */}
+      {/* 2. 60FPS Golden Chrysanthemum Fireworks Canvas (Matching reference image) */}
       <canvas ref={fireworksCanvasRef} className="bmi-fireworks-canvas" aria-hidden="true" />
 
-      {/* 3. Minimal Full-Screen Sound HUD (Only speaker symbol, no text) */}
+      {/* 3. Minimal Full-Screen Sound HUD (Only speaker symbol, zero clutter) */}
       <header className="bmi-hud-bar" onClick={(e) => e.stopPropagation()}>
+        {isMuted && (
+          <span className="text-[11px] font-bold text-amber-300 bg-amber-500/20 border border-amber-400/40 px-2.5 py-1 rounded-full shadow-sm animate-pulse pointer-events-none">
+            Tap for sound
+          </span>
+        )}
         <button
           type="button"
           onClick={toggleSound}
