@@ -210,9 +210,9 @@
    LUXURY 3D EXPERIENCE STYLES (Three.js WebGL & 3D Tilt Elements)
    ========================================================================= */
 .luxury-3d-root {
-  --bg: #FBF8F1;
-  --bg2: #F0E9D8;
-  --card: rgba(255, 255, 255, 0.75);
+  --bg: #fffaf0;
+  --bg2: #f3e5c4;
+  --card: rgba(255, 252, 242, 0.68);
   --ink: #14182b;
   --mute: #6b6f85;
   --line: rgba(184, 146, 45, 0.35);
@@ -222,7 +222,11 @@
   --red: #EA4335;
   --yel: #FBBC04;
   --grn: #34A853;
-  --sh: 0 24px 60px rgba(60, 45, 10, 0.14);
+  --sh: 0 24px 60px rgba(108, 73, 11, 0.16);
+  background:
+    radial-gradient(circle at 14% 15%, rgba(255, 207, 75, .2), transparent 20rem),
+    radial-gradient(circle at 88% 36%, rgba(251, 188, 4, .14), transparent 24rem),
+    linear-gradient(135deg, #fffdf7 0%, #f8efd9 48%, #fffaf0 100%);
 }
 
 .luxury-serif {
@@ -253,11 +257,63 @@
   padding: 24px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 20px 48px rgba(60, 45, 10, 0.1);
+  box-shadow: 0 20px 48px rgba(108, 73, 11, 0.12), inset 0 1px rgba(255,255,255,.9);
   transform-style: preserve-3d;
   transition: transform 0.15s ease-out, box-shadow 0.25s;
   position: relative;
   overflow: hidden;
+}
+
+/* Single, premium achievement moment—glass, gold, and uncluttered. */
+.gold-achievement-stage {
+  border: 1px solid rgba(212, 159, 37, .58);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 198, 50, .22), transparent 28rem),
+    linear-gradient(135deg, rgba(36,25,7,.96), rgba(11,13,26,.98));
+  box-shadow: 0 28px 64px rgba(133, 91, 8, .2), inset 0 1px rgba(255,237,170,.2);
+  backdrop-filter: blur(18px);
+}
+
+.gold-achievement-stage::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(225, 176, 56, .3);
+  border-radius: 1.5rem;
+  pointer-events: none;
+}
+
+.gold-achievement-medal {
+  border: 1px solid rgba(224, 171, 43, .72);
+  background: linear-gradient(145deg, rgba(255,216,103,.15), rgba(65,38,2,.28));
+  box-shadow: 0 24px 48px rgba(0,0,0,.42), inset 0 1px rgba(255,229,142,.38);
+}
+
+.gold-achievement-medal-image {
+  width: min(250px, 60vw);
+  aspect-ratio: 1;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 16px 18px rgba(92, 55, 0, .28));
+  animation: luxuryMedalFloat 4.5s ease-in-out infinite;
+}
+
+.gold-achievement-label {
+  display: inline-flex;
+  align-items: center;
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(191, 132, 18, .58);
+  background: rgba(255, 239, 183, .72);
+  color: #633b00;
+  font-size: .74rem;
+  font-weight: 900;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+@keyframes luxuryMedalFloat {
+  50% { transform: translateY(-9px) rotate(1.5deg); }
 }
 
 .luxury-tilt::after {

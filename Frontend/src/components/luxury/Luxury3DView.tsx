@@ -8,7 +8,7 @@ import { BronzeMilestoneExperience } from '../achievements/BronzeMilestoneExperi
 import CloudChampionsScene from '../cloud/CloudChampionsScene';
 import CloudCircuitBackground from '../cloud/CloudCircuitBackground';
 import { DeadlineCountdown } from '../common/DeadlineCountdown';
-import { GoldMilestoneMedal } from '../achievements/GoldMilestoneMedal';
+import goldMilestoneImage from '../../assets/gdg-gold-medal.png';
 
 interface Luxury3DViewProps {
   stats: CohortStats;
@@ -527,24 +527,24 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
       </section>
 
       {/* =========================================================================
-          SECTION 3: THE GOLD MEDAL ACHIEVEMENT & CHAMPIONS
+          SECTION 3: GOLD MILESTONE ACHIEVEMENT
           ========================================================================= */}
       <section id="leaderboard" className="max-w-[1180px] mx-auto px-5 py-16 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 backdrop-blur-md shadow-sm mb-3 luxury-rv">
           <Sparkles className="w-4 h-4 text-amber-700 animate-spin" style={{ animationDuration: '6s' }} />
           <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-amber-900">
-            Official Gold Milestone Celebration
+            Gold Milestone Celebration
           </span>
         </div>
 
         <h2 className="luxury-serif text-3xl sm:text-5xl font-black mb-2 luxury-rv">
-          <span className="luxury-gold">The Gold Medal Achievement</span>
+          <span className="luxury-gold">Gold Milestone Achieved</span>
         </h2>
         <p className="text-slate-700 font-semibold max-w-lg mx-auto text-base sm:text-lg luxury-rv mb-2">
-          Where excellence, unity, and chapter victory take the spotlight.
+          A chapter celebration in gold.
         </p>
         <p className="text-slate-500 max-w-md mx-auto mb-10 text-xs sm:text-sm luxury-rv">
-          Honoring 280 verified achievers and 2,661 skill badges completed. Tap anywhere or click the medal to launch celebratory crackers!
+          Tap the medal to launch a natural gold cracker celebration.
         </p>
 
         {/* Interactive Gold Medal & Champions Stage with 60FPS Crackers */}
@@ -552,7 +552,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
           ref={stageRef}
           id="stage"
           onClick={fireCrackers}
-          className="relative min-h-[460px] rounded-3xl bg-gradient-to-b from-[#FFFDF7] via-[#FDF8EC] to-[#FBF4DE] border-2 border-amber-300/70 shadow-[0_20px_50px_rgba(217,119,6,0.15),12px_12px_32px_#E8DEC7,-12px_-12px_32px_#FFFDF5] p-6 sm:p-8 overflow-hidden luxury-rv cursor-pointer"
+          className="gold-achievement-stage relative min-h-[500px] rounded-[2rem] p-6 sm:p-10 overflow-hidden luxury-rv cursor-pointer"
         >
           {/* Crackers Canvas Background */}
           <canvas
@@ -560,14 +560,14 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
             className="absolute inset-0 w-full h-full pointer-events-none z-10"
           />
 
-          <div ref={siRef} id="si" className="relative z-20 flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8">
+          <div ref={siRef} id="si" className="relative z-20 flex min-h-[430px] flex-col items-center justify-center">
             {/* Rank 2 (Silver) Champion Card */}
             <div
               onClick={(e) => {
                 e.stopPropagation();
                 champion2 && onNavigate('students', champion2.id);
               }}
-              className="w-full max-w-[260px] p-5 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-[6px_6px_18px_#E4D8BE,-6px_-6px_18px_#FFFDF5] hover:shadow-[8px_8px_24px_#DFD1B3,-8px_-8px_24px_#FFFDF5] hover:-translate-y-1 transition-all duration-300 cursor-pointer text-center group"
+              className="hidden"
               title={champion2 ? `Click to view verified profile of ${champion2.fullName}` : undefined}
             >
               <div className="relative mb-3 flex justify-center">
@@ -595,22 +595,16 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
                 e.stopPropagation();
                 fireCrackers();
               }}
-              className="relative flex flex-col items-center justify-center p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-amber-500/15 via-yellow-400/25 to-amber-600/15 border-2 border-amber-400/80 shadow-[0_16px_40px_rgba(217,119,6,0.25),8px_8px_24px_#E8DEC7,-8px_-8px_24px_#FFFDF5] max-w-sm w-full transition-transform hover:scale-102 duration-300 group"
+              className="gold-achievement-medal relative flex flex-col items-center justify-center p-7 sm:p-9 rounded-[1.8rem] max-w-md w-full transition-transform hover:scale-[1.02] duration-500 group"
               title="Click to launch celebration crackers!"
             >
               <div className="absolute -inset-2 rounded-3xl border border-amber-400/40 pointer-events-none animate-pulse" />
-              <GoldMilestoneMedal size={190} animate={true} showRibbon={true} />
+              <img src={goldMilestoneImage} alt="Gold milestone achievement medal" className="gold-achievement-medal-image" />
               <div className="mt-3 text-center space-y-1.5 relative z-10">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/30 text-amber-950 border border-amber-500/50 text-xs font-black uppercase tracking-wider shadow-xs">
                   <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-                  <span>Gold Medalist Chapter</span>
+                  <span>Gold Milestone Achieved</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                  280 Achievers · 2,661 Badges
-                </h3>
-                <p className="text-xs text-slate-700 font-bold">
-                  GDG On-Campus NECN · Gold Milestone
-                </p>
                 <button
                   type="button"
                   onClick={(e) => {
@@ -626,7 +620,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
             </div>
 
             {/* Rank 1 & Rank 3 Champion Cards */}
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-4 w-full max-w-[260px]">
+            <div className="hidden">
               {/* Rank 1 (Gold with Crown) */}
               <div
                 onClick={(e) => {
