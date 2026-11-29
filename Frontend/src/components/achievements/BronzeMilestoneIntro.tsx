@@ -16,40 +16,17 @@ interface LuxuryCaption {
   isCelebration?: boolean;
 }
 
-// Master Cinematic Sequence: EXACTLY 25.00 Seconds Total Duration (0.0s - 25.0s)
-// 19.3s fast-paced energetic journey + 5.7s grand gold medal climax = 25,000ms
+// A concise cinematic sequence keeps every line readable and lets the finale breathe.
+// The soundtrack is deliberately stopped at the end of this 22 second timeline.
 const LUXURY_CAPTIONS: LuxuryCaption[] = [
-  // Group 1 — The Journey (0.0s - 3.15s)
-  { text: 'IT WAS NEVER\nAN EASY JOURNEY.', theme: 'pink', duration: 1050 },
-  { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 1050 },
-  { text: 'BUT WE NEVER\nGAVE UP.', theme: 'pink', duration: 1050 },
-
-  // Group 2 — The Grind (3.15s - 5.45s)
-  { text: 'COUNTLESS LABS.\nLATE NIGHTS.', theme: 'violet', duration: 1150 },
-  { text: 'ONE GOAL.\nWE KEPT MOVING.', theme: 'cyan', duration: 1150 },
-
-  // Group 3 — Together (5.45s - 8.60s)
-  { text: "WE DIDN'T\nDO IT ALONE.", theme: 'cyan', duration: 1050 },
-  { text: 'WE LEARNED\nTOGETHER.', theme: 'cyan', duration: 1050 },
-  { text: 'EVERY EFFORT\nCOUNTED.', theme: 'pink', duration: 1050 },
-
-  // Group 4 — The Community (8.60s - 10.90s)
-  { text: '438 STUDENTS.\nONE COMMUNITY.', theme: 'pink', duration: 1150 },
-  { text: 'ONE UNSTOPPABLE\nTEAM.', theme: 'cyan', duration: 1150 },
-
-  // Group 5 — The Turning Point & Gold (10.90s - 14.45s)
-  { text: 'AND FINALLY...', theme: 'violet', duration: 1000 },
-  { text: 'THE WAIT IS OVER.', theme: 'gold', duration: 1100 },
-  { text: 'WE DID IT!', theme: 'gold', duration: 1100, isCelebration: true },
-  { text: 'WE REACHED\nGOLD!', theme: 'gold', duration: 1350, isCelebration: true },
-
-  // Group 6 — Achievements & Pride (14.45s - 19.30s)
-  { text: '280 ACHIEVERS.\n2,661 SKILL BADGES.', theme: 'gold', duration: 1350 },
-  { text: 'THIS GOLD BELONGS\nTO EVERYONE.', theme: 'pink', duration: 1150 },
-  { text: 'WE MADE IT HAPPEN.', theme: 'rainbow', duration: 1350, isCelebration: true },
-
-  // Final Screen: Grand Gold Medal Reveal (19.30s - 25.0s = exactly 5.7s showcase)
-  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 5700, isCelebration: true },
+  { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 1800 },
+  { text: 'WE LEARNED\nTOGETHER.', theme: 'violet', duration: 1700 },
+  { text: 'ONE COMMUNITY.\nONE UNSTOPPABLE TEAM.', theme: 'pink', duration: 2100 },
+  { text: 'THE WAIT\nIS OVER.', theme: 'gold', duration: 1800 },
+  { text: 'WE REACHED\nGOLD.', theme: 'gold', duration: 2200, isCelebration: true },
+  { text: '280 ACHIEVERS.\n2,661 SKILL BADGES.', theme: 'gold', duration: 2200, isCelebration: true },
+  { text: 'WE MADE IT\nHAPPEN.', theme: 'rainbow', duration: 2000, isCelebration: true },
+  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 8200, isCelebration: true },
 ];
 
 export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
@@ -64,6 +41,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const fireworksCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const audioFadeRef = useRef<number | null>(null);
   const burstQueueRef = useRef<Array<{ x: number; y: number; scale?: number }>>([]);
 
   const onCompleteRef = useRef(onComplete);
@@ -172,16 +150,18 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     setIsExiting(true);
     onPreloadRef.current?.();
 
+    if (audioFadeRef.current) window.clearInterval(audioFadeRef.current);
     if (audioRef.current) {
       const a = audioRef.current;
       const step = Math.max(0.15, a.volume / 6);
-      const fadeInterval = setInterval(() => {
+      audioFadeRef.current = window.setInterval(() => {
         if (a.volume > step) {
           a.volume -= step;
         } else {
           a.pause();
           a.currentTime = 0;
-          clearInterval(fadeInterval);
+          if (audioFadeRef.current) window.clearInterval(audioFadeRef.current);
+          audioFadeRef.current = null;
         }
       }, 25);
     }
@@ -190,6 +170,17 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       onCompleteRef.current?.();
     }, 400);
   }, [isExiting]);
+
+  // The soundtrack belongs exclusively to the celebration overlay; it can never
+  // continue beneath the website after the neon sequence has completed.
+  useEffect(() => () => {
+    if (audioFadeRef.current) window.clearInterval(audioFadeRef.current);
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+  }, []);
 
   // -------------------------------------------------------------------------
   // 60FPS HARDWARE-ACCELERATED GOLD CHRYSANTHEMUM FIREWORKS ENGINE
@@ -201,13 +192,22 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    const resizeCanvas = () => {
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeCanvas();
 
     const handleResize = () => {
       if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      resizeCanvas();
     };
     window.addEventListener('resize', handleResize);
 
@@ -284,7 +284,8 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       });
 
       // Radiating golden needle rays
-      const count = Math.min(64, Math.floor((48 + Math.random() * 16) * scale));
+      // A restrained particle count feels more natural and protects frame time.
+      const count = Math.min(48, Math.floor((36 + Math.random() * 12) * scale));
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08;
         const isOuter = i % 2 === 0;
@@ -306,7 +307,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       }
 
       // Keep arrays within strict caps for locked 60FPS
-      if (rays.length > 140) rays.splice(0, rays.length - 140);
+      if (rays.length > 120) rays.splice(0, rays.length - 120);
     };
 
     let launchTimer = 0;
@@ -459,7 +460,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         }
       }
 
-      if (sparks.length > 100) sparks.splice(0, sparks.length - 100);
+      if (sparks.length > 80) sparks.splice(0, sparks.length - 80);
 
       ctx.globalAlpha = 1;
       requestAnimationFrame(render);
@@ -615,7 +616,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
                 {/* Custom Handcrafted 3D Gold Milestone Medal (Enlarged Luxury 3D Presence) */}
                 <div className="bmi-medal-frame relative z-10 flex items-center justify-center">
-                  <GoldMilestoneMedal size={340} animate={true} showRibbon={true} />
+                  <GoldMilestoneMedal size="clamp(190px, 30vh, 310px)" animate={true} showRibbon={true} />
                 </div>
               </div>
 
