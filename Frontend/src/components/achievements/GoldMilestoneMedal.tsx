@@ -86,12 +86,12 @@ export const GoldMilestoneMedal: React.FC<GoldMilestoneMedalProps> = ({
           {/* Arch Paths for Lettering */}
           <path
             id="gmmTopArch"
-            d="M 80,240 A 80,80 0 0,1 240,240"
+            d="M 68,238 A 92,92 0 0,1 252,238"
             fill="none"
           />
           <path
             id="gmmBottomArch"
-            d="M 88,245 A 72,72 0 0,0 232,245"
+            d="M 78,244 A 82,82 0 0,0 242,244"
             fill="none"
           />
 
@@ -303,16 +303,16 @@ export const GoldMilestoneMedal: React.FC<GoldMilestoneMedalProps> = ({
           <circle cx="160" cy="240" r="54" fill="none" stroke="#7A4500" strokeWidth="1" strokeDasharray="3 2" />
 
           {/* -------------------------------------------------------------
-              ARCHED EMBOSSED LETTERING
+              ARCHED EMBOSSED LETTERING — HIGH CONTRAST & RAZOR SHARP
               ------------------------------------------------------------- */}
           <text
-            fontSize="8.5"
+            fontSize="11.5"
             fontWeight="900"
-            letterSpacing="2"
-            fill="#FFFCE6"
-            stroke="#4A2600"
-            strokeWidth="0.8"
-            style={{ textTransform: 'uppercase', fontVariantNumeric: 'tabular-nums' }}
+            letterSpacing="2.5"
+            fill="#FFFDE8"
+            stroke="#2B0E00"
+            strokeWidth="1.2"
+            style={{ textTransform: 'uppercase', fontVariantNumeric: 'tabular-nums', filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.9))' }}
           >
             <textPath href="#gmmTopArch" startOffset="50%" textAnchor="middle">
               ★ GDG ON CAMPUS NECN ★
@@ -320,151 +320,158 @@ export const GoldMilestoneMedal: React.FC<GoldMilestoneMedalProps> = ({
           </text>
 
           <text
-            fontSize="7"
+            fontSize="9"
             fontWeight="900"
-            letterSpacing="2.2"
-            fill="#FFEDB3"
-            stroke="#4A2600"
-            strokeWidth="0.6"
-            style={{ textTransform: 'uppercase' }}
+            letterSpacing="2.6"
+            fill="#FFEAA0"
+            stroke="#2B0E00"
+            strokeWidth="0.9"
+            style={{ textTransform: 'uppercase', filter: 'drop-shadow(0 1.5px 2px rgba(0,0,0,0.85))' }}
           >
             <textPath href="#gmmBottomArch" startOffset="50%" textAnchor="middle">
-              • CHAPTER EXCELLENCE •
+              ★ CHAPTER EXCELLENCE ★
             </textPath>
           </text>
 
           {/* -------------------------------------------------------------
               CENTERPIECE: 3D GOLDEN PLAQUE WITH "GOLD MILESTONE REACHED"
               ------------------------------------------------------------- */}
-          {/* Top 3D Star Crown */}
-          <g transform="translate(160, 198)">
-            {/* Faceted 5-Point Center Star */}
-            <path
-              d="M 0,-16 L 4.5,-4.5 L 16.5,-4.5 L 7,3 L 10.5,14.5 L 0,7.5 L -10.5,14.5 L -7,3 L -16.5,-4.5 L -4.5,-4.5 Z"
-              fill="url(#gmmGoldRim)"
-              stroke="#542B00"
-              strokeWidth="1.2"
-            />
-            {/* Star Facet Highlights */}
-            <path d="M 0,-16 L 0,7.5 L 4.5,-4.5 Z" fill="#FFFFFF" opacity="0.75" />
-            <path d="M 16.5,-4.5 L 0,7.5 L 7,3 Z" fill="#FFF2A3" opacity="0.9" />
-            <path d="M 10.5,14.5 L 0,7.5 L 0,0 Z" fill="#B27B00" opacity="0.6" />
-            <path d="M -10.5,14.5 L 0,7.5 L -7,3 Z" fill="#8C5200" opacity="0.7" />
-            <path d="M -16.5,-4.5 L 0,7.5 L -4.5,-4.5 Z" fill="#E5A800" opacity="0.8" />
+          {/* Official Google Cloud Brackets Emblem & Color Dots */}
+          <g transform="translate(160, 194)">
+            {/* 3D Google Cloud Brackets */}
+            <text
+              x="0"
+              y="-10"
+              textAnchor="middle"
+              fontSize="14"
+              fontWeight="900"
+              fill="#FFF2A3"
+              stroke="#381500"
+              strokeWidth="0.9"
+              letterSpacing="3.5"
+              style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.8))' }}
+            >
+              &lt; / &gt;
+            </text>
+            {/* Google 4-Color Accent Dots */}
+            <circle cx="-15" cy="5" r="2.4" fill="#4285F4" stroke="#FFF" strokeWidth="0.6" />
+            <circle cx="-5" cy="5" r="2.4" fill="#EA4335" stroke="#FFF" strokeWidth="0.6" />
+            <circle cx="5" cy="5" r="2.4" fill="#FBBC04" stroke="#FFF" strokeWidth="0.6" />
+            <circle cx="15" cy="5" r="2.4" fill="#34A853" stroke="#FFF" strokeWidth="0.6" />
           </g>
 
           {/* Luxury 3D Plaque / Cartouche */}
-          <g id="plaque-banner" transform="translate(160, 242)">
+          <g id="plaque-banner" transform="translate(160, 244)">
             {/* Deep Plaque Shadow */}
             <rect
-              x="-66"
-              y="-19"
-              width="132"
-              height="40"
-              rx="6"
+              x="-73"
+              y="-25"
+              width="146"
+              height="50"
+              rx="7"
               fill="#1F0800"
-              opacity="0.85"
+              opacity="0.92"
             />
             {/* Plaque Gold Bevel */}
             <rect
-              x="-64"
-              y="-21"
-              width="128"
-              height="38"
-              rx="5"
+              x="-71"
+              y="-27"
+              width="142"
+              height="48"
+              rx="6"
               fill="url(#gmmPlaque)"
               stroke="url(#gmmGoldRim)"
-              strokeWidth="2.2"
+              strokeWidth="2.5"
             />
             {/* Inner Gold Wire Inlay */}
             <rect
-              x="-61"
-              y="-18"
-              width="122"
-              height="32"
-              rx="3"
+              x="-67"
+              y="-23"
+              width="134"
+              height="40"
+              rx="4"
               fill="none"
               stroke="#FFE885"
-              strokeWidth="0.8"
-              opacity="0.8"
+              strokeWidth="1.0"
+              opacity="0.85"
             />
 
             {/* Corner Decorative Screws/Rivets */}
-            <circle cx="-57" cy="-14" r="1.4" fill="#FFE57F" />
-            <circle cx="57" cy="-14" r="1.4" fill="#FFE57F" />
-            <circle cx="-57" cy="10" r="1.4" fill="#FFE57F" />
-            <circle cx="57" cy="10" r="1.4" fill="#FFE57F" />
+            <circle cx="-62" cy="-18" r="1.6" fill="#FFE57F" />
+            <circle cx="62" cy="-18" r="1.6" fill="#FFE57F" />
+            <circle cx="-62" cy="12" r="1.6" fill="#FFE57F" />
+            <circle cx="62" cy="12" r="1.6" fill="#FFE57F" />
 
             {/* PRIMARY INSCRIPTION: "GOLD MILESTONE REACHED" */}
             <text
               x="0"
-              y="-5"
+              y="-6"
               textAnchor="middle"
-              fontSize="14.5"
+              fontSize="21"
               fontWeight="900"
               fontFamily="system-ui, -apple-system, sans-serif"
-              letterSpacing="2.5"
-              fill="#FFFBE8"
+              letterSpacing="3.5"
+              fill="#FFFDE8"
               stroke="#2B0E00"
-              strokeWidth="1.2"
-              style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.8))' }}
+              strokeWidth="1.5"
+              style={{ filter: 'drop-shadow(0 3px 3px rgba(0,0,0,0.9))' }}
             >
               GOLD
             </text>
 
             <text
               x="0"
-              y="6"
+              y="7"
               textAnchor="middle"
-              fontSize="8"
+              fontSize="11.5"
               fontWeight="900"
               fontFamily="system-ui, -apple-system, sans-serif"
-              letterSpacing="2"
+              letterSpacing="3"
               fill="#FFD54F"
               stroke="#3B1500"
-              strokeWidth="0.6"
+              strokeWidth="0.8"
             >
               MILESTONE
             </text>
 
             <text
               x="0"
-              y="15"
+              y="18"
               textAnchor="middle"
-              fontSize="7.5"
+              fontSize="10.5"
               fontWeight="900"
               fontFamily="system-ui, -apple-system, sans-serif"
-              letterSpacing="2.8"
+              letterSpacing="4"
               fill="#FFF099"
               stroke="#3B1500"
-              strokeWidth="0.5"
+              strokeWidth="0.7"
             >
               REACHED
             </text>
           </g>
 
-          {/* Sub-Banner Stats: "280 ACHIEVERS • 2,661 BADGES" */}
-          <g transform="translate(160, 277)">
+          {/* Sub-Banner Stats: "280 ACHIEVERS · 2,661 BADGES" */}
+          <g transform="translate(160, 282)">
             <rect
-              x="-48"
-              y="-7"
-              width="96"
-              height="14"
-              rx="7"
+              x="-63"
+              y="-9"
+              width="126"
+              height="18"
+              rx="9"
               fill="#260C00"
               stroke="#D49A00"
-              strokeWidth="1.2"
+              strokeWidth="1.4"
             />
             <text
               x="0"
-              y="3"
+              y="3.5"
               textAnchor="middle"
-              fontSize="6.8"
+              fontSize="7.8"
               fontWeight="900"
-              letterSpacing="1.2"
+              letterSpacing="1.4"
               fill="#FFF4B8"
             >
-              ★ 280 ACHIEVERS ★
+              ★ 280 ACHIEVERS · 2,661 BADGES ★
             </text>
           </g>
 

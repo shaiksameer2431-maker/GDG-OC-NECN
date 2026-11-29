@@ -599,7 +599,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
               title="Click to launch celebration crackers!"
             >
               <div className="absolute -inset-2 rounded-3xl border border-amber-400/40 pointer-events-none animate-pulse" />
-              <GoldMilestoneMedal size={160} animate={true} showRibbon={true} />
+              <GoldMilestoneMedal size={190} animate={true} showRibbon={true} />
               <div className="mt-3 text-center space-y-1.5 relative z-10">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/30 text-amber-950 border border-amber-500/50 text-xs font-black uppercase tracking-wider shadow-xs">
                   <Sparkles className="w-3.5 h-3.5 text-amber-700" />

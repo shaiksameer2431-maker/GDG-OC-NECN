@@ -275,8 +275,8 @@
 
 .bmi-medal-stage {
   position: relative;
-  width: clamp(170px, 23vw, 280px);
-  height: clamp(170px, 23vw, 280px);
+  width: clamp(260px, 34vw, 420px);
+  height: clamp(280px, 36vw, 440px);
   margin-bottom: 0.25rem;
 }
 

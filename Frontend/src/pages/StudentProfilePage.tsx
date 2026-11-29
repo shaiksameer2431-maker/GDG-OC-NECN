@@ -290,7 +290,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
           <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
           <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 relative z-10">
             <div className="relative shrink-0 flex items-center justify-center">
-              <GoldMilestoneMedal size={110} animate={true} showRibbon={true} />
+              <GoldMilestoneMedal size={130} animate={true} showRibbon={true} />
             </div>
             <div className="text-center sm:text-left space-y-1.5 flex-1">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/25 text-amber-900 border border-amber-500/40 shadow-xs">

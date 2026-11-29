@@ -298,49 +298,41 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
       }
     }
 
-    // 3. big tube art (compact constant heart with animated continuous line-drawing effect)
+    // 3. big tube art: multi-layered neon heart with EVERY LINE drawing & shifting neon colors
     const heartX = Math.min(W * 0.84, W - heart.w * 0.48);
     const heartY = H * 0.72;
 
-    // Draw base heart sprite (constant subtle ambient neon glow, zero scale pulsation)
-    ctx.save();
-    ctx.translate(heartX, heartY);
-    ctx.globalAlpha = 0.45;
-    ctx.drawImage(heart.c, -heart.w / 2, -heart.h / 2, heart.w, heart.h);
-    ctx.restore();
-
-    // Symmetrical Real-Time Animated Line-Drawing on the Heart Contour
     if (!reduced) {
-      const cycle = (time * 0.38) % 1;
-      const drawProgress = cycle < 0.78 ? cycle / 0.78 : 1.0;
-      const maxTheta = drawProgress * Math.PI;
+      // 4 Concentric Nested Heart Layers — Every single line actively draws and shifts neon colors
+      const HEART_LAYERS = [
+        { scaleMul: 1.00, speed: 0.36, phase: 0.00, hueOffset: 0 },   // Outer neon line (Magenta/Pink)
+        { scaleMul: 0.76, speed: 0.42, phase: 0.25, hueOffset: 70 },  // Mid-outer neon line (Electric Cyan)
+        { scaleMul: 0.54, speed: 0.48, phase: 0.50, hueOffset: 140 }, // Mid-inner neon line (Neon Violet)
+        { scaleMul: 0.34, speed: 0.54, phase: 0.75, hueOffset: 210 }, // Core inner neon line (24K Gold)
+      ];
 
-      const heartS = heart.w * 0.28;
+      const heartS = heart.w * 0.32;
+      const STEPS = 32;
+
       ctx.save();
       ctx.translate(heartX, heartY - heart.w * 0.04);
 
-      const STEPS = 36;
-      const currentSteps = Math.max(2, Math.floor(STEPS * drawProgress));
+      for (let L = 0; L < HEART_LAYERS.length; L++) {
+        const layer = HEART_LAYERS[L];
+        const layerHue = Math.round((time * 50 + layer.hueOffset) % 360);
+        const cycle = (time * layer.speed + layer.phase) % 1;
+        const drawProgress = cycle < 0.82 ? cycle / 0.82 : 1.0;
+        const maxTheta = drawProgress * Math.PI;
+        const layerS = heartS * layer.scaleMul;
+        const currentSteps = Math.max(2, Math.floor(STEPS * drawProgress));
 
-      // Dual-pass glowing neon strokes (Outer vibrant glow + inner sharp white-hot core)
-      for (const pass of [1, 2]) {
+        // 1. Base ambient neon contour glow for this line
         ctx.beginPath();
-        if (pass === 1) {
-          ctx.lineWidth = 4.2;
-          ctx.strokeStyle = '#FF3399';
-          ctx.globalAlpha = 0.85;
-        } else {
-          ctx.lineWidth = 1.6;
-          ctx.strokeStyle = '#FFFFFF';
-          ctx.globalAlpha = 0.98;
-        }
-
-        // Trace Left and Right lobes symmetrically from top cleft down to bottom tip
         for (const side of [-1, 1]) {
-          for (let s = 0; s <= currentSteps; s++) {
-            const theta = (s / STEPS) * maxTheta;
-            const x = side * heartS * Math.pow(Math.sin(theta), 3);
-            const y = -heartS * (
+          for (let s = 0; s <= STEPS; s++) {
+            const theta = (s / STEPS) * Math.PI;
+            const x = side * layerS * Math.pow(Math.sin(theta), 3);
+            const y = -layerS * (
               0.82 * Math.cos(theta) -
               0.32 * Math.cos(2 * theta) -
               0.12 * Math.cos(3 * theta) -
@@ -350,57 +342,141 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
             else ctx.lineTo(x, y);
           }
         }
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = `hsla(${layerHue}, 100%, 60%, 0.2)`;
         ctx.stroke();
-      }
 
-      // Drawing Stylus Flare Heads (Glowing drawing points actively tracing the lines)
-      if (drawProgress < 0.98) {
-        for (const side of [-1, 1]) {
-          const hx = side * heartS * Math.pow(Math.sin(maxTheta), 3);
-          const hy = -heartS * (
-            0.82 * Math.cos(maxTheta) -
-            0.32 * Math.cos(2 * maxTheta) -
-            0.12 * Math.cos(3 * maxTheta) -
-            0.06 * Math.cos(4 * maxTheta)
-          );
-          // Soft outer spark flare
-          ctx.fillStyle = '#FF66B2';
-          ctx.globalAlpha = 0.9;
+        // 2. Active Animated Line-Drawing Stroke
+        for (const pass of [1, 2]) {
           ctx.beginPath();
-          ctx.arc(hx, hy, 4.5, 0, Math.PI * 2);
-          ctx.fill();
-          // Crisp white center
-          ctx.fillStyle = '#FFFFFF';
-          ctx.globalAlpha = 1.0;
-          ctx.beginPath();
-          ctx.arc(hx, hy, 2.0, 0, Math.PI * 2);
-          ctx.fill();
+          if (pass === 1) {
+            ctx.lineWidth = 3.6;
+            ctx.strokeStyle = `hsla(${layerHue}, 100%, 65%, 0.85)`;
+          } else {
+            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.globalAlpha = 0.95;
+          }
+
+          // Trace Left and Right lobes symmetrically from cleft to tip
+          for (const side of [-1, 1]) {
+            for (let s = 0; s <= currentSteps; s++) {
+              const theta = (s / STEPS) * maxTheta;
+              const x = side * layerS * Math.pow(Math.sin(theta), 3);
+              const y = -layerS * (
+                0.82 * Math.cos(theta) -
+                0.32 * Math.cos(2 * theta) -
+                0.12 * Math.cos(3 * theta) -
+                0.06 * Math.cos(4 * theta)
+              );
+              if (s === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+          }
+          ctx.stroke();
+        }
+
+        // 3. Glowing Stylus Flare Head actively tracing each line
+        if (drawProgress < 0.98) {
+          for (const side of [-1, 1]) {
+            const hx = side * layerS * Math.pow(Math.sin(maxTheta), 3);
+            const hy = -layerS * (
+              0.82 * Math.cos(maxTheta) -
+              0.32 * Math.cos(2 * maxTheta) -
+              0.12 * Math.cos(3 * maxTheta) -
+              0.06 * Math.cos(4 * maxTheta)
+            );
+            // Outer neon sparkle
+            ctx.fillStyle = `hsla(${layerHue}, 100%, 75%, 0.9)`;
+            ctx.beginPath();
+            ctx.arc(hx, hy, 3.8, 0, Math.PI * 2);
+            ctx.fill();
+            // Crisp white center
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(hx, hy, 1.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       }
 
       ctx.restore();
     }
 
+    // Racetrack rings with flowing animated neon strokes & color shifting
     ctx.save();
-    ctx.translate(W * 0.06, H * 0.15);
+    ctx.translate(W * 0.08, H * 0.16);
     ctx.rotate(time * 0.035);
-    ctx.globalAlpha = 0.62 + 0.1 * Math.sin(time * 0.5 + 1);
-    ctx.drawImage(rings.c, -rings.w / 2, -rings.h / 2, rings.w, rings.h);
+    const ringBaseHue = (time * 48) % 360;
+    const ringCount = 5;
+    for (let i = 0; i < ringCount; i++) {
+      const f = 1 - i * 0.16;
+      const rw = Math.max(160, U * 0.46) * f;
+      const rh = rw * 0.46;
+      const rRad = rh / 2;
+      const rHue = Math.round((ringBaseHue + i * 48) % 360);
+      const strokeLen = (time * 70 + i * 35) % (rw * 2);
+
+      ctx.save();
+      ctx.rotate(i * 0.06);
+      ctx.setLineDash([rw * 0.65, rw * 0.35]);
+      ctx.lineDashOffset = -strokeLen;
+
+      // Outer neon stroke
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = `hsla(${rHue}, 100%, 62%, 0.6)`;
+      ctx.beginPath();
+      ctx.moveTo(-rw / 2 + rRad, -rh / 2);
+      ctx.lineTo(rw / 2 - rRad, -rh / 2);
+      ctx.arc(rw / 2 - rRad, 0, rRad, -PI / 2, PI / 2);
+      ctx.lineTo(-rw / 2 + rRad, rh / 2);
+      ctx.arc(-rw / 2 + rRad, 0, rRad, PI / 2, PI * 1.5);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Sharp white inner wire
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.globalAlpha = 0.85;
+      ctx.stroke();
+      ctx.restore();
+    }
     ctx.restore();
 
-    // 4. floating neon doodles with constant scale and subtle drift
-    for (const d of doodles) {
+    // 4. floating neon doodles with active neon color shifting & electric glow
+    for (let i = 0; i < doodles.length; i++) {
+      const d = doodles[i];
       const t = time + d.ph;
       let fl = 1;
       if (!reduced) {
         if (time > d.nextFlick) { d.flickUntil = time + 0.22; d.nextFlick = time + rand(3, 9); }
         if (time < d.flickUntil) fl = Math.sin(time * 95) > 0.15 ? 1 : 0.2;
       }
+      const dHue = Math.round((time * 55 + i * 50) % 360);
+      const r = Math.max(14, d.spec.size * U);
+
       ctx.save();
       ctx.translate(d.spec.x * W + Math.sin(t * 0.3) * 12, d.spec.y * H + Math.cos(t * 0.26) * 14);
       ctx.rotate(d.spec.rot + Math.sin(t * 0.22) * 0.12);
-      ctx.globalAlpha = 0.9 * fl * (0.93 + 0.07 * Math.sin(t * 1.3));
-      ctx.drawImage(d.sp.c, -d.sp.w / 2, -d.sp.h / 2, d.sp.w, d.sp.h);
+
+      // Real-time neon color shifting stroke
+      ctx.scale(r, r);
+      ctx.beginPath();
+      SHAPES[d.spec.s](ctx);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Pass 1: Wide neon bloom
+      ctx.lineWidth = 0.16;
+      ctx.strokeStyle = `hsla(${dHue}, 100%, 65%, ${(0.75 * fl).toFixed(3)})`;
+      ctx.stroke();
+
+      // Pass 2: White-hot inner core
+      ctx.lineWidth = 0.07;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.globalAlpha = 0.95;
+      ctx.stroke();
+
       ctx.restore();
     }
 

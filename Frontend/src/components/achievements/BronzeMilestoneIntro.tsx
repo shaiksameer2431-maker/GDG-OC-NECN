@@ -59,6 +59,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const [captionIndex, setCaptionIndex] = useState<number>(0);
   const [isExiting, setIsExiting] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [isPlayingSound, setIsPlayingSound] = useState<boolean>(false);
 
   const fireworksCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -77,7 +78,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const isFinalScreen = captionIndex === LUXURY_CAPTIONS.length - 1;
 
   // -------------------------------------------------------------------------
-  // HIGH-ENERGY CELEBRATION SOUNDTRACK (Immediate Unmuted Play & Passive Gesture Unlock)
+  // HIGH-ENERGY CELEBRATION SOUNDTRACK (Immediate Unmuted Play & Universal Screen Tap)
   // -------------------------------------------------------------------------
   const unmuteAndPlay = useCallback(() => {
     const audio = audioRef.current;
@@ -88,19 +89,23 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     if (playPromise !== undefined) {
       playPromise
         .then(() => {
+          setIsPlayingSound(true);
           setIsMuted(false);
         })
         .catch(() => {});
     } else {
+      setIsPlayingSound(true);
       setIsMuted(false);
     }
   }, []);
 
+  // Clicking or tapping ANYWHERE on the screen triggers audio immediately if paused
   const handleOverlayClick = useCallback(() => {
-    if (isMuted) {
+    const audio = audioRef.current;
+    if (audio && (audio.paused || audio.muted)) {
       unmuteAndPlay();
     }
-  }, [isMuted, unmuteAndPlay]);
+  }, [unmuteAndPlay]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -109,34 +114,32 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     audio.volume = 1.0;
     audio.muted = false;
 
-    const startAudio = () => {
+    const playWithSound = () => {
       audio.muted = false;
       audio.volume = 1.0;
-      audio.play().catch(() => {});
-      setIsMuted(false);
+      const p = audio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          setIsPlayingSound(true);
+          setIsMuted(false);
+        }).catch(() => {});
+      }
     };
 
-    // Attempt immediate unmuted play
-    const p = audio.play();
-    if (p !== undefined) {
-      p.then(() => {
-        setIsMuted(false);
-      }).catch(() => {
-        // If browser delays audio until any gesture, attach passive triggers
-        window.addEventListener('pointerdown', startAudio, { capture: true, once: true });
-        window.addEventListener('touchstart', startAudio, { capture: true, once: true });
-        window.addEventListener('scroll', startAudio, { capture: true, once: true });
-        window.addEventListener('click', startAudio, { capture: true, once: true });
-        window.addEventListener('keydown', startAudio, { capture: true, once: true });
-      });
-    }
+    // 1. Direct immediate unmuted play attempt on component mount
+    playWithSound();
+
+    // 2. Global window listeners for ANY natural interaction (pointerdown, touchstart, click, keydown)
+    window.addEventListener('pointerdown', playWithSound, { capture: true });
+    window.addEventListener('touchstart', playWithSound, { capture: true });
+    window.addEventListener('click', playWithSound, { capture: true });
+    window.addEventListener('keydown', playWithSound, { capture: true });
 
     return () => {
-      window.removeEventListener('pointerdown', startAudio, { capture: true });
-      window.removeEventListener('touchstart', startAudio, { capture: true });
-      window.removeEventListener('scroll', startAudio, { capture: true });
-      window.removeEventListener('click', startAudio, { capture: true });
-      window.removeEventListener('keydown', startAudio, { capture: true });
+      window.removeEventListener('pointerdown', playWithSound, { capture: true });
+      window.removeEventListener('touchstart', playWithSound, { capture: true });
+      window.removeEventListener('click', playWithSound, { capture: true });
+      window.removeEventListener('keydown', playWithSound, { capture: true });
       if (audio) {
         audio.pause();
         audio.currentTime = 0;
@@ -562,14 +565,24 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       {/* 2. 60FPS Golden Chrysanthemum Fireworks Canvas (Matching reference image) */}
       <canvas ref={fireworksCanvasRef} className="bmi-fireworks-canvas" aria-hidden="true" />
 
-      {/* 3. Minimal Full-Screen Sound HUD (Pure speaker symbol, unmuted by default) */}
+      {/* 3. Minimal Full-Screen Sound HUD (Universal Tap-to-Play & Speaker Toggle) */}
       <header className="bmi-hud-bar" onClick={(e) => e.stopPropagation()}>
+        {!isPlayingSound && (
+          <button
+            type="button"
+            onClick={unmuteAndPlay}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/60 shadow-[0_0_16px_rgba(255,215,0,0.4)] text-amber-200 text-xs font-bold tracking-wide transition-all cursor-pointer animate-pulse"
+          >
+            <Volume2 className="w-4 h-4 text-amber-300" />
+            <span>Tap for sound 🔊</span>
+          </button>
+        )}
         <button
           type="button"
           onClick={toggleSound}
           className="bmi-speaker-btn"
           aria-label={isMuted ? 'Unmute Sound' : 'Mute Sound'}
-          title={isMuted ? 'Click to Mute Sound' : 'Sound is On'}
+          title={isMuted ? 'Click to Unmute Sound' : 'Mute Sound'}
         >
           {isMuted ? (
             <VolumeX className="w-5 h-5 text-amber-300" />
@@ -600,9 +613,9 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
                 {/* Crisp rotating optical rays without blur */}
                 <div className="bmi-medal-rays" aria-hidden="true" />
 
-                {/* Custom Handcrafted 3D Gold Milestone Medal */}
+                {/* Custom Handcrafted 3D Gold Milestone Medal (Enlarged Luxury 3D Presence) */}
                 <div className="bmi-medal-frame relative z-10 flex items-center justify-center">
-                  <GoldMilestoneMedal size={240} animate={true} showRibbon={true} />
+                  <GoldMilestoneMedal size={340} animate={true} showRibbon={true} />
                 </div>
               </div>
 
