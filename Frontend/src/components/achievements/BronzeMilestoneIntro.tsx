@@ -29,36 +29,6 @@ const LUXURY_CAPTIONS: LuxuryCaption[] = [
   { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 8200, isCelebration: true },
 ];
 
-/** Original continuous-line technology clips from the first neon celebration. */
-const LegacyLineArtBackdrop: React.FC = () => (
-  <div className="bmi-legacy-line-art" aria-hidden="true">
-    <svg className="bmi-legacy-clip bmi-legacy-journey" viewBox="0 0 100 100" fill="none">
-      <path d="M10 75Q30 25 50 50T90 25" stroke="#FF007F" strokeWidth="2.5" strokeLinecap="round" className="bmi-line-draw" />
-      <circle cx="90" cy="25" r="3.5" fill="#00F0FF" /><path d="M25 85 50 45 75 85" stroke="#00F0FF" strokeWidth="2" strokeDasharray="4 4" />
-    </svg>
-    <svg className="bmi-legacy-clip bmi-legacy-code" viewBox="0 0 100 100" fill="none">
-      <rect x="15" y="20" width="70" height="50" rx="6" stroke="#A855F7" strokeWidth="2.5" className="bmi-line-draw" />
-      <path d="M15 32H85M30 45l12 10-12 10M50 65h18" stroke="#00F0FF" strokeWidth="2.5" strokeLinecap="round" />
-    </svg>
-    <svg className="bmi-legacy-clip bmi-legacy-unity" viewBox="0 0 100 100" fill="none">
-      <circle cx="35" cy="40" r="14" stroke="#00FF88" strokeWidth="2.5" className="bmi-line-draw" /><circle cx="65" cy="40" r="14" stroke="#00F0FF" strokeWidth="2.5" className="bmi-line-draw" />
-      <path d="M25 78c0-16 20-16 25-16s25 0 25 16" stroke="#FF007F" strokeWidth="2.5" strokeLinecap="round" />
-    </svg>
-    <svg className="bmi-legacy-clip bmi-legacy-community" viewBox="0 0 100 100" fill="none">
-      <circle cx="50" cy="50" r="32" stroke="#00F0FF" strokeWidth="2" strokeDasharray="6 4" /><circle cx="50" cy="22" r="5" fill="#FF007F" /><circle cx="75" cy="62" r="5" fill="#00FF88" /><circle cx="25" cy="62" r="5" fill="#FFB800" />
-      <path d="m50 22 25 40H25Z" stroke="#A855F7" strokeWidth="1.8" />
-    </svg>
-    <svg className="bmi-legacy-clip bmi-legacy-trophy" viewBox="0 0 100 100" fill="none">
-      <path d="M30 20h40c0 25-12 35-20 40-8-5-20-15-20-40Z" stroke="#FFD700" strokeWidth="3" strokeLinecap="round" className="bmi-line-draw" />
-      <path d="M30 30c-12 0-12 15 0 18M70 30c12 0 12 15 0 18M50 60v15M35 75h30" stroke="#FFA500" strokeWidth="2.5" strokeLinecap="round" />
-    </svg>
-    <svg className="bmi-legacy-clip bmi-legacy-cloud" viewBox="0 0 160 105" fill="none">
-      <path d="M38 78C24 78 14 66 14 52c0-13 10-24 23-25C42 15 54 8 68 8c16 0 30 11 33 26 4-2 9-3 14-3 15 0 27 12 27 27v3c10 0 14 5 14 10 0 4-5 7-10 7Z" stroke="#00F0FF" strokeWidth="3.6" strokeLinecap="round" className="bmi-line-draw" />
-      <path d="M44 71c-11 0-19-9-19-20 0-10 8-18 18-19 4-9 14-15 25-15 13 0 24 8 26 20 4-1 8-2 12-2 12 0 22 10 22 22v3c5 0 8 3 8 7 0 4-4 4-8 4Z" stroke="#FF007F" strokeWidth="2.4" opacity=".8" />
-    </svg>
-  </div>
-);
-
 export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   onComplete,
   onPreload,
@@ -609,7 +579,8 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
       {/* Original animated neon-line artwork, restored behind the new premium stage. */}
       <NeonArtBackground theme={currentItem.theme} />
-      <LegacyLineArtBackdrop />
+      {/* The original full-scene neon circuit graphic from the supplied ZIP. */}
+      <div className="bmi-original-graphic-bg" aria-hidden="true" />
 
       {/* Lightweight premium composition layered over the restored line artwork. */}
       <div className="bmi-premium-scene" aria-hidden="true">
