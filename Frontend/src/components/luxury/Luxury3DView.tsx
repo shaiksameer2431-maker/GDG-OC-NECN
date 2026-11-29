@@ -594,10 +594,10 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
                 e.stopPropagation();
                 fireCrackers();
               }}
-              className="relative flex flex-col items-center justify-center p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-amber-500/15 via-yellow-400/25 to-amber-600/15 border-2 border-amber-400/80 shadow-[0_16px_40px_rgba(217,119,6,0.25),8px_8px_24px_#E8DEC7,-8px_-8px_24px_#FFFDF5] backdrop-blur-xl max-w-sm w-full transition-transform hover:scale-102 duration-300 group"
+              className="relative flex flex-col items-center justify-center p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-amber-500/15 via-yellow-400/25 to-amber-600/15 border-2 border-amber-400/80 shadow-[0_16px_40px_rgba(217,119,6,0.25),8px_8px_24px_#E8DEC7,-8px_-8px_24px_#FFFDF5] max-w-sm w-full transition-transform hover:scale-102 duration-300 group"
               title="Click to launch celebration crackers!"
             >
-              <div className="absolute -inset-4 bg-radial from-amber-400/35 to-transparent blur-2xl pointer-events-none animate-pulse" />
+              <div className="absolute -inset-2 rounded-3xl border border-amber-400/40 pointer-events-none animate-pulse" />
               <img
                 src="/gdg-gold-medal.png"
                 alt="Official GDG Gold Medal Achievement"

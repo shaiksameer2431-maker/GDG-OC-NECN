@@ -3,29 +3,35 @@
    - Pure Full-Screen Immersive Neon Experience (NO scene tags, NO caption counters, NO headers)
    - Background: <NeonArtBackground /> (see ./neonArt) — lightweight canvas neon art, no video
    - 100% Hollow, glowing rounded glass neon tube typography
+   - Hardware-accelerated 60FPS fluid transitions without stutter or lag
+   - Ultra-stylish Gold Medal reveal with optical geometric rings (ZERO blur haze)
+   - Fully responsive, balanced non-cropping typography across all viewports
    ========================================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@800;900&family=Plus+Jakarta+Sans:wght@800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@700;800&family=Nunito:wght@800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap');
 
-/* Main Full-Screen Luxury Stage */
+/* Full-Screen Ambient Canvas Overlay */
 .bmi-overlay {
   position: fixed;
   inset: 0;
-  z-index: 99999;
-  background-color: #05020B;
+  width: 100vw;
+  height: 100vh;
+  background-color: #030108;
+  z-index: 999999;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  user-select: none;
   cursor: pointer;
-  padding: 24px;
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  transition: opacity 0.45s ease-out, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
 .bmi-overlay.bmi-exiting {
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.03);
   pointer-events: none;
 }
 
@@ -36,38 +42,42 @@
   width: 100% !important;
   height: 100% !important;
   pointer-events: none;
-  z-index: 4;
+  z-index: 3;
 }
 
-/* -------------------------------------------------------------------------
-   FULL-SCREEN CENTER STAGE
-   No headers, no footers, no extra labels — pure cinematic focus
-   ------------------------------------------------------------------------- */
+/* Pure Full-Screen Center Stage */
 .bmi-fullscreen-stage {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 1200px;
+  height: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  padding: 1.5rem;
+  box-sizing: border-box;
   margin: auto;
 }
 
-/* Big, Full-Screen Rounded Neon Typography */
+/* Big, Full-Screen Rounded Neon Typography — 100% Non-Cropping & Balanced */
 .bmi-luxury-neon-text {
   display: block;
   font-family: 'Comfortaa', 'Nunito', system-ui, sans-serif;
-  font-size: clamp(2.6rem, 7.5vw, 6.2rem);
+  font-size: clamp(1.75rem, 5.8vw, 4.4rem);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.055em;
-  line-height: 1.16;
+  letter-spacing: 0.035em;
+  line-height: 1.2;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  margin: 4px 0;
+  margin: 0.35rem auto;
+  max-width: 95vw;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  will-change: transform, opacity;
 }
 
 /* -------------------------------------------------------------------------
@@ -120,74 +130,74 @@
   filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9));
 }
 
-/* 4. 24K Luxury Gold Neon Tube (Gold Reveal & Milestone) */
+/* 4. Luxury 24K Gold Neon Tube */
 .bmi-tube-gold {
-  -webkit-text-stroke: 3.4px #FFE082;
+  -webkit-text-stroke: 3px #FFE066;
   text-shadow:
     0 0 2px #FFFFFF,
-    0 0 6px #FFF59D,
-    0 0 16px #FFD700,
-    0 0 34px #FFB800,
-    0 0 68px #FF8F00,
-    0 0 115px #FF6F00,
-    0 0 165px rgba(255, 145, 0, 0.65);
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.92));
-  animation: bmiGoldPulse 3s ease-in-out infinite;
+    0 0 5px #FFF9D2,
+    0 0 14px #FFD700,
+    0 0 28px #FFC000,
+    0 0 55px #FFA500,
+    0 0 95px #CC8800,
+    0 0 145px rgba(255, 215, 0, 0.65);
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9));
+  animation: bmiGoldPulse 3s ease-in-out infinite alternate;
 }
 
 @keyframes bmiGoldPulse {
-  0%, 100% {
+  0% {
     text-shadow:
       0 0 2px #FFFFFF,
-      0 0 6px #FFF59D,
-      0 0 16px #FFD700,
-      0 0 34px #FFB800,
-      0 0 68px #FF8F00,
-      0 0 115px #FF6F00,
-      0 0 165px rgba(255, 145, 0, 0.65);
+      0 0 5px #FFF9D2,
+      0 0 14px #FFD700,
+      0 0 28px #FFC000,
+      0 0 55px #FFA500,
+      0 0 95px #CC8800,
+      0 0 145px rgba(255, 215, 0, 0.65);
   }
-  50% {
+  100% {
     text-shadow:
       0 0 3px #FFFFFF,
-      0 0 10px #FFF59D,
-      0 0 24px #FFD700,
-      0 0 46px #FFB800,
-      0 0 88px #FF8F00,
-      0 0 140px #FF6F00,
-      0 0 195px rgba(255, 145, 0, 0.85);
+      0 0 8px #FFF9D2,
+      0 0 20px #FFD700,
+      0 0 38px #FFB300,
+      0 0 75px #FF8800,
+      0 0 120px #E67700,
+      0 0 175px rgba(255, 215, 0, 0.85);
   }
 }
 
-/* 5. Concentric Rainbow Neon Tube (Grand Climax) */
+/* 5. Spectrum Rainbow Animated Tube (Grand Finale) */
 .bmi-tube-rainbow {
   -webkit-text-stroke: 3px #FFFFFF;
   text-shadow:
     0 0 2px #FFFFFF,
-    0 0 6px #FFFFFF,
-    0 0 18px #00F0FF,
-    0 0 36px #A855F7,
-    0 0 62px #FF007F,
-    0 0 100px #FFD700,
-    0 0 155px rgba(0, 240, 255, 0.65);
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.92));
-  animation: bmiRainbowPulse 3.2s ease-in-out infinite;
+    0 0 8px #00F0FF,
+    0 0 18px #FF007F,
+    0 0 36px #FFD700,
+    0 0 65px #A855F7,
+    0 0 110px #00FF88,
+    0 0 160px rgba(255, 0, 127, 0.75);
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.9));
+  animation: bmiRainbowPulse 3.2s ease-in-out infinite alternate;
 }
 
 @keyframes bmiRainbowPulse {
-  0%, 100% {
+  0% {
     text-shadow:
       0 0 2px #FFFFFF,
-      0 0 6px #FFFFFF,
-      0 0 18px #00F0FF,
-      0 0 36px #A855F7,
-      0 0 62px #FF007F,
-      0 0 100px #FFD700,
-      0 0 155px rgba(0, 240, 255, 0.65);
+      0 0 8px #00F0FF,
+      0 0 18px #FF007F,
+      0 0 36px #FFD700,
+      0 0 65px #A855F7,
+      0 0 110px #00FF88,
+      0 0 160px rgba(255, 0, 127, 0.75);
   }
-  50% {
+  100% {
     text-shadow:
-      0 0 3px #FFFFFF,
-      0 0 9px #FFFFFF,
+      0 0 4px #FFFFFF,
+      0 0 12px #FFD700,
       0 0 24px #00F0FF,
       0 0 46px #FF007F,
       0 0 80px #FFD700,
@@ -197,109 +207,18 @@
 }
 
 /* -------------------------------------------------------------------------
-   SMOOTH CINEMATIC TRANSITIONS
-   Natural gas ignition strike on entry -> steady luxury radiance
+   SILKY SMOOTH 60FPS TRANSITION (ZERO FLICKER LAG)
+   Smooth fluid scale and luminous bloom on entry
    ------------------------------------------------------------------------- */
 @keyframes luxuryNeonIgnite {
   0% {
     opacity: 0;
-    transform: scale(0.95);
-    filter: brightness(0.3) drop-shadow(0 16px 28px rgba(0, 0, 0, 0.85));
-  }
-  20% {
-    opacity: 0.92;
-    filter: brightness(2.1) drop-shadow(0 16px 28px rgba(0, 0, 0, 0.85));
-  }
-  32% {
-    opacity: 0.5;
-    filter: brightness(0.75) drop-shadow(0 16px 28px rgba(0, 0, 0, 0.85));
-  }
-  44% {
-    opacity: 1;
-    filter: brightness(1.75) drop-shadow(0 16px 28px rgba(0, 0, 0, 0.85));
-  }
-  60% {
-    transform: scale(1.006);
-    filter: brightness(1.1) drop-shadow(0 16px 28px rgba(0, 0, 0, 0.85));
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    filter: brightness(1) drop-shadow(0 16px 28px rgba(0, 0, 0, 0.85));
-  }
-}
-
-.bmi-caption-ignition {
-  animation: luxuryNeonIgnite 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* -------------------------------------------------------------------------
-   CONCENTRIC MULTI-TUBE NEON CLOUD EMBLEM
-   ------------------------------------------------------------------------- */
-.bmi-concentric-cloud {
-  display: inline-block;
-  vertical-align: middle;
-  filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.75)) drop-shadow(0 0 25px rgba(255, 0, 127, 0.55));
-  animation: bmiCloudGlow 3.5s ease-in-out infinite;
-}
-
-@keyframes bmiCloudGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.75)) drop-shadow(0 0 25px rgba(255, 0, 127, 0.55));
+    transform: scale(0.96) translateY(8px);
+    filter: brightness(0.85);
   }
   50% {
-    filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.95)) drop-shadow(0 0 35px rgba(255, 0, 127, 0.85)) drop-shadow(0 0 50px rgba(255, 215, 0, 0.6));
-  }
-}
-
-/* Final Screen Dashboard Action Button */
-.bmi-enter-btn {
-  padding: 14px 34px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.9) 0%, rgba(168, 85, 247, 0.9) 50%, rgba(255, 0, 127, 0.9) 100%);
-  color: #FFFFFF;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-weight: 900;
-  font-size: 14px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), 0 12px 24px rgba(0, 0, 0, 0.6);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.bmi-enter-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 45px rgba(255, 0, 127, 0.7), 0 16px 30px rgba(0, 0, 0, 0.7);
-}
-
-.bmi-enter-btn:active {
-  transform: scale(0.96);
-}
-
-/* =========================================================================
-   STYLISH GOLD MEDAL REVEAL PRESENTATION
-   Smooth entrance, floating 3D bob, luminous golden rays, and ambient aura
-   ========================================================================= */
-.bmi-medal-reveal-wrapper {
-  animation: bmiMedalRevealIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  width: 100%;
-}
-
-@keyframes bmiMedalRevealIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.5) translateY(35px);
-    filter: brightness(0.2) blur(8px);
-  }
-  60% {
     opacity: 1;
-    transform: scale(1.04) translateY(-4px);
-    filter: brightness(1.25) blur(0px);
+    filter: brightness(1.22);
   }
   100% {
     opacity: 1;
@@ -308,90 +227,320 @@
   }
 }
 
-.bmi-medal-stage {
-  position: relative;
-  width: clamp(200px, 28vw, 320px);
-  height: clamp(200px, 28vw, 320px);
-  margin-bottom: 0.5rem;
+.bmi-caption-ignition {
+  animation: luxuryNeonIgnite 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
 }
 
-/* Radiant Gold Aura behind medal */
-.bmi-medal-aura {
+/* -------------------------------------------------------------------------
+   FLOATING HUD CONTROLS (Sound Toggle & Skip)
+   ------------------------------------------------------------------------- */
+.bmi-hud-bar {
+  position: fixed;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  z-index: 50;
+  pointer-events: auto;
+}
+
+/* Floating Sound Toggle Pill */
+.bmi-sound-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(12, 6, 24, 0.75);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.6);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.bmi-sound-toggle-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 240, 255, 0.85);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+}
+
+.bmi-sound-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+/* Floating Skip Button */
+.bmi-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(12, 6, 24, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bmi-skip-btn:hover {
+  background: rgba(18, 10, 35, 0.9);
+  color: #FFFFFF;
+  border-color: rgba(255, 215, 0, 0.65);
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.bmi-skip-btn:active {
+  transform: scale(0.96);
+}
+
+/* Bottom Glowing Progress Line */
+.bmi-progress-track {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 40;
+}
+
+.bmi-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF007F, #00F0FF, #FFD700);
+  box-shadow: 0 0 12px #FFD700;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Final Screen Dashboard Action Button */
+.bmi-enter-btn {
+  padding: 13px 32px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.95) 0%, rgba(168, 85, 247, 0.95) 50%, rgba(255, 0, 127, 0.95) 100%);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.45), 0 12px 24px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bmi-enter-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 45px rgba(0, 240, 255, 0.75), 0 0 60px rgba(255, 0, 127, 0.55), 0 18px 30px rgba(0, 0, 0, 0.8);
+}
+
+.bmi-enter-btn:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================================
+   STYLISH GOLD MEDAL REVEAL PRESENTATION (ZERO BLUR HAZE, PURE CRISP DEPTH)
+   ========================================================================= */
+.bmi-medal-reveal-wrapper {
+  animation: bmiMedalRevealIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  width: 100%;
+}
+
+@keyframes bmiMedalRevealIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.68) translateY(25px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.bmi-medal-stage {
+  position: relative;
+  width: clamp(170px, 23vw, 280px);
+  height: clamp(170px, 23vw, 280px);
+  margin-bottom: 0.25rem;
+}
+
+/* Crisp Golden Shockwave Ring expanding on entrance (NO BLUR) */
+.bmi-medal-shockwave {
   position: absolute;
-  inset: -15%;
+  inset: -12%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 215, 0, 0.45) 0%, rgba(245, 158, 11, 0.22) 50%, transparent 75%);
-  filter: blur(24px);
-  animation: bmiAuraPulse 3.5s ease-in-out infinite alternate;
+  border: 1.5px solid rgba(255, 215, 0, 0.75);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.45), inset 0 0 20px rgba(255, 215, 0, 0.25);
+  animation: bmiShockwaveExpand 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   pointer-events: none;
 }
 
-@keyframes bmiAuraPulse {
+@keyframes bmiShockwaveExpand {
   0% {
-    transform: scale(0.92);
-    opacity: 0.7;
+    transform: scale(0.72);
+    opacity: 0.95;
+  }
+  65% {
+    opacity: 0.35;
   }
   100% {
-    transform: scale(1.18);
-    opacity: 1;
+    transform: scale(1.38);
+    opacity: 0;
   }
 }
 
-/* Animated Golden Rays Ring */
+/* Outer Concentric Geometric Orbit Ring (NO BLUR) */
+.bmi-medal-orbit-outer {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 215, 0, 0.38);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+  animation: bmiOrbitSpin 32s linear infinite;
+  pointer-events: none;
+}
+
+/* Inner Concentric Orbit Ring with counter-rotation (NO BLUR) */
+.bmi-medal-orbit-inner {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 180, 0, 0.3);
+  border-left-color: rgba(255, 255, 255, 0.8);
+  border-right-color: rgba(255, 215, 0, 0.8);
+  animation: bmiOrbitCounterSpin 18s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes bmiOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bmiOrbitCounterSpin {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Crisp Golden Light Cones (NO BLUR) */
 .bmi-medal-rays {
   position: absolute;
-  inset: -20%;
+  inset: -22%;
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(255, 215, 0, 0.15) 30deg,
-    transparent 60deg,
-    rgba(255, 180, 0, 0.2) 90deg,
-    transparent 120deg,
-    rgba(255, 215, 0, 0.15) 150deg,
-    transparent 180deg,
-    rgba(255, 215, 0, 0.2) 210deg,
-    transparent 240deg,
-    rgba(255, 180, 0, 0.15) 270deg,
+    rgba(255, 215, 0, 0.16) 25deg,
+    transparent 50deg,
+    rgba(255, 180, 0, 0.18) 90deg,
+    transparent 130deg,
+    rgba(255, 215, 0, 0.16) 170deg,
+    transparent 210deg,
+    rgba(255, 215, 0, 0.2) 260deg,
     transparent 300deg,
-    rgba(255, 215, 0, 0.2) 330deg,
+    rgba(255, 180, 0, 0.16) 330deg,
     transparent 360deg
   );
-  animation: bmiRaysSpin 25s linear infinite;
+  animation: bmiOrbitSpin 22s linear infinite;
   pointer-events: none;
 }
 
-@keyframes bmiRaysSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Hero Gold Medal with Floating 3D Depth (NO BLUR HAZE) */
+.bmi-medal-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Hero Gold Medal Image with 3D Float Animation */
 .bmi-gold-medal-hero {
   position: relative;
   z-index: 5;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 40px rgba(255, 215, 0, 0.55));
-  animation: bmiMedalFloat 4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 35px rgba(255, 215, 0, 0.45));
+  animation: bmiMedalFloat 3.8s ease-in-out infinite alternate;
   transform-origin: center center;
 }
 
 @keyframes bmiMedalFloat {
-  0% {
-    transform: translateY(0px) rotate(-1deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(1deg);
-  }
-  100% {
-    transform: translateY(0px) rotate(-1deg);
-  }
+  0% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-7px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(-1deg); }
 }
 
+/* Specular Shimmer passing diagonally across the medal */
+.bmi-medal-shimmer {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 60%
+  );
+  border-radius: 50%;
+  animation: bmiShimmerSweep 5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 6;
+  mix-blend-mode: overlay;
+}
+
+@keyframes bmiShimmerSweep {
+  0%, 70% { transform: translateX(-100%) translateY(-100%); opacity: 0; }
+  80% { opacity: 0.8; }
+  100% { transform: translateX(100%) translateY(100%); opacity: 0; }
+}
+
+/* -------------------------------------------------------------------------
+   RESPONSIVE GRAND TITLE — ZERO CROPPING ON ANY SCREEN
+   ------------------------------------------------------------------------- */
+.bmi-final-neon-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em 0.5em;
+  font-family: 'Comfortaa', 'Nunito', system-ui, sans-serif;
+  font-size: clamp(1.8rem, 5.2vw, 3.6rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-align: center;
+  margin: 0.25rem auto 0.5rem;
+  max-width: 100%;
+  padding: 0 0.5rem;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
