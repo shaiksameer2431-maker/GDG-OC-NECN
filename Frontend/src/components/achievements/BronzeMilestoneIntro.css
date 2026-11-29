@@ -65,10 +65,18 @@
 .bmi-tech-nodes { left: 18%; bottom: 20%; width: 56px; height: 32px; border: 0; background: linear-gradient(90deg, transparent 8%, rgba(130,212,255,.28) 8% 92%, transparent 92%) center/100% 1px no-repeat; box-shadow: none; }
 .bmi-tech-nodes i { position: absolute; width: 7px; height: 7px; border: 1px solid #a4e5ff; border-radius: 50%; background: #0b1c3b; }
 .bmi-tech-nodes i:nth-child(1) { left: 3px; } .bmi-tech-nodes i:nth-child(2) { left: 24px; } .bmi-tech-nodes i:nth-child(3) { right: 3px; }
+.bmi-heritage-art { position: absolute; color: #8eeeff; opacity: .56; overflow: visible; filter: drop-shadow(0 0 7px rgba(54,214,255,.42)); will-change: transform; }
+.bmi-heritage-orbits { width: clamp(150px, 22vw, 290px); top: 11%; left: 5%; color: #82dfff; animation: bmiOrbitDrift 18s ease-in-out infinite alternate; }
+.bmi-heritage-heart { width: clamp(130px, 18vw, 240px); right: 5%; bottom: 10%; color: #ff72bc; animation: bmiHeartFloat 9s ease-in-out infinite alternate; }
+.bmi-heritage-spark { position: absolute; color: #fff0a6; text-shadow: 0 0 12px rgba(255,206,74,.8); font-size: clamp(1rem, 2vw, 1.8rem); animation: bmiSparkPulse 3.5s ease-in-out infinite; }
+.bmi-heritage-spark-one { left: 27%; top: 19%; } .bmi-heritage-spark-two { right: 27%; top: 17%; animation-delay: -1.4s; }
 @keyframes bmiAuroraOne { to { transform: translate3d(15vw, 9vh, 0) scale(1.18); } }
 @keyframes bmiAuroraTwo { to { transform: translate3d(-13vw, -7vh, 0) scale(.88); } }
 @keyframes bmiWave { to { transform: translate3d(0, -2.5vh, 0) scaleX(.94); } }
 @keyframes bmiTechFloat { to { transform: translate3d(0, -10px, 0); } }
+@keyframes bmiOrbitDrift { to { transform: translate3d(12px, 8px, 0) rotate(3deg); } }
+@keyframes bmiHeartFloat { to { transform: translate3d(-10px, -13px, 0) scale(1.04); } }
+@keyframes bmiSparkPulse { 50% { opacity: .32; transform: scale(.78) rotate(25deg); } }
 
 /* Pure Full-Screen Center Stage */
 .bmi-fullscreen-stage {
@@ -509,6 +517,9 @@
   .bmi-luxury-neon-text { font-size: clamp(1.45rem, 8.1vw, 2.25rem); letter-spacing: 0.02em; }
   .bmi-enter-btn { max-width: calc(100vw - 2rem); justify-content: center; text-align: center; }
   .bmi-enter-btn span { white-space: normal; line-height: 1.25; }
+  .bmi-heritage-orbits { left: -8%; top: 14%; opacity: .34; }
+  .bmi-heritage-heart { right: -9%; bottom: 13%; opacity: .34; }
+  .bmi-tech-mark { opacity: .58; }
 }
 
 @media (prefers-reduced-motion: reduce) {

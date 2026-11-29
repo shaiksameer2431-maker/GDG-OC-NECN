@@ -591,6 +591,20 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         <div className="bmi-tech-mark bmi-tech-cloud">☁</div>
         <div className="bmi-tech-mark bmi-tech-code">&lt;/&gt;</div>
         <div className="bmi-tech-mark bmi-tech-nodes"><i /><i /><i /></div>
+        {/* Restored neon heritage graphics — SVG stays crisp without a second animation canvas. */}
+        <svg className="bmi-heritage-art bmi-heritage-orbits" viewBox="0 0 240 150" fill="none">
+          <rect x="12" y="30" width="216" height="88" rx="44" stroke="currentColor" strokeWidth="2" />
+          <rect x="31" y="43" width="178" height="62" rx="31" stroke="currentColor" strokeWidth="2" opacity=".74" />
+          <rect x="50" y="55" width="140" height="38" rx="19" stroke="currentColor" strokeWidth="2" opacity=".48" />
+          <path d="M75 75h90" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" opacity=".55" />
+        </svg>
+        <svg className="bmi-heritage-art bmi-heritage-heart" viewBox="0 0 260 240" fill="none">
+          <path d="M130 211C98 184 30 139 30 77c0-35 26-58 58-58 20 0 34 10 42 25 8-15 22-25 42-25 32 0 58 23 58 58 0 62-68 107-100 134Z" stroke="currentColor" strokeWidth="5" />
+          <path d="M130 190C105 166 52 131 52 82c0-23 17-39 38-39 18 0 31 12 40 29 9-17 22-29 40-29 21 0 38 16 38 39 0 49-53 84-78 108Z" stroke="currentColor" strokeWidth="3" opacity=".72" />
+          <path d="M130 168c-20-20-55-46-55-80 0-13 10-23 23-23 16 0 25 13 32 27 7-14 16-27 32-27 13 0 23 10 23 23 0 34-35 60-55 80Z" stroke="currentColor" strokeWidth="2" opacity=".52" />
+        </svg>
+        <div className="bmi-heritage-spark bmi-heritage-spark-one">✦</div>
+        <div className="bmi-heritage-spark bmi-heritage-spark-two">✧</div>
       </div>
 
       {/* 2. 60FPS Golden Chrysanthemum Fireworks Canvas (Matching reference image) */}
