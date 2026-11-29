@@ -45,7 +45,7 @@
 
 /* A composed, luxury stage: all movement is transform-only so it remains fluid. */
 .bmi-premium-scene { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; background: radial-gradient(circle at 50% 45%, rgba(23,19,42,.24) 0, rgba(8,8,20,.18) 44%, rgba(3,3,10,.34) 100%); }
-.bmi-finale .bmi-premium-scene { background: #020208; }
+.bmi-finale .bmi-premium-scene { background: transparent; }
 .bmi-finale .bmi-premium-scene > * { display: none; }
 .bmi-finale .bmi-medal-halo, .bmi-finale .bmi-medal-pedestal { display: none; }
 .bmi-aurora { position: absolute; width: 58vmax; height: 22vmax; border-radius: 50%; opacity: .28; will-change: transform; }

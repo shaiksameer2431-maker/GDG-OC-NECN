@@ -588,9 +588,9 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         playsInline
       />
 
-      {/* Original animated neon-line artwork stays behind captions, then yields
-          to a clean medal stage for the cinematic finale. */}
-      {!isFinalScreen && <NeonArtBackground theme={currentItem.theme} />}
+      {/* The original moving neon-line artwork remains behind the medal too,
+          so the finale feels connected to the text celebration. */}
+      <NeonArtBackground theme={isFinalScreen ? 'gold' : currentItem.theme} />
 
       {/* Lightweight premium composition layered over the restored line artwork. */}
       <div className="bmi-premium-scene" aria-hidden="true">
