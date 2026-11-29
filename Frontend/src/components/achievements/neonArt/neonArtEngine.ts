@@ -186,13 +186,13 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
   let time = 0, raf = 0, last = 0, running = false;
   let theme: NeonTheme = opts.theme ?? 'pink';
   let hue = PALETTE[theme].hue, spread = PALETTE[theme].spread;
-  let quality = 1, accDt = 0, accN = 0, calm = 0;
+  let quality = 0.72, accDt = 0, accN = 0, calm = 0;
 
   let bg: Sprite, overlay: Sprite, heart: Sprite, rings: Sprite;
   let doodles: { spec: DoodleSpec; sp: Sprite; ph: number; nextFlick: number; flickUntil: number }[] = [];
   let ribbons: Ribbon[] = [];
   let dust: { x: number; y: number; ph: number; s: number }[] = [];
-  const BASE_RIBBONS = 78;
+  const BASE_RIBBONS = 32;
 
   const spawn = (rb?: Ribbon): Ribbon => {
     const a = rand(0, PI * 2), rho = R0 * rand(0.95, 1.55);
@@ -243,7 +243,7 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
       spec, sp: doodleSprite(mk, spec, Math.max(14, spec.size * U), dpr), ph: i * 1.7,
       nextFlick: rand(2, 7), flickUntil: 0,
     }));
-    dust = Array.from({ length: 42 }, () => ({ x: Math.random() * W, y: Math.random() * H, ph: rand(0, 6.3), s: rand(1, 2.2) }));
+    dust = Array.from({ length: 24 }, () => ({ x: Math.random() * W, y: Math.random() * H, ph: rand(0, 6.3), s: rand(1, 2.2) }));
     ribbons = Array.from({ length: BASE_RIBBONS }, () => { const r = spawn(); r.age = rand(0, r.life * 0.7); return r; });
   };
 

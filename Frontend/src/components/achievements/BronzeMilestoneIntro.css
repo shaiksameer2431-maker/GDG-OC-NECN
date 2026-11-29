@@ -282,7 +282,7 @@
    STYLISH GOLD MEDAL REVEAL PRESENTATION (ZERO BLUR HAZE, PURE CRISP DEPTH)
    ========================================================================= */
 .bmi-medal-reveal-wrapper {
-  animation: bmiMedalRevealIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: bmiMedalRevealIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   width: 100%;
 }
 
@@ -469,6 +469,21 @@
   overflow-wrap: normal;
   animation: bmiMusicBeatPulse 0.468s ease-in-out infinite alternate;
 }
+
+/* Slow original-line drawing: it applies only to the restored canvas artwork.
+   No duplicate foreground icons are introduced. */
+.bmi-neon-art { animation: bmiNeonCanvasIn 1.8s ease-out both; }
+@keyframes bmiNeonCanvasIn { from { opacity: 0; transform: scale(1.035); } to { opacity: 1; transform: scale(1); } }
+
+/* The medal arrives like a physical award: ribbon first, clasp, then coin. */
+.bmi-cinematic-medal { animation: bmiMedalPresence 5.8s cubic-bezier(.16,1,.3,1) both; transform-origin: 50% 45%; }
+.gmm-ribbon-reveal { animation: gmmRibbonReveal 1.25s cubic-bezier(.16,1,.3,1) both; transform-origin: 160px 0; }
+.gmm-clasp-reveal { animation: gmmClaspReveal .7s 1s cubic-bezier(.16,1,.3,1) both; transform-origin: 160px 135px; }
+.gmm-disc-reveal { animation: gmmDiscReveal 1.35s 1.35s cubic-bezier(.16,1,.3,1) both; transform-origin: 160px 240px; }
+@keyframes bmiMedalPresence { 0% { opacity: 0; transform: translateY(26px) scale(.76); } 26% { opacity: 1; } 58% { transform: translateY(-3px) scale(1.025); } 100% { transform: translateY(0) scale(1); } }
+@keyframes gmmRibbonReveal { from { opacity: 0; transform: translateY(-72px) scaleY(.28); } to { opacity: 1; transform: translateY(0) scaleY(1); } }
+@keyframes gmmClaspReveal { from { opacity: 0; transform: scale(.25) rotate(-35deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes gmmDiscReveal { 0% { opacity: 0; transform: translateY(38px) scale(.2) rotate(-22deg); } 72% { opacity: 1; transform: translateY(-3px) scale(1.045) rotate(2deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
 
 .bmi-achievement-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .48rem 1rem; border: 1px solid rgba(255,215,110,.68); border-radius: 999px; background: linear-gradient(90deg, rgba(107,58,0,.24), rgba(255,204,73,.17), rgba(107,58,0,.24)); box-shadow: inset 0 1px rgba(255,255,255,.15), 0 0 24px rgba(255,192,47,.18); }
 

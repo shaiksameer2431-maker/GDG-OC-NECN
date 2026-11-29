@@ -16,8 +16,8 @@ interface LuxuryCaption {
   isCelebration?: boolean;
 }
 
-// A concise cinematic sequence keeps every line readable and lets the finale breathe.
-// The soundtrack is deliberately stopped at the end of this 22 second timeline.
+// Strict 27.0 second cinematic timeline. The medal reveal owns the final 13.2s.
+// Audio is stopped before the application becomes interactive.
 const LUXURY_CAPTIONS: LuxuryCaption[] = [
   { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 1800 },
   { text: 'WE LEARNED\nTOGETHER.', theme: 'violet', duration: 1700 },
@@ -26,7 +26,7 @@ const LUXURY_CAPTIONS: LuxuryCaption[] = [
   { text: 'WE REACHED\nGOLD.', theme: 'gold', duration: 2200, isCelebration: true },
   { text: '280 ACHIEVERS.\n2,661 SKILL BADGES.', theme: 'gold', duration: 2200, isCelebration: true },
   { text: 'WE MADE IT\nHAPPEN.', theme: 'rainbow', duration: 2000, isCelebration: true },
-  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 8200, isCelebration: true },
+  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 13200, isCelebration: true },
 ];
 
 export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
@@ -575,6 +575,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         src="/gdg-celebration.mp3"
         preload="auto"
         autoPlay
+        loop={false}
         playsInline
       />
 
@@ -639,7 +640,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
                 {/* Custom Handcrafted 3D Gold Milestone Medal (Enlarged Luxury 3D Presence) */}
                 <div className="bmi-medal-frame relative z-10 flex items-center justify-center">
-                  <GoldMilestoneMedal size="clamp(190px, 30vh, 310px)" animate={true} showRibbon={true} />
+                  <GoldMilestoneMedal className="bmi-cinematic-medal" size="clamp(205px, 32vh, 332px)" animate={true} showRibbon={true} />
                 </div>
                 <div className="bmi-medal-pedestal" aria-hidden="true" />
               </div>

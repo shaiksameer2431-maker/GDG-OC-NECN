@@ -18,7 +18,8 @@ export const NeonArtBackground: React.FC<NeonArtBackgroundProps> = ({ theme }) =
     const canvas = canvasRef.current;
     if (!canvas) return;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const engine = createNeonArt(canvas, { theme: themeRef.current, reducedMotion: reduced });
+    // The original drawing stays visually rich while rendering at a stable 1× density.
+    const engine = createNeonArt(canvas, { theme: themeRef.current, reducedMotion: reduced, maxDpr: 1 });
     engineRef.current = engine;
     engine.resize(window.innerWidth, window.innerHeight);
     engine.start();

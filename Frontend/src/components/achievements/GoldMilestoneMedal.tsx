@@ -105,7 +105,7 @@ export const GoldMilestoneMedal: React.FC<GoldMilestoneMedalProps> = ({
             1. SUSPENSION LANYARD / RIBBON (Google Cloud Signature Stripes)
             ----------------------------------------------------------------- */}
         {showRibbon && (
-          <g id="medal-ribbon">
+          <g id="medal-ribbon" className={animate ? 'gmm-ribbon-reveal' : ''}>
             {/* Left Ribbon Leg */}
             <path
               d="M 125,0 L 160,118 L 110,118 L 82,0 Z"
@@ -161,7 +161,7 @@ export const GoldMilestoneMedal: React.FC<GoldMilestoneMedalProps> = ({
         {/* -----------------------------------------------------------------
             2. SUSPENSION RING & METALLIC CLASP
             ----------------------------------------------------------------- */}
-        <g id="medal-clasp">
+        <g id="medal-clasp" className={animate ? 'gmm-clasp-reveal' : ''}>
           {/* Heavy Top Ring */}
           <ellipse
             cx="160"
@@ -209,7 +209,7 @@ export const GoldMilestoneMedal: React.FC<GoldMilestoneMedalProps> = ({
         {/* -----------------------------------------------------------------
             3. MAIN 24K GOLD MEDALLION (Center at 160, 240, R=104)
             ----------------------------------------------------------------- */}
-        <g id="medal-disc" filter="url(#gmmDropShadow)">
+        <g id="medal-disc" className={animate ? 'gmm-disc-reveal' : ''} filter="url(#gmmDropShadow)">
           {/* Base Rim Disc */}
           <circle cx="160" cy="240" r="104" fill="url(#gmmGoldRim)" />
 
