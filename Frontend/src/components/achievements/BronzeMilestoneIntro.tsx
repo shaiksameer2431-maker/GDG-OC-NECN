@@ -45,6 +45,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const burstQueueRef = useRef<Array<{ x: number; y: number; scale?: number }>>([]);
   const isExitingRef = useRef(false);
   const celebrationActiveRef = useRef(false);
+  const finaleActiveRef = useRef(false);
 
   const onCompleteRef = useRef(onComplete);
   const onPreloadRef = useRef(onPreload);
@@ -59,6 +60,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
   useEffect(() => {
     celebrationActiveRef.current = Boolean(currentItem?.isCelebration);
+    finaleActiveRef.current = captionIndex === LUXURY_CAPTIONS.length - 1;
   }, [currentItem]);
 
   // -------------------------------------------------------------------------
@@ -344,7 +346,12 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
       // Periodically launch ascending golden rockets
       launchTimer++;
-      if (celebrationActiveRef.current && launchTimer % 78 === 0) {
+      if (finaleActiveRef.current && launchTimer % 48 === 0) {
+        // The finale always fires in mirrored left/right pairs.
+        const burstY = height * (0.22 + Math.random() * 0.24);
+        spawnGoldBurst(width * (0.12 + Math.random() * 0.1), burstY, 1.1);
+        spawnGoldBurst(width * (0.78 + Math.random() * 0.1), burstY, 1.1);
+      } else if (celebrationActiveRef.current && launchTimer % 78 === 0) {
         const x = width * (0.2 + Math.random() * 0.6);
         const targetY = height * (0.22 + Math.random() * 0.28);
         rockets.push({

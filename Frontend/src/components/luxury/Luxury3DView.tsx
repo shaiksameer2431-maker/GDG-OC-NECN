@@ -67,7 +67,9 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
     let isRunning = true;
 
     const createBurst = (bx: number, by: number, bcolor: string) => {
-      const count = 38;
+      // Keep the effect dense but capped: both sides can keep firing without
+      // building up enough particles to affect scrolling or rendering.
+      const count = 26;
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 1.4 + Math.random() * 3.6;
@@ -83,6 +85,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
           flicker: Math.random() > 0.4,
         });
       }
+      if (sparks.length > 220) sparks.splice(0, sparks.length - 220);
     };
 
     let ticker = 0;
@@ -98,12 +101,19 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
 
       ticker++;
       // Default two-sided, all-gold celebration—no button interaction required.
-      if (podiumInView && ticker % 54 === 0) {
-        const left = (ticker / 54) % 2 === 0;
+      if (podiumInView && ticker % 36 === 0) {
+        // Both sides fire in the same frame—never alternating single-sided bursts.
+        const y = h * (0.18 + Math.random() * 0.34);
+        const golds = ['#FFF8D1', '#FFE57F', '#FFD700', '#F6B100'];
         createBurst(
-          w * (left ? 0.14 + Math.random() * 0.1 : 0.76 + Math.random() * 0.1),
-          h * (0.18 + Math.random() * 0.34),
-          ['#FFF8D1', '#FFE57F', '#FFD700', '#F6B100'][Math.floor(Math.random() * 4)]
+          w * (0.11 + Math.random() * 0.1),
+          y,
+          golds[Math.floor(Math.random() * golds.length)]
+        );
+        createBurst(
+          w * (0.79 + Math.random() * 0.1),
+          y,
+          golds[Math.floor(Math.random() * golds.length)]
         );
       }
 
@@ -514,29 +524,12 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
           SECTION 3: GOLD MILESTONE ACHIEVEMENT
           ========================================================================= */}
       <section id="leaderboard" className="max-w-[1180px] mx-auto px-5 py-16 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 backdrop-blur-md shadow-sm mb-3 luxury-rv">
-          <Sparkles className="w-4 h-4 text-amber-700 animate-spin" style={{ animationDuration: '6s' }} />
-          <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-amber-900">
-            Gold Milestone Celebration
-          </span>
-        </div>
-
-        <h2 className="luxury-serif text-3xl sm:text-5xl font-black mb-2 luxury-rv">
-          <span className="luxury-gold">Gold Milestone Achieved</span>
-        </h2>
-        <p className="text-slate-700 font-semibold max-w-lg mx-auto text-base sm:text-lg luxury-rv mb-2">
-          A chapter celebration in gold.
-        </p>
-        <p className="text-slate-500 max-w-md mx-auto mb-10 text-xs sm:text-sm luxury-rv">
-          A continuous gold cracker celebration honors the milestone.
-        </p>
-
         {/* Automatic two-sided gold crackers behind a single medal. */}
         <div
           ref={stageRef}
           id="stage"
           onClick={undefined}
-          className="gold-achievement-stage relative min-h-[500px] rounded-[2rem] p-6 sm:p-10 overflow-hidden luxury-rv cursor-pointer"
+          className="gold-achievement-stage relative min-h-[440px] overflow-hidden luxury-rv"
         >
           {/* Crackers Canvas Background */}
           <canvas
@@ -544,7 +537,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
             className="absolute inset-0 w-full h-full pointer-events-none z-10"
           />
 
-          <div ref={siRef} id="si" className="relative z-20 flex min-h-[430px] flex-col items-center justify-center">
+          <div ref={siRef} id="si" className="relative z-20 flex min-h-[440px] flex-col items-center justify-center">
             {/* Rank 2 (Silver) Champion Card */}
             <div
               onClick={(e) => {
@@ -576,16 +569,9 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
             {/* Centerpiece: The Grand Official Gold Medal Achievement Display */}
             <div
               onClick={undefined}
-              className="gold-achievement-medal relative flex flex-col items-center justify-center p-7 sm:p-9 rounded-[1.8rem] max-w-md w-full transition-transform hover:scale-[1.02] duration-500 group"
+              className="gold-achievement-medal relative flex flex-col items-center justify-center transition-transform duration-500 group"
             >
-              <div className="absolute -inset-2 rounded-3xl border border-amber-400/40 pointer-events-none animate-pulse" />
               <img src={goldMilestoneImage} alt="Gold milestone achievement medal" className="gold-achievement-medal-image" />
-              <div className="mt-3 text-center space-y-1.5 relative z-10">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/30 text-amber-950 border border-amber-500/50 text-xs font-black uppercase tracking-wider shadow-xs">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-                  <span>Gold Milestone Achieved</span>
-                </div>
-              </div>
             </div>
 
             {/* Rank 1 & Rank 3 Champion Cards */}

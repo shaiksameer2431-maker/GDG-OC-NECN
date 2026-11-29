@@ -266,31 +266,24 @@
 
 /* Single, premium achievement moment—glass, gold, and uncluttered. */
 .gold-achievement-stage {
-  border: 1px solid rgba(212, 159, 37, .58);
-  background:
-    radial-gradient(circle at 50% 35%, rgba(255, 198, 50, .22), transparent 28rem),
-    linear-gradient(135deg, rgba(36,25,7,.96), rgba(11,13,26,.98));
-  box-shadow: 0 28px 64px rgba(133, 91, 8, .2), inset 0 1px rgba(255,237,170,.2);
-  backdrop-filter: blur(18px);
+  width: 100%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .gold-achievement-stage::before {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px solid rgba(225, 176, 56, .3);
-  border-radius: 1.5rem;
-  pointer-events: none;
+  content: none;
 }
 
 .gold-achievement-medal {
-  border: 1px solid rgba(224, 171, 43, .72);
-  background: linear-gradient(145deg, rgba(255,216,103,.15), rgba(65,38,2,.28));
-  box-shadow: 0 24px 48px rgba(0,0,0,.42), inset 0 1px rgba(255,229,142,.38);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .gold-achievement-medal-image {
-  width: min(250px, 60vw);
+  width: min(310px, 72vw);
   aspect-ratio: 1;
   object-fit: contain;
   mix-blend-mode: screen;
