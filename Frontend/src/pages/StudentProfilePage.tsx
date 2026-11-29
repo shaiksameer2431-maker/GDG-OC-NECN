@@ -3,6 +3,7 @@ import type { Student, OfficialCourse } from '../types';
 import { Avatar } from '../components/common/Avatar';
 import { MilestonePill, RedemptionPill } from '../components/common/BadgePill';
 import { ProgressRing } from '../components/common/ProgressRing';
+import { GoldMilestoneMedal } from '../components/achievements/GoldMilestoneMedal';
 import { 
   ArrowLeft, 
   ExternalLink, 
@@ -210,8 +211,8 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                   Rank #{student.rank}
                 </span>
                 {student.skillBadgeCount >= 5 && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-900 border border-amber-400/60 shadow-xs" title="Official Gold Medalist (5+ Skill Badges)">
-                    <img src="/gdg-gold-medal.png" alt="Gold Medal" className="w-4 h-4 object-contain inline-block" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-900 border border-amber-400/60 shadow-xs" title="Official Gold Medalist (5+ Skill Badges)">
+                    <GoldMilestoneMedal size={16} animate={false} showRibbon={false} />
                     <span>Gold Medalist</span>
                   </span>
                 )}
@@ -288,13 +289,8 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-500/15 via-yellow-400/25 to-amber-600/15 backdrop-blur-xl border-2 border-amber-400/60 shadow-[0_12px_32px_rgba(217,119,6,0.18),8px_8px_24px_#E8DEC7,-8px_-8px_24px_#FFFDF5] p-5 sm:p-7 transition-all duration-300">
           <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
           <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-7 relative z-10">
-            <div className="relative shrink-0">
-              <div className="absolute -inset-3 bg-gradient-to-r from-amber-400 to-yellow-300 rounded-full blur-xl opacity-60 animate-pulse" />
-              <img
-                src="/gdg-gold-medal.png"
-                alt="GDG OC NECN Official Gold Medal"
-                className="relative w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_10px_20px_rgba(180,120,0,0.45)] hover:scale-105 transition-transform"
-              />
+            <div className="relative shrink-0 flex items-center justify-center">
+              <GoldMilestoneMedal size={110} animate={true} showRibbon={true} />
             </div>
             <div className="text-center sm:text-left space-y-1.5 flex-1">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/25 text-amber-900 border border-amber-500/40 shadow-xs">

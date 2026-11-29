@@ -237,8 +237,8 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
       g.addColorStop(0, 'rgba(3,1,8,0)'); g.addColorStop(1, 'rgba(3,1,8,0.55)');
       c.fillStyle = g; c.fillRect(0, 0, W, H);
     });
-    heart = heartSprite(mk, Math.max(260, U * 0.82), dpr);
-    rings = ringsSprite(mk, Math.max(240, U * 0.62), dpr);
+    heart = heartSprite(mk, Math.max(160, U * 0.38), dpr);
+    rings = ringsSprite(mk, Math.max(200, U * 0.52), dpr);
     doodles = DOODLES.map((spec, i) => ({
       spec, sp: doodleSprite(mk, spec, Math.max(14, spec.size * U), dpr), ph: i * 1.7,
       nextFlick: rand(2, 7), flickUntil: 0,
@@ -298,48 +298,88 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
       }
     }
 
-    // 3. big tube art (pre-baked sprites, animated with authentic cardiac heartbeat)
-    const sway = Math.sin(time * 0.25);
-    // Real cardiac heartbeat (lub-dub dual pulse, ~78 bpm)
-    const heartCycle = (time * 1.3) % 1;
-    let hb = 0;
-    if (heartCycle < 0.16) {
-      hb = Math.sin((heartCycle / 0.16) * Math.PI) * 0.22; // lub
-    } else if (heartCycle > 0.22 && heartCycle < 0.42) {
-      hb = Math.sin(((heartCycle - 0.22) / 0.20) * Math.PI) * 0.35; // dub
-    }
-    const heartScale = (1 + 0.03 * Math.sin(time * 0.5)) * (1 + hb);
-    const heartAlpha = clamp(0.72 + hb * 0.75, 0.4, 1);
-    const heartX = Math.min(W * 0.82, W - heart.w * 0.42);
-    const heartY = H * 0.68;
+    // 3. big tube art (compact constant heart with animated continuous line-drawing effect)
+    const heartX = Math.min(W * 0.84, W - heart.w * 0.48);
+    const heartY = H * 0.72;
 
-    // Glowing heartbeat acoustic shockwave ring (Fast dual stroke, zero shadowBlur overhead)
-    if (!reduced && hb > 0.05) {
-      ctx.save();
-      ctx.translate(heartX, heartY);
-      const ringRadius = (heart.w * 0.44) * (1 + hb * 0.6);
-      // Soft outer ring
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = `rgba(255, 63, 127, ${(hb * 0.4).toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(0, 0, ringRadius, 0, Math.PI * 2);
-      ctx.stroke();
-      // Sharp inner highlight
-      ctx.lineWidth = 1.4;
-      ctx.strokeStyle = `rgba(255, 220, 240, ${(hb * 0.9).toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(0, 0, ringRadius, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-
+    // Draw base heart sprite (constant subtle ambient neon glow, zero scale pulsation)
     ctx.save();
     ctx.translate(heartX, heartY);
-    ctx.rotate(-0.08 + sway * 0.035);
-    ctx.scale(heartScale, heartScale);
-    ctx.globalAlpha = heartAlpha;
+    ctx.globalAlpha = 0.45;
     ctx.drawImage(heart.c, -heart.w / 2, -heart.h / 2, heart.w, heart.h);
     ctx.restore();
+
+    // Symmetrical Real-Time Animated Line-Drawing on the Heart Contour
+    if (!reduced) {
+      const cycle = (time * 0.38) % 1;
+      const drawProgress = cycle < 0.78 ? cycle / 0.78 : 1.0;
+      const maxTheta = drawProgress * Math.PI;
+
+      const heartS = heart.w * 0.28;
+      ctx.save();
+      ctx.translate(heartX, heartY - heart.w * 0.04);
+
+      const STEPS = 36;
+      const currentSteps = Math.max(2, Math.floor(STEPS * drawProgress));
+
+      // Dual-pass glowing neon strokes (Outer vibrant glow + inner sharp white-hot core)
+      for (const pass of [1, 2]) {
+        ctx.beginPath();
+        if (pass === 1) {
+          ctx.lineWidth = 4.2;
+          ctx.strokeStyle = '#FF3399';
+          ctx.globalAlpha = 0.85;
+        } else {
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.globalAlpha = 0.98;
+        }
+
+        // Trace Left and Right lobes symmetrically from top cleft down to bottom tip
+        for (const side of [-1, 1]) {
+          for (let s = 0; s <= currentSteps; s++) {
+            const theta = (s / STEPS) * maxTheta;
+            const x = side * heartS * Math.pow(Math.sin(theta), 3);
+            const y = -heartS * (
+              0.82 * Math.cos(theta) -
+              0.32 * Math.cos(2 * theta) -
+              0.12 * Math.cos(3 * theta) -
+              0.06 * Math.cos(4 * theta)
+            );
+            if (s === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Drawing Stylus Flare Heads (Glowing drawing points actively tracing the lines)
+      if (drawProgress < 0.98) {
+        for (const side of [-1, 1]) {
+          const hx = side * heartS * Math.pow(Math.sin(maxTheta), 3);
+          const hy = -heartS * (
+            0.82 * Math.cos(maxTheta) -
+            0.32 * Math.cos(2 * maxTheta) -
+            0.12 * Math.cos(3 * maxTheta) -
+            0.06 * Math.cos(4 * maxTheta)
+          );
+          // Soft outer spark flare
+          ctx.fillStyle = '#FF66B2';
+          ctx.globalAlpha = 0.9;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          // Crisp white center
+          ctx.fillStyle = '#FFFFFF';
+          ctx.globalAlpha = 1.0;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 2.0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+    }
 
     ctx.save();
     ctx.translate(W * 0.06, H * 0.15);
@@ -348,7 +388,7 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
     ctx.drawImage(rings.c, -rings.w / 2, -rings.h / 2, rings.w, rings.h);
     ctx.restore();
 
-    // 4. floating neon doodles with occasional tube flicker & animated heart
+    // 4. floating neon doodles with constant scale and subtle drift
     for (const d of doodles) {
       const t = time + d.ph;
       let fl = 1;
@@ -356,13 +396,10 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
         if (time > d.nextFlick) { d.flickUntil = time + 0.22; d.nextFlick = time + rand(3, 9); }
         if (time < d.flickUntil) fl = Math.sin(time * 95) > 0.15 ? 1 : 0.2;
       }
-      const isHeartDoodle = d.spec.s === 'heart';
-      const dScale = isHeartDoodle ? (1 + hb * 0.45) : 1;
       ctx.save();
       ctx.translate(d.spec.x * W + Math.sin(t * 0.3) * 12, d.spec.y * H + Math.cos(t * 0.26) * 14);
       ctx.rotate(d.spec.rot + Math.sin(t * 0.22) * 0.12);
-      ctx.scale(dScale, dScale);
-      ctx.globalAlpha = 0.9 * fl * (0.93 + 0.07 * Math.sin(t * 1.3)) * (isHeartDoodle ? (0.8 + hb * 0.4) : 1);
+      ctx.globalAlpha = 0.9 * fl * (0.93 + 0.07 * Math.sin(t * 1.3));
       ctx.drawImage(d.sp.c, -d.sp.w / 2, -d.sp.h / 2, d.sp.w, d.sp.h);
       ctx.restore();
     }

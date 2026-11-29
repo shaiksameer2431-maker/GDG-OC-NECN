@@ -57,7 +57,7 @@
   margin: auto;
 }
 
-/* Big, Full-Screen Rounded Neon Typography — 100% Non-Cropping & Fast */
+/* Big, Full-Screen Rounded Neon Typography — Music-Reactive, 100% Non-Cropping & Fast */
 .bmi-luxury-neon-text {
   display: block;
   font-family: 'Comfortaa', 'Nunito', system-ui, sans-serif;
@@ -75,7 +75,20 @@
   word-break: break-word;
   overflow-wrap: break-word;
   text-wrap: balance;
-  will-change: transform, opacity;
+  animation: bmiMusicBeatPulse 0.468s ease-in-out infinite alternate;
+  will-change: transform, filter;
+}
+
+/* Audio-Reactive Music Beat Synchronized Text Animation (~128 BPM) */
+@keyframes bmiMusicBeatPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+  }
+  50% {
+    transform: scale(1.026);
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.85)) drop-shadow(0 0 32px rgba(255, 0, 127, 0.35));
+  }
 }
 
 /* -------------------------------------------------------------------------
@@ -422,4 +435,19 @@
   box-sizing: border-box;
   word-break: break-word;
   overflow-wrap: break-word;
+  animation: bmiMusicBeatPulse 0.468s ease-in-out infinite alternate;
+}
+
+@keyframes gmmSweep {
+  0%, 60% {
+    opacity: 0;
+    transform: rotate(-30deg) translate(-100px, -100px);
+  }
+  75% {
+    opacity: 0.85;
+  }
+  95%, 100% {
+    opacity: 0;
+    transform: rotate(-30deg) translate(100px, 100px);
+  }
 }

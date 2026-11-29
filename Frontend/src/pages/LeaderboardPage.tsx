@@ -3,6 +3,7 @@ import type { Student, CohortStats } from '../types';
 import { Avatar } from '../components/common/Avatar';
 import { MilestonePill, RedemptionPill } from '../components/common/BadgePill';
 import { RankMedal } from '../components/common/RankMedal';
+import { GoldMilestoneMedal } from '../components/achievements/GoldMilestoneMedal';
 import { 
   Search, 
   ArrowUpDown, 
@@ -204,11 +205,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             {/* Official Gold Medalist Badge (5+ Skill Badges) */}
             {eyeStudent.skillBadgeCount >= 5 && (
               <div className="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-400/25 to-amber-500/10 border border-amber-400/60 shadow-xs">
-                <img
-                  src="/gdg-gold-medal.png"
-                  alt="Official Gold Medal"
-                  className="w-11 h-11 object-contain shrink-0 drop-shadow-[0_4px_8px_rgba(217,119,6,0.35)]"
-                />
+                <GoldMilestoneMedal size={42} animate={false} showRibbon={false} />
                 <div>
                   <div className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-amber-900 bg-amber-500/20 px-2 py-0.5 rounded-full">
                     <Sparkles className="w-3 h-3 text-amber-600" />
@@ -610,12 +607,9 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                         {student.fullName}
                       </span>
                       {student.skillBadgeCount >= 5 && (
-                        <img
-                          src="/gdg-gold-medal.png"
-                          alt="Gold Medalist"
-                          className="w-3.5 h-3.5 object-contain shrink-0 inline"
-                          title="Official Gold Medalist (5+ Skill Badges)"
-                        />
+                        <span title="Official Gold Medalist (5+ Skill Badges)" className="inline-block shrink-0">
+                          <GoldMilestoneMedal size={16} animate={false} showRibbon={false} />
+                        </span>
                       )}
                     </div>
                     <div className="flex items-center gap-1.5 mt-0.5">
@@ -738,12 +732,9 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                                 {student.fullName}
                               </span>
                               {student.skillBadgeCount >= 5 && (
-                                <img
-                                  src="/gdg-gold-medal.png"
-                                  alt="Gold Medalist"
-                                  className="w-4 h-4 object-contain shrink-0 inline"
-                                  title="Official Gold Medalist (5+ Skill Badges)"
-                                />
+                                <span title="Official Gold Medalist (5+ Skill Badges)" className="inline-block shrink-0">
+                                  <GoldMilestoneMedal size={18} animate={false} showRibbon={false} />
+                                </span>
                               )}
                               <span className="text-[10px] font-mono text-slate-400 whitespace-nowrap hidden sm:inline">
                                 {student.id}
