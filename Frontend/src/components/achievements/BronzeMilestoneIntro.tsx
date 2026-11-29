@@ -19,14 +19,14 @@ interface LuxuryCaption {
 // Strict 27.0 second cinematic timeline. The medal reveal owns the final 13.2s.
 // Audio is stopped before the application becomes interactive.
 const LUXURY_CAPTIONS: LuxuryCaption[] = [
-  { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 1800 },
-  { text: 'WE LEARNED\nTOGETHER.', theme: 'violet', duration: 1700 },
-  { text: 'ONE COMMUNITY.\nONE UNSTOPPABLE TEAM.', theme: 'pink', duration: 2100 },
-  { text: 'THE WAIT\nIS OVER.', theme: 'gold', duration: 1800 },
-  { text: 'WE REACHED\nGOLD.', theme: 'gold', duration: 2200, isCelebration: true },
-  { text: '280 ACHIEVERS.\n2,661 SKILL BADGES.', theme: 'gold', duration: 2200, isCelebration: true },
-  { text: 'WE MADE IT\nHAPPEN.', theme: 'rainbow', duration: 2000, isCelebration: true },
-  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 13200, isCelebration: true },
+  { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 2600 },
+  { text: 'WE LEARNED\nTOGETHER.', theme: 'violet', duration: 2500 },
+  { text: 'ONE COMMUNITY.\nONE UNSTOPPABLE TEAM.', theme: 'pink', duration: 2900 },
+  { text: 'THE WAIT\nIS OVER.', theme: 'gold', duration: 2400 },
+  { text: 'WE REACHED\nGOLD.', theme: 'gold', duration: 3000, isCelebration: true },
+  { text: '280 ACHIEVERS.\n2,661 SKILL BADGES.', theme: 'gold', duration: 2900, isCelebration: true },
+  { text: 'WE MADE IT\nHAPPEN.', theme: 'rainbow', duration: 2700, isCelebration: true },
+  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 8000, isCelebration: true },
 ];
 
 export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
@@ -563,7 +563,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
   return (
     <div
-      className={`bmi-overlay ${isExiting ? 'bmi-exiting' : ''}`}
+      className={`bmi-overlay ${isExiting ? 'bmi-exiting' : ''} ${isFinalScreen ? 'bmi-finale' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label="Google Cloud Gold Milestone Celebration"
@@ -579,8 +579,9 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         playsInline
       />
 
-      {/* Original animated neon-line artwork, restored behind the new premium stage. */}
-      <NeonArtBackground theme={currentItem.theme} />
+      {/* Original animated neon-line artwork stays behind captions, then yields
+          to a clean medal stage for the cinematic finale. */}
+      {!isFinalScreen && <NeonArtBackground theme={currentItem.theme} />}
 
       {/* Lightweight premium composition layered over the restored line artwork. */}
       <div className="bmi-premium-scene" aria-hidden="true">
@@ -629,13 +630,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
             <div className="bmi-medal-reveal-wrapper flex flex-col items-center justify-center space-y-4 sm:space-y-6">
               {/* Stylish Floating Gold Medal Stage without blur background */}
               <div className="bmi-medal-stage relative flex items-center justify-center">
-                {/* Crisp geometric shockwave ring */}
-                <div className="bmi-medal-shockwave" aria-hidden="true" />
-                {/* Outer and inner mechanical orbit rings */}
-                <div className="bmi-medal-orbit-outer" aria-hidden="true" />
-                <div className="bmi-medal-orbit-inner" aria-hidden="true" />
-                {/* Crisp rotating optical rays without blur */}
-                <div className="bmi-medal-rays" aria-hidden="true" />
                 <div className="bmi-medal-halo" aria-hidden="true" />
 
                 {/* Custom Handcrafted 3D Gold Milestone Medal (Enlarged Luxury 3D Presence) */}
