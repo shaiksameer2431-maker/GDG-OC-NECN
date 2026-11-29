@@ -36,7 +36,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
   const achievementFrames = [
     { name: 'Gold Milestone', threshold: '5+ Labs', tone: 'border-amber-300 bg-amber-50/70', filter: '' },
     { name: 'Silver Milestone', threshold: '3+ Labs', tone: 'border-slate-300 bg-slate-50', filter: 'grayscale brightness-110 contrast-90' },
-    { name: 'Bronze Milestone', threshold: '1+ Lab', tone: 'border-orange-300 bg-orange-50/70', filter: 'sepia saturate-125 hue-rotate-[-14deg] brightness-90' },
+    { name: 'Bronze Milestone', threshold: '1+ Lab', tone: 'border-[#b87333] bg-[#fff4ea]', filter: 'sepia-[.95] saturate-[2.6] hue-rotate-[-24deg] brightness-[.78] contrast-[1.12]' },
   ];
   const bronzeTargetPercentage = Math.round((bronzeAchieversCount / 50) * 100);
 

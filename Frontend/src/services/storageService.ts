@@ -6,7 +6,7 @@ import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 
 const STORAGE_KEYS = {
-  STUDENTS: 'necn_cloud_champions_students_v24',
+  STUDENTS: 'necn_cloud_champions_students_v25',
   ADMIN_VAULT: 'necn_cloud_champions_vault_v24',
   IMPORT_LOGS: 'necn_cloud_champions_import_logs_v24',
   ADMIN_TOKEN: 'necn_cloud_champions_admin_token_v24',
@@ -16,13 +16,13 @@ const STORAGE_KEYS = {
 // Initial import history log
 const INITIAL_IMPORT_LOG: ImportLog = {
   id: 'imp-019',
-  filename: 'GDGC-NECNL [24 Nov].csv',
+  filename: 'GDGC-NECNL [27 Nov].csv',
   fileType: 'CSV',
   insertedCount: 438,
   updatedCount: 0,
   unchangedCount: 0,
   rejectedCount: 0,
-  importedAt: '2026-11-24T12:09:00.000Z',
+  importedAt: '2026-11-27T12:09:00.000Z',
   importedBy: 'system',
   errorSummary: []
 };

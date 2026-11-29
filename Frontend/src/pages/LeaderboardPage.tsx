@@ -2,7 +2,6 @@ import React, { useState, useMemo, useEffect } from 'react';
 import type { Student, CohortStats } from '../types';
 import { Avatar } from '../components/common/Avatar';
 import { MilestonePill, RedemptionPill } from '../components/common/BadgePill';
-import { RankMedal } from '../components/common/RankMedal';
 import { GoldMilestoneMedal } from '../components/achievements/GoldMilestoneMedal';
 import { 
   Search, 
@@ -37,7 +36,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   const [redemptionFilter, setRedemptionFilter] = useState<'all' | 'redeemed' | 'not-redeemed'>('all');
   const [milestoneFilter, setMilestoneFilter] = useState<string>('all');
   const [badgeFilter, setBadgeFilter] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<'rank' | 'points' | 'badges' | 'name'>('rank');
+  const [sortBy, setSortBy] = useState<'rank' | 'points' | 'badges' | 'name'>('name');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState<number>(25);
@@ -175,16 +174,8 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-slate-200/80 pb-3">
               <div className="flex items-center gap-3">
-                <Avatar name={eyeStudent.fullName} rank={eyeStudent.rank} size="md" />
+                <Avatar name={eyeStudent.fullName} size="md" />
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-xs font-bold text-blue-600">
-                      Rank #{eyeStudent.rank}
-                    </span>
-                    {eyeStudent.rank <= 3 && (
-                      <RankMedal rank={eyeStudent.rank as 1 | 2 | 3} size="sm" />
-                    )}
-                  </div>
                   <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
                     {eyeStudent.fullName}
                   </h3>
@@ -515,7 +506,6 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
               onChange={(e) => setSortBy(e.target.value as any)}
               className="neo-inset px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs text-slate-700 focus:outline-none cursor-pointer"
             >
-              <option value="rank">Rank</option>
               <option value="points">Points</option>
               <option value="badges">Badges</option>
               <option value="name">Name</option>
@@ -566,35 +556,15 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
               </button>
             </div>
           ) : (
-            paginatedStudents.map((student) => {
-              const isTopOne = student.rank === 1;
-              const isTopTwo = student.rank === 2;
-              const isTopThree = student.rank === 3;
-
-              return (
+            paginatedStudents.map((student) => (
                 <div
                   key={student.id}
                   onClick={() => handleRowClick(student)}
                   className="px-3 py-2.5 flex items-center gap-2.5 transition-colors active:bg-blue-50/40 bg-white/40 hover:bg-white/70 cursor-pointer"
                 >
-                  {/* Column 1: Rank Badge (Fixed width 32px) */}
-                  <div className="w-8 shrink-0 flex items-center justify-center">
-                    {isTopOne ? (
-                      <RankMedal rank={1} size="sm" />
-                    ) : isTopTwo ? (
-                      <RankMedal rank={2} size="sm" />
-                    ) : isTopThree ? (
-                      <RankMedal rank={3} size="sm" />
-                    ) : (
-                      <span className="text-slate-500 font-bold font-mono text-xs">
-                        #{student.rank}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Column 2: Avatar (Fixed width 28px) */}
+                  {/* Avatar */}
                   <div className="relative shrink-0">
-                    <Avatar name={student.fullName} rank={student.rank} size="sm" />
+                    <Avatar name={student.fullName} size="sm" />
                     {student.skillBadgeCount >= 5 && (
                       <span className="absolute -right-1 -bottom-1 grid h-4 w-4 place-items-center rounded-full border border-amber-100 bg-gradient-to-br from-amber-200 to-amber-600 text-[9px] text-white shadow-sm" title="Gold Milestone Achieved · 5+ Skill Badges">★</span>
                     )}
@@ -651,8 +621,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                     </span>
                   </div>
                 </div>
-              );
-            })
+            ))
           )}
         </div>
       </div>
@@ -672,7 +641,6 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           <table className="w-full text-left text-xs border-collapse min-w-[580px]">
             <thead>
               <tr className="bg-[#E9F0F8] border-b border-slate-200/80 text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-600 font-bold">
-                <th className="py-3 sm:py-4 px-3 sm:px-4 w-14 sm:w-16 text-center whitespace-nowrap">Rank</th>
                 <th className="py-3 sm:py-4 px-3 sm:px-4 whitespace-nowrap">Student</th>
                 <th className="py-3 sm:py-4 px-3 sm:px-4 w-28 sm:w-32 whitespace-nowrap">Skill Badges</th>
                 <th className="py-3 sm:py-4 px-3 sm:px-4 w-32 sm:w-36 whitespace-nowrap">Milestone</th>
@@ -683,7 +651,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             <tbody className="divide-y divide-slate-200/60 font-medium">
               {paginatedStudents.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-500">
+                  <td colSpan={5} className="py-12 text-center text-slate-500">
                     <p className="text-sm font-semibold text-slate-700">No students match the selected filter criteria.</p>
                     <button
                       onClick={() => {
@@ -699,37 +667,17 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                   </td>
                 </tr>
               ) : (
-                paginatedStudents.map((student) => {
-                  const isTopOne = student.rank === 1;
-                  const isTopTwo = student.rank === 2;
-                  const isTopThree = student.rank === 3;
-
-                  return (
+                paginatedStudents.map((student) => (
                     <tr
                       key={student.id}
                       onClick={() => handleRowClick(student)}
                       className="group hover:bg-white/80 cursor-pointer transition-colors"
                     >
-                      {/* Rank Column */}
-                      <td className="py-3.5 px-4 text-center whitespace-nowrap">
-                        {isTopOne ? (
-                          <RankMedal rank={1} size="md" />
-                        ) : isTopTwo ? (
-                          <RankMedal rank={2} size="md" />
-                        ) : isTopThree ? (
-                          <RankMedal rank={3} size="md" />
-                        ) : (
-                          <span className="text-slate-500 font-bold font-mono text-xs">
-                            #{student.rank}
-                          </span>
-                        )}
-                      </td>
-
                       {/* Student Column with Avatar */}
                       <td className="py-3.5 px-4 text-left">
                         <div className="flex items-center gap-3">
                           <div className="relative shrink-0">
-                            <Avatar name={student.fullName} rank={student.rank} size="md" />
+                            <Avatar name={student.fullName} size="md" />
                             {student.skillBadgeCount >= 5 && (
                               <span className="absolute -right-1 -bottom-1 grid h-4 w-4 place-items-center rounded-full border border-amber-100 bg-gradient-to-br from-amber-200 to-amber-600 text-[9px] text-white shadow-sm" title="Gold Milestone Achieved · 5+ Skill Badges">★</span>
                             )}
@@ -787,8 +735,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                         {student.points} pts
                       </td>
                     </tr>
-                  );
-                })
+                ))
               )}
             </tbody>
           </table>
