@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { ArrowRight, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { NeonArtBackground } from './neonArt/NeonArtBackground';
 import { GoldMilestoneMedal } from './GoldMilestoneMedal';
 import './BronzeMilestoneIntro.css';
 
@@ -576,7 +577,10 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         playsInline
       />
 
-      {/* Lightweight premium composition. It replaces the expensive continuous art canvas. */}
+      {/* Original animated neon-line artwork, restored behind the new premium stage. */}
+      <NeonArtBackground theme={currentItem.theme} />
+
+      {/* Lightweight premium composition layered over the restored line artwork. */}
       <div className="bmi-premium-scene" aria-hidden="true">
         <div className="bmi-aurora bmi-aurora-one" />
         <div className="bmi-aurora bmi-aurora-two" />
