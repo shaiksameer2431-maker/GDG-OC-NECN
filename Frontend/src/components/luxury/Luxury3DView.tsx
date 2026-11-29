@@ -26,14 +26,15 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
   officialCourses,
   onNavigate,
 }) => {
-  const [counterValue, setCounterValue] = useState(0);
-  const [podiumInView, setPodiumInView] = useState(false);
-
   // Exact Badge Completion Breakdown (438 Verified Students)
   const count10Badges = students.filter(s => (s.skillBadgeCount || 0) === 10).length;
   const count5Badges = students.filter(s => (s.skillBadgeCount || 0) === 5).length;
   const countAbove5Badges = students.filter(s => (s.skillBadgeCount || 0) > 5).length;
   const count5To10Badges = students.filter(s => (s.skillBadgeCount || 0) >= 5).length;
+
+  const [counter280, setCounter280] = useState(0);
+  const [counter241, setCounter241] = useState(0);
+  const [podiumInView, setPodiumInView] = useState(false);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const siRef = useRef<HTMLDivElement | null>(null);
@@ -164,24 +165,26 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
   const champion2 = students[1];
   const champion3 = students[2];
 
-  // Animated counter up to totalStudents
+  // Animated counters for 280 (5-10 Badges) and 241 (10 Badges)
   useEffect(() => {
     let animId: number;
-    const target = stats.totalStudents || 438;
+    const target280 = count5To10Badges || 280;
+    const target241 = count10Badges || 241;
     const startTime = performance.now();
     const duration = 1800;
 
     const tick = (now: number) => {
       const p = Math.min((now - startTime) / duration, 1);
       const ease = 1 - Math.pow(1 - p, 3);
-      setCounterValue(Math.round(target * ease));
+      setCounter280(Math.round(target280 * ease));
+      setCounter241(Math.round(target241 * ease));
       if (p < 1) {
         animId = requestAnimationFrame(tick);
       }
     };
     animId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animId);
-  }, [stats.totalStudents]);
+  }, [count5To10Badges, count10Badges]);
 
   // Scroll spy & reveal animations
   useEffect(() => {
@@ -437,22 +440,22 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
               />
             </div>
 
-            {/* Dynamic Counter Stats */}
+            {/* Dynamic Counter Stats: 280 Champions & 241 10-Badges */}
             <div className="flex gap-8 pt-2">
               <div>
                 <b className="luxury-gold luxury-serif text-3xl sm:text-4xl block leading-tight font-black">
-                  {counterValue}
+                  {counter280}
                 </b>
                 <span className="text-[11px] text-slate-500 tracking-[0.15em] uppercase font-semibold">
-                  Registered Champions
+                  5–10 Badges Champions
                 </span>
               </div>
               <div>
                 <b className="luxury-gold luxury-serif text-3xl sm:text-4xl block leading-tight font-black">
-                  10
+                  {counter241}
                 </b>
                 <span className="text-[11px] text-slate-500 tracking-[0.15em] uppercase font-semibold">
-                  Course Curriculum
+                  10 Badges Completed
                 </span>
               </div>
             </div>
@@ -488,77 +491,6 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
         </div>
       </div>
     </section>
-
-      {/* =========================================================================
-          OFFICIAL COHORT BADGE REPORT (Exact 4-Card Milestone Grid)
-          Matches user attached report: 241, 24, 256, 280
-          ========================================================================= */}
-      <section className="max-w-[1180px] mx-auto px-5 pt-8 pb-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {/* Card 1: 241 · 10 Badges */}
-          <div className="p-6 rounded-2xl bg-[#0B0F19] border border-slate-800 shadow-xl flex flex-col justify-between hover:border-emerald-500/50 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)] transition-all duration-300">
-            <span className="text-4xl sm:text-5xl font-extrabold text-[#22c55e] tracking-tight block">
-              {count10Badges}
-            </span>
-            <div className="mt-4">
-              <h3 className="text-lg font-bold text-white tracking-tight">
-                10 Badges
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1 font-normal leading-snug">
-                Students completed all 10 badges
-              </p>
-            </div>
-          </div>
-
-          {/* Card 2: 24 · 5 Badges */}
-          <div className="p-6 rounded-2xl bg-[#0B0F19] border border-slate-800 shadow-xl flex flex-col justify-between hover:border-emerald-500/50 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)] transition-all duration-300">
-            <span className="text-4xl sm:text-5xl font-extrabold text-[#22c55e] tracking-tight block">
-              {count5Badges}
-            </span>
-            <div className="mt-4">
-              <h3 className="text-lg font-bold text-white tracking-tight">
-                5 Badges
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1 font-normal leading-snug">
-                Students completed exactly 5 badges
-              </p>
-            </div>
-          </div>
-
-          {/* Card 3: 256 · Above 5 Badges */}
-          <div className="p-6 rounded-2xl bg-[#0B0F19] border border-slate-800 shadow-xl flex flex-col justify-between hover:border-slate-700 hover:shadow-[0_8px_30px_rgba(255,255,255,0.06)] transition-all duration-300">
-            <span className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight block">
-              {countAbove5Badges}
-            </span>
-            <div className="mt-4">
-              <h3 className="text-lg font-bold text-white tracking-tight">
-                Above 5 Badges
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1 font-normal leading-snug">
-                Students with 6–10
-              </p>
-            </div>
-          </div>
-
-          {/* Card 4: 280 · 5–10 Badges */}
-          <div className="p-6 rounded-2xl bg-[#0B0F19] border border-amber-500/40 shadow-xl flex flex-col justify-between hover:border-amber-400 hover:shadow-[0_8px_30px_rgba(245,158,11,0.15)] transition-all duration-300 relative overflow-hidden">
-            <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase tracking-wider border border-amber-400/30">
-              Gold Tier
-            </div>
-            <span className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight block">
-              {count5To10Badges}
-            </span>
-            <div className="mt-4">
-              <h3 className="text-lg font-bold text-white tracking-tight">
-                5–10 Badges
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1 font-normal leading-snug">
-                Students with at least 5
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* =========================================================================
           SECTION 2: 3D TILT CARDS (LEARN · EARN · BUILD)

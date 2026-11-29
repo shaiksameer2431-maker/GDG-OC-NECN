@@ -87,8 +87,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
                 <span 
-                  className="text-xs sm:text-xs lg:text-sm font-black tracking-tight text-[#B45309] bg-gradient-to-r from-[#92400E] via-[#D97706] to-[#B45309] bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] transition-all whitespace-nowrap select-none"
-                  style={{ color: '#B45309' }}
+                  className="text-xs sm:text-xs lg:text-sm font-black tracking-tight luxury-gold whitespace-nowrap select-none drop-shadow-[0_1px_1px_rgba(184,146,45,0.25)] transition-all"
+                  style={{ color: '#B8922D' }}
                 >
                   <span className="hidden min-[380px]:inline">NECN </span>CLOUD CHAMPIONS
                 </span>
