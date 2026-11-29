@@ -245,35 +245,48 @@
   pointer-events: auto;
 }
 
-/* Floating Sound Toggle Pill */
-.bmi-sound-toggle-btn {
-  display: inline-flex;
+/* Minimalist Glowing Speaker Button (Pure Icon, Zero Text) */
+.bmi-speaker-btn {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 9999px;
-  background: rgba(12, 6, 24, 0.75);
-  border: 1px solid rgba(0, 240, 255, 0.4);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.6);
-  color: #FFFFFF;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(14, 8, 28, 0.78);
+  border: 1.5px solid rgba(255, 215, 0, 0.6);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.7);
+  color: #FFD700;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
-.bmi-sound-toggle-btn:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0, 240, 255, 0.85);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+.bmi-speaker-btn:hover {
+  transform: scale(1.12);
+  border-color: rgba(255, 215, 0, 0.95);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.65), 0 0 45px rgba(255, 160, 0, 0.4);
 }
 
-.bmi-sound-toggle-btn:active {
-  transform: scale(0.96);
+.bmi-speaker-btn:active {
+  transform: scale(0.92);
+}
+
+/* Pulsing golden aura when muted to invite unmuting */
+.bmi-speaker-unmute-pulse {
+  animation: bmiSpeakerPulse 2s ease-in-out infinite;
+}
+
+@keyframes bmiSpeakerPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.7);
+    border-color: rgba(255, 215, 0, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 45px rgba(255, 180, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.7);
+    border-color: rgba(255, 255, 255, 0.95);
+    transform: scale(1.06);
+  }
 }
 
 /* Final Screen Dashboard Action Button */

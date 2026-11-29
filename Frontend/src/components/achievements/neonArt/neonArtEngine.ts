@@ -298,14 +298,51 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
       }
     }
 
-    // 3. big tube art (pre-baked sprites, only transformed)
-    const sway = Math.sin(time * 0.25), breathe = 1 + 0.02 * Math.sin(time * 0.6);
-    ctx.save(); ctx.translate(W * 0.88, H * 0.73); ctx.rotate(-0.1 + sway * 0.035); ctx.scale(breathe, breathe);
-    ctx.globalAlpha = 0.62 + 0.1 * Math.sin(time * 0.7); ctx.drawImage(heart.c, -heart.w / 2, -heart.h / 2, heart.w, heart.h); ctx.restore();
-    ctx.save(); ctx.translate(W * 0.06, H * 0.15); ctx.rotate(time * 0.035);
-    ctx.globalAlpha = 0.62 + 0.1 * Math.sin(time * 0.5 + 1); ctx.drawImage(rings.c, -rings.w / 2, -rings.h / 2, rings.w, rings.h); ctx.restore();
+    // 3. big tube art (pre-baked sprites, animated with authentic cardiac heartbeat)
+    const sway = Math.sin(time * 0.25);
+    // Real cardiac heartbeat (lub-dub dual pulse, ~78 bpm)
+    const heartCycle = (time * 1.3) % 1;
+    let hb = 0;
+    if (heartCycle < 0.16) {
+      hb = Math.sin((heartCycle / 0.16) * Math.PI) * 0.22; // lub
+    } else if (heartCycle > 0.22 && heartCycle < 0.42) {
+      hb = Math.sin(((heartCycle - 0.22) / 0.20) * Math.PI) * 0.35; // dub
+    }
+    const heartScale = (1 + 0.03 * Math.sin(time * 0.5)) * (1 + hb);
+    const heartAlpha = clamp(0.72 + hb * 0.75, 0.4, 1);
+    const heartX = Math.min(W * 0.82, W - heart.w * 0.42);
+    const heartY = H * 0.68;
 
-    // 4. floating neon doodles with occasional tube flicker
+    // Glowing heartbeat acoustic shockwave ring
+    if (!reduced && hb > 0.06) {
+      ctx.save();
+      ctx.translate(heartX, heartY);
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = `rgba(255, 63, 127, ${(hb * 0.75).toFixed(3)})`;
+      ctx.shadowColor = '#FF3F7F';
+      ctx.shadowBlur = 20;
+      ctx.beginPath();
+      ctx.arc(0, 0, (heart.w * 0.44) * (1 + hb * 0.6), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(heartX, heartY);
+    ctx.rotate(-0.08 + sway * 0.035);
+    ctx.scale(heartScale, heartScale);
+    ctx.globalAlpha = heartAlpha;
+    ctx.drawImage(heart.c, -heart.w / 2, -heart.h / 2, heart.w, heart.h);
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(W * 0.06, H * 0.15);
+    ctx.rotate(time * 0.035);
+    ctx.globalAlpha = 0.62 + 0.1 * Math.sin(time * 0.5 + 1);
+    ctx.drawImage(rings.c, -rings.w / 2, -rings.h / 2, rings.w, rings.h);
+    ctx.restore();
+
+    // 4. floating neon doodles with occasional tube flicker & animated heart
     for (const d of doodles) {
       const t = time + d.ph;
       let fl = 1;
@@ -313,10 +350,13 @@ export function createNeonArt(canvas: HTMLCanvasElement, opts: NeonArtOptions = 
         if (time > d.nextFlick) { d.flickUntil = time + 0.22; d.nextFlick = time + rand(3, 9); }
         if (time < d.flickUntil) fl = Math.sin(time * 95) > 0.15 ? 1 : 0.2;
       }
+      const isHeartDoodle = d.spec.s === 'heart';
+      const dScale = isHeartDoodle ? (1 + hb * 0.45) : 1;
       ctx.save();
       ctx.translate(d.spec.x * W + Math.sin(t * 0.3) * 12, d.spec.y * H + Math.cos(t * 0.26) * 14);
       ctx.rotate(d.spec.rot + Math.sin(t * 0.22) * 0.12);
-      ctx.globalAlpha = 0.9 * fl * (0.93 + 0.07 * Math.sin(t * 1.3));
+      ctx.scale(dScale, dScale);
+      ctx.globalAlpha = 0.9 * fl * (0.93 + 0.07 * Math.sin(t * 1.3)) * (isHeartDoodle ? (0.8 + hb * 0.4) : 1);
       ctx.drawImage(d.sp.c, -d.sp.w / 2, -d.sp.h / 2, d.sp.w, d.sp.h);
       ctx.restore();
     }
