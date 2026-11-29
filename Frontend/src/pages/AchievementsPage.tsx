@@ -3,6 +3,7 @@ import type { OfficialCourse, Student, CohortStats } from '../types';
 import { Avatar } from '../components/common/Avatar';
 import { MilestonePill } from '../components/common/BadgePill';
 import { RankMedal } from '../components/common/RankMedal';
+import goldMilestoneMedal from '../assets/gdg-gold-medal.png';
 import { 
   Award, 
   Trophy, 
@@ -29,6 +30,9 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
 }) => {
   const milestone3Champions = students.filter(s => s.milestone === 'Milestone 3');
   const bronzeAchieversCount = students.filter(s => (s.skillBadgeCount || 0) >= 5).length;
+  const goldAchievers = students
+    .filter(s => (s.skillBadgeCount || 0) >= 5)
+    .sort((a, b) => a.rank - b.rank);
   const bronzeTargetPercentage = Math.round((bronzeAchieversCount / 50) * 100);
 
   // Configured Reward Tiers for Google Cloud Learn with Communities
@@ -98,6 +102,50 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
           Celebrating the hard work and technical credentials earned by our students. Verified skill badges, milestone completion benefits, and official swag threshold criteria.
         </p>
       </div>
+
+      {/* GOLD MILESTONE GALLERY — THREE AWARDS AND EVERY 5+ LAB ACHIEVER */}
+      <section className="space-y-5">
+        <div className="text-center space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300">
+            <Trophy className="w-3.5 h-3.5 text-amber-600" />
+            <span>GOLD MILESTONE ACHIEVED</span>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Gold Milestone Achievers</h2>
+          <p className="text-xs text-slate-600">Students who completed 5 or more labs / skill badges.</p>
+        </div>
+
+        <div className="grid grid-cols-3 max-w-2xl mx-auto gap-3 sm:gap-8">
+          {[0, 1, 2].map(medal => (
+            <div key={medal} className="rounded-2xl bg-amber-50/70 border border-amber-200/80 shadow-[5px_5px_15px_#E7DABC,-5px_-5px_15px_#FFFFFF] p-2 sm:p-4">
+              <img src={goldMilestoneMedal} alt="GDG OC NECN gold milestone medal" className="w-full aspect-square object-contain mix-blend-screen" />
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {goldAchievers.map(student => (
+            <button
+              type="button"
+              key={student.id}
+              onClick={() => onSelectStudent(student.id)}
+              className="text-left p-4 rounded-2xl bg-white/85 backdrop-blur-xl border border-amber-200/80 shadow-[5px_5px_16px_#E1D8C7,-5px_-5px_16px_#FFFFFF] hover:-translate-y-1 hover:border-amber-400 transition-all duration-300"
+            >
+              <div className="flex items-center gap-3">
+                <Avatar name={student.fullName} rank={student.rank} size="md" />
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-sm font-black text-amber-700">{student.fullName}</h3>
+                  <p className="text-[11px] font-mono text-slate-500">Rank #{student.rank} · {student.points} pts</p>
+                </div>
+                <img src={goldMilestoneMedal} alt="Gold milestone" className="h-10 w-10 object-contain mix-blend-screen" />
+              </div>
+              <div className="mt-3 flex items-center justify-between border-t border-amber-100 pt-2 text-xs">
+                <span className="font-bold text-slate-600">Gold Milestone</span>
+                <span className="font-mono font-black text-amber-700">{student.skillBadgeCount} labs</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
 
       {/* OFFICIAL GDG ON CAMPUS CHAPTER BRONZE MILESTONE ANNOUNCEMENT */}
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#F8F8FA] via-white to-[#F5F5F9] border border-[#B87345]/30 p-5 sm:p-6 shadow-sm">

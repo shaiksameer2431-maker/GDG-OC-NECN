@@ -571,6 +571,9 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
               onClick={undefined}
               className="gold-achievement-medal relative flex flex-col items-center justify-center transition-transform duration-500 group"
             >
+              <h2 className="mb-3 text-xl font-black uppercase tracking-[0.16em] text-amber-700 sm:text-2xl">
+                Gold Milestone Achieved
+              </h2>
               <img src={goldMilestoneImage} alt="Gold milestone achievement medal" className="gold-achievement-medal-image" />
             </div>
 
