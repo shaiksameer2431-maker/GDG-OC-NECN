@@ -1,19 +1,19 @@
 import React, { useState, useMemo } from 'react';
 import type { Student, OfficialCourse } from '../../types';
-import { 
-  Award, 
-  Trophy, 
-  Crown, 
-  Users, 
-  CheckCircle2, 
-  Sparkles, 
-  ChevronDown, 
-  ChevronUp, 
-  ExternalLink, 
-  BarChart3, 
-  Layers, 
-  ArrowRight, 
-  TrendingUp, 
+import {
+  Award,
+  Trophy,
+  Crown,
+  Users,
+  CheckCircle2,
+  Sparkles,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  BarChart3,
+  Layers,
+  ArrowRight,
+  TrendingUp,
   BookOpen,
   Calendar
 } from 'lucide-react';
@@ -42,7 +42,7 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
   // =========================================================================
   const analytics = useMemo(() => {
     const totalStudents = students.length || 438;
-    
+
     // 1. Badge count exact distribution (0 to 10)
     const exactCounts: Record<number, number> = {};
     for (let i = 0; i <= 10; i++) exactCounts[i] = 0;
@@ -68,8 +68,8 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
 
     // 3. Course badge-by-badge completion counts (Courses 01 to 10)
     const courseBreakdown = officialCourses.map(course => {
-      const completers = students.filter(s => 
-        Array.isArray(s.skillBadges) && s.skillBadges.some(b => 
+      const completers = students.filter(s =>
+        Array.isArray(s.skillBadges) && s.skillBadges.some(b =>
           b.toLowerCase().trim() === course.badgeName.toLowerCase().trim()
         )
       ).length;
@@ -142,7 +142,7 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
 
   return (
     <div className={`p-5 sm:p-7 rounded-3xl bg-white/85 backdrop-blur-xl border border-white/95 shadow-[0_12px_36px_rgba(20,43,112,0.06),6px_6px_20px_#D0DCED,-6px_-6px_20px_#FFFFFF] space-y-6 transition-all duration-300 ${className}`}>
-      
+
       {/* =========================================================================
           TOP HEADER WITH LIVE SYNC PILL & TOGGLE
           ========================================================================= */}
@@ -161,7 +161,7 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
 
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-200/80 shadow-2xs">
               <Calendar className="w-3 h-3 text-amber-600" />
-              <span>Updated on: 24 Nov 2026</span>
+              <span>Updated on: 30 Nov 2026</span>
             </span>
           </div>
 
@@ -182,22 +182,20 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
           <div className="flex p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80 shadow-inner">
             <button
               onClick={() => { setActiveTab('funnel'); setIsExpanded(true); }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                activeTab === 'funnel'
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${activeTab === 'funnel'
                   ? 'bg-white text-blue-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               <Layers className="w-3.5 h-3.5" />
               <span>1-10 Funnel</span>
             </button>
             <button
               onClick={() => { setActiveTab('courses'); setIsExpanded(true); }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                activeTab === 'courses'
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${activeTab === 'courses'
                   ? 'bg-white text-blue-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>Courses 01-10</span>
@@ -307,7 +305,7 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
           ========================================================================= */}
       {isExpanded && (
         <div className="pt-2 space-y-6 animate-in fade-in duration-300">
-          
+
           {/* -------------------------------------------------------------------
               TAB 1: 1 TO 10 BADGE COUNT PROGRESSION FUNNEL
               ------------------------------------------------------------------- */}
@@ -323,8 +321,8 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
                 const exact = analytics.exactCounts[badgeCount] || 0;
                 const cumulative = analytics.cumulativeCounts[badgeCount] || 0;
                 const pctCohort = Math.round((cumulative / analytics.totalStudents) * 1000) / 10;
-                const pctActive = analytics.activeLearners > 0 
-                  ? Math.round((cumulative / analytics.activeLearners) * 1000) / 10 
+                const pctActive = analytics.activeLearners > 0
+                  ? Math.round((cumulative / analytics.activeLearners) * 1000) / 10
                   : 0;
                 const meta = getTierMeta(badgeCount);
                 const IconComponent = meta.icon;
