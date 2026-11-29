@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { ArrowRight, Sparkles, Volume2, VolumeX, FastForward } from 'lucide-react';
+import { ArrowRight, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { NeonArtBackground } from './neonArt/NeonArtBackground';
 import './BronzeMilestoneIntro.css';
 
@@ -15,45 +15,40 @@ interface LuxuryCaption {
   isCelebration?: boolean;
 }
 
-// Master Cinematic Sequence synchronized to ~47s energetic celebration soundtrack
+// Master Cinematic Sequence: EXACTLY 25 Seconds Total Duration (0.0s - 25.0s)
+// 19.3s fast-paced energetic journey + 5.7s grand gold medal climax = 25,000ms
 const LUXURY_CAPTIONS: LuxuryCaption[] = [
-  // Group 1 — The Journey (0.0s - 5.1s)
-  { text: 'IT WAS NEVER\nAN EASY JOURNEY.', theme: 'pink', duration: 1700 },
-  { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 1700 },
-  { text: 'BUT WE NEVER\nGAVE UP.', theme: 'pink', duration: 1700 },
+  // Group 1 — The Journey (0.0s - 3.15s)
+  { text: 'IT WAS NEVER\nAN EASY JOURNEY.', theme: 'pink', duration: 1050 },
+  { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 1050 },
+  { text: 'BUT WE NEVER\nGAVE UP.', theme: 'pink', duration: 1050 },
 
-  // Group 2 — The Grind (5.1s - 11.3s)
-  { text: 'COUNTLESS LABS.', theme: 'violet', duration: 1500 },
-  { text: 'LATE NIGHTS.', theme: 'violet', duration: 1500 },
-  { text: 'ONE GOAL.', theme: 'cyan', duration: 1500 },
-  { text: 'WE KEPT MOVING\nFORWARD.', theme: 'pink', duration: 1700 },
+  // Group 2 — The Grind (3.15s - 5.45s)
+  { text: 'COUNTLESS LABS.\nLATE NIGHTS.', theme: 'violet', duration: 1150 },
+  { text: 'ONE GOAL.\nWE KEPT MOVING.', theme: 'cyan', duration: 1150 },
 
-  // Group 3 — Together (11.3s - 16.2s)
-  { text: "WE DIDN'T\nDO IT ALONE.", theme: 'cyan', duration: 1600 },
-  { text: 'WE LEARNED\nTOGETHER.', theme: 'cyan', duration: 1600 },
-  { text: 'EVERY EFFORT\nCOUNTED.', theme: 'pink', duration: 1700 },
+  // Group 3 — Together (5.45s - 8.60s)
+  { text: "WE DIDN'T\nDO IT ALONE.", theme: 'cyan', duration: 1050 },
+  { text: 'WE LEARNED\nTOGETHER.', theme: 'cyan', duration: 1050 },
+  { text: 'EVERY EFFORT\nCOUNTED.', theme: 'pink', duration: 1050 },
 
-  // Group 4 — The Community (16.2s - 20.9s)
-  { text: '438 STUDENTS.', theme: 'cyan', duration: 1500 },
-  { text: 'ONE COMMUNITY.', theme: 'pink', duration: 1500 },
-  { text: 'ONE UNSTOPPABLE\nTEAM.', theme: 'cyan', duration: 1700 },
+  // Group 4 — The Community (8.60s - 10.90s)
+  { text: '438 STUDENTS.\nONE COMMUNITY.', theme: 'pink', duration: 1150 },
+  { text: 'ONE UNSTOPPABLE\nTEAM.', theme: 'cyan', duration: 1150 },
 
-  // Group 5 — The Turning Point & Climax (20.9s - 28.7s)
-  { text: 'AND FINALLY...', theme: 'violet', duration: 1800 },
-  { text: 'THE WAIT IS OVER.', theme: 'gold', duration: 1800 },
-  { text: 'WE DID IT!', theme: 'gold', duration: 1800, isCelebration: true },
-  { text: 'WE REACHED\nGOLD!', theme: 'gold', duration: 2400, isCelebration: true },
+  // Group 5 — The Turning Point & Gold (10.90s - 14.45s)
+  { text: 'AND FINALLY...', theme: 'violet', duration: 1000 },
+  { text: 'THE WAIT IS OVER.', theme: 'gold', duration: 1100 },
+  { text: 'WE DID IT!', theme: 'gold', duration: 1100, isCelebration: true },
+  { text: 'WE REACHED\nGOLD!', theme: 'gold', duration: 1350, isCelebration: true },
 
-  // Group 6 — Achievements (28.7s - 32.5s)
-  { text: '280 ACHIEVERS.', theme: 'gold', duration: 1800 },
-  { text: '2,661\nSKILL BADGES.', theme: 'gold', duration: 2000 },
+  // Group 6 — Achievements & Pride (14.45s - 19.30s)
+  { text: '280 ACHIEVERS.\n2,661 SKILL BADGES.', theme: 'gold', duration: 1350 },
+  { text: 'THIS GOLD BELONGS\nTO EVERYONE.', theme: 'pink', duration: 1150 },
+  { text: 'WE MADE IT HAPPEN.', theme: 'rainbow', duration: 1350, isCelebration: true },
 
-  // Group 7 — Finale Build-up (32.5s - 36.8s)
-  { text: 'THIS GOLD BELONGS\nTO EVERYONE.', theme: 'pink', duration: 1900 },
-  { text: 'WE MADE IT HAPPEN.', theme: 'rainbow', duration: 2400, isCelebration: true },
-
-  // Final Screen: Grand Gold Medal Reveal (Synchronized to 37s vocal crescendo peak)
-  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 16000, isCelebration: true },
+  // Final Screen: Grand Gold Medal Reveal (19.30s - 25.0s = exactly 5.7s showcase)
+  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 5700, isCelebration: true },
 ];
 
 export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
@@ -82,11 +77,11 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const isFinalScreen = captionIndex === LUXURY_CAPTIONS.length - 1;
 
   // -------------------------------------------------------------------------
-  // HIGH-ENERGY CELEBRATION SOUNDTRACK (Syncs seamlessly with neon visual effects)
+  // HIGH-ENERGY CELEBRATION SOUNDTRACK (Plays during 25s scene, ends upon completion)
   // -------------------------------------------------------------------------
   useEffect(() => {
     const audio = new Audio('/gdg-celebration.mp3');
-    audio.loop = true;
+    audio.loop = false; // Ends neatly with the sequence
     audio.volume = 0.85;
     audio.preload = 'auto';
     audioRef.current = audio;
@@ -98,7 +93,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           setIsPlayingAudio(true);
         })
         .catch(() => {
-          // Autoplay policy prevented playback, start on user gesture
+          // Autoplay policy prevented playback, unlock on first user gesture
           setIsPlayingAudio(false);
         });
     }
@@ -119,6 +114,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       window.removeEventListener('pointerdown', unlockAudio);
       window.removeEventListener('keydown', unlockAudio);
       audio.pause();
+      audio.currentTime = 0;
       audio.src = '';
     };
   }, []);
@@ -143,8 +139,35 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   }, []);
 
   // -------------------------------------------------------------------------
+  // CLEAN EXIT HANDLER (Ends music & transitions to dashboard)
+  // -------------------------------------------------------------------------
+  const handleExit = useCallback(() => {
+    if (isExiting) return;
+    setIsExiting(true);
+    onPreloadRef.current?.();
+
+    // Immediately stop and fade out music as neon effects & medal conclude
+    if (audioRef.current) {
+      const a = audioRef.current;
+      const step = Math.max(0.1, a.volume / 6);
+      const fadeInterval = setInterval(() => {
+        if (a.volume > step) {
+          a.volume -= step;
+        } else {
+          a.pause();
+          a.currentTime = 0;
+          clearInterval(fadeInterval);
+        }
+      }, 30);
+    }
+
+    setTimeout(() => {
+      onCompleteRef.current?.();
+    }, 400);
+  }, [isExiting]);
+
+  // -------------------------------------------------------------------------
   // LUXURY FIREWORKS & CRACKERS ENGINE
-  // Multi-tier fireworks rockets, exploding cracker sparks, glowing ember trails
   // -------------------------------------------------------------------------
   useEffect(() => {
     const canvas = fireworksCanvasRef.current;
@@ -264,7 +287,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.045; // gravity
+        p.vy += 0.045;
         p.vx *= 0.985;
         p.vy *= 0.985;
         p.alpha -= p.decay;
@@ -342,32 +365,12 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         fireCelebration();
       }
     } else {
+      // 25-second scene completed -> end music and transition into leaderboard
       handleExit();
     }
-  }, [captionIndex, fireCelebration, fireMedalReveal]);
+  }, [captionIndex, fireCelebration, fireMedalReveal, handleExit]);
 
-  // Clean exit with smooth audio fade-out
-  const handleExit = useCallback(() => {
-    onPreloadRef.current?.();
-    setIsExiting(true);
-    if (audioRef.current && !audioRef.current.paused) {
-      const a = audioRef.current;
-      const step = a.volume / 10;
-      const fadeInterval = setInterval(() => {
-        if (a.volume > step) {
-          a.volume -= step;
-        } else {
-          a.pause();
-          clearInterval(fadeInterval);
-        }
-      }, 35);
-    }
-    setTimeout(() => {
-      onCompleteRef.current?.();
-    }, 450);
-  }, []);
-
-  // Synchronized automatic timeline advance
+  // Synchronized automatic timeline advance (Sum of durations = exactly 25.0s)
   useEffect(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
 
@@ -408,8 +411,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     }
   };
 
-  const progressPercent = Math.min(100, Math.round(((captionIndex + 1) / LUXURY_CAPTIONS.length) * 100));
-
   return (
     <div
       className={`bmi-overlay ${isExiting ? 'bmi-exiting' : ''}`}
@@ -418,24 +419,14 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       aria-label="Google Cloud Gold Milestone Celebration"
       onClick={advanceNext} // Click anywhere to step forward seamlessly
     >
-      {/* 1. Neon art background: baked-glow sprites + flow-field ribbons (lightweight, zero video lag) */}
+      {/* 1. Neon art background: baked-glow sprites + flow-field ribbons (100% full screen, zero lag) */}
       <NeonArtBackground theme={currentItem.theme} />
 
       {/* 2. Real 60FPS Fireworks & Crackers Canvas */}
       <canvas ref={fireworksCanvasRef} className="bmi-fireworks-canvas" aria-hidden="true" />
 
-      {/* 3. Floating HUD Controls (Skip & Sound Controls) */}
+      {/* 3. Minimal Full-Screen Sound HUD (Unobtrusive sound control) */}
       <header className="bmi-hud-bar" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          onClick={handleExit}
-          className="bmi-skip-btn"
-          aria-label="Skip to Chapter Leaderboard"
-        >
-          <span>Skip to Leaderboard</span>
-          <FastForward className="w-3.5 h-3.5 opacity-80" />
-        </button>
-
         <button
           type="button"
           onClick={toggleSound}
@@ -525,14 +516,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           )}
         </div>
       </main>
-
-      {/* 5. Sleek Bottom Progress Track */}
-      <footer className="bmi-progress-track" aria-hidden="true">
-        <div
-          className="bmi-progress-fill"
-          style={{ width: `${progressPercent}%` }}
-        />
-      </footer>
     </div>
   );
 };
