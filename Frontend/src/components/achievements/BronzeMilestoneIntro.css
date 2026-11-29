@@ -44,23 +44,31 @@
 }
 
 /* A composed, luxury stage: all movement is transform-only so it remains fluid. */
-.bmi-premium-scene { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
-.bmi-aurora { position: absolute; width: 58vmax; height: 22vmax; border-radius: 50%; filter: blur(46px); opacity: .28; will-change: transform; }
-.bmi-aurora-one { top: -12vmax; left: -14vmax; background: #134e8f; animation: bmiAuroraOne 16s ease-in-out infinite alternate; }
-.bmi-aurora-two { right: -16vmax; bottom: 8vmax; background: #8a4c0f; animation: bmiAuroraTwo 18s ease-in-out infinite alternate; }
+.bmi-premium-scene { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; background: radial-gradient(circle at 50% 45%, #17132a 0, #080814 44%, #03030a 100%); }
+.bmi-aurora { position: absolute; width: 58vmax; height: 22vmax; border-radius: 50%; opacity: .28; will-change: transform; }
+.bmi-aurora-one { top: -12vmax; left: -14vmax; background: radial-gradient(ellipse, rgba(24,121,205,.9), transparent 68%); animation: bmiAuroraOne 16s ease-in-out infinite alternate; }
+.bmi-aurora-two { right: -16vmax; bottom: 8vmax; background: radial-gradient(ellipse, rgba(184,107,11,.75), transparent 68%); animation: bmiAuroraTwo 18s ease-in-out infinite alternate; }
 .bmi-horizon-glow { position: absolute; left: 50%; bottom: 13%; width: min(76vw, 900px); height: 14rem; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(255,198,67,.23), transparent 68%); }
 .bmi-wave { position: absolute; left: -12vw; width: 124vw; height: 28vh; border: 1px solid rgba(255,211,105,.22); border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform-origin: 50% 100%; will-change: transform; }
 .bmi-wave-back { bottom: -17vh; border-width: 2px; border-color: rgba(108,214,255,.2); animation: bmiWave 11s ease-in-out infinite alternate; }
 .bmi-wave-mid { bottom: -20vh; height: 35vh; border-color: rgba(255,194,57,.31); animation: bmiWave 14s ease-in-out -3s infinite alternate-reverse; }
 .bmi-wave-front { bottom: -23vh; height: 42vh; border-color: rgba(255,242,182,.18); animation: bmiWave 18s ease-in-out -8s infinite alternate; }
+.bmi-wave-far { bottom: -12vh; height: 21vh; border-style: dashed; border-color: rgba(155,112,255,.18); animation: bmiWave 22s ease-in-out -4s infinite alternate-reverse; }
 .bmi-stage-grid { position: absolute; inset: 61% 0 0; opacity: .32; background: linear-gradient(rgba(255,207,88,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,207,88,.09) 1px, transparent 1px); background-size: 44px 28px; mask-image: linear-gradient(to bottom, transparent, #000 70%); transform: perspective(320px) rotateX(56deg) scale(1.5); transform-origin: bottom; }
 .bmi-side-rule { position: absolute; top: 19%; bottom: 14%; width: 1px; background: linear-gradient(transparent, rgba(255,225,139,.72), transparent); opacity: .7; }
 .bmi-side-rule::before, .bmi-side-rule::after { content: ''; position: absolute; left: 50%; width: 7px; height: 7px; border: 1px solid #ffd966; transform: translateX(-50%) rotate(45deg); }
 .bmi-side-rule::before { top: 0; } .bmi-side-rule::after { bottom: 0; }
 .bmi-side-rule-left { left: clamp(1rem, 6vw, 7rem); } .bmi-side-rule-right { right: clamp(1rem, 6vw, 7rem); }
+.bmi-tech-mark { position: absolute; display: grid; place-items: center; color: rgba(236,246,255,.78); border: 1px solid rgba(131,212,255,.3); background: rgba(8,21,43,.28); box-shadow: 0 0 16px rgba(58,181,255,.12); font-family: 'Plus Jakarta Sans', sans-serif; will-change: transform; }
+.bmi-tech-cloud { top: 18%; left: 13%; width: 42px; height: 42px; border-radius: 50%; font-size: 1.35rem; animation: bmiTechFloat 8s ease-in-out infinite alternate; }
+.bmi-tech-code { right: 13%; top: 30%; width: 46px; height: 34px; border-radius: 9px; font-weight: 900; font-size: .78rem; letter-spacing: -.1em; animation: bmiTechFloat 9s ease-in-out -2s infinite alternate-reverse; }
+.bmi-tech-nodes { left: 18%; bottom: 20%; width: 56px; height: 32px; border: 0; background: linear-gradient(90deg, transparent 8%, rgba(130,212,255,.28) 8% 92%, transparent 92%) center/100% 1px no-repeat; box-shadow: none; }
+.bmi-tech-nodes i { position: absolute; width: 7px; height: 7px; border: 1px solid #a4e5ff; border-radius: 50%; background: #0b1c3b; }
+.bmi-tech-nodes i:nth-child(1) { left: 3px; } .bmi-tech-nodes i:nth-child(2) { left: 24px; } .bmi-tech-nodes i:nth-child(3) { right: 3px; }
 @keyframes bmiAuroraOne { to { transform: translate3d(15vw, 9vh, 0) scale(1.18); } }
 @keyframes bmiAuroraTwo { to { transform: translate3d(-13vw, -7vh, 0) scale(.88); } }
 @keyframes bmiWave { to { transform: translate3d(0, -2.5vh, 0) scaleX(.94); } }
+@keyframes bmiTechFloat { to { transform: translate3d(0, -10px, 0); } }
 
 /* Pure Full-Screen Center Stage */
 .bmi-fullscreen-stage {
@@ -501,4 +509,8 @@
   .bmi-luxury-neon-text { font-size: clamp(1.45rem, 8.1vw, 2.25rem); letter-spacing: 0.02em; }
   .bmi-enter-btn { max-width: calc(100vw - 2rem); justify-content: center; text-align: center; }
   .bmi-enter-btn span { white-space: normal; line-height: 1.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bmi-premium-scene *, .bmi-luxury-neon-text, .bmi-final-neon-title { animation: none !important; }
 }

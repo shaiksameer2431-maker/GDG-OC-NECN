@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { ArrowRight, Sparkles, Volume2, VolumeX } from 'lucide-react';
-import { NeonArtBackground } from './neonArt/NeonArtBackground';
 import { GoldMilestoneMedal } from './GoldMilestoneMedal';
 import './BronzeMilestoneIntro.css';
 
@@ -43,6 +42,8 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const audioFadeRef = useRef<number | null>(null);
   const burstQueueRef = useRef<Array<{ x: number; y: number; scale?: number }>>([]);
+  const isExitingRef = useRef(false);
+  const celebrationActiveRef = useRef(false);
 
   const onCompleteRef = useRef(onComplete);
   const onPreloadRef = useRef(onPreload);
@@ -55,10 +56,15 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const currentItem = LUXURY_CAPTIONS[captionIndex];
   const isFinalScreen = captionIndex === LUXURY_CAPTIONS.length - 1;
 
+  useEffect(() => {
+    celebrationActiveRef.current = Boolean(currentItem?.isCelebration);
+  }, [currentItem]);
+
   // -------------------------------------------------------------------------
   // HIGH-ENERGY CELEBRATION SOUNDTRACK (Immediate Unmuted Play & Universal Screen Tap)
   // -------------------------------------------------------------------------
   const unmuteAndPlay = useCallback(() => {
+    if (isExitingRef.current) return;
     const audio = audioRef.current;
     if (!audio) return;
     audio.muted = false;
@@ -93,6 +99,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     audio.muted = false;
 
     const playWithSound = () => {
+      if (isExitingRef.current) return;
       audio.muted = false;
       audio.volume = 1.0;
       const p = audio.play();
@@ -147,23 +154,18 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   // -------------------------------------------------------------------------
   const handleExit = useCallback(() => {
     if (isExiting) return;
+    isExitingRef.current = true;
     setIsExiting(true);
     onPreloadRef.current?.();
 
     if (audioFadeRef.current) window.clearInterval(audioFadeRef.current);
     if (audioRef.current) {
       const a = audioRef.current;
-      const step = Math.max(0.15, a.volume / 6);
-      audioFadeRef.current = window.setInterval(() => {
-        if (a.volume > step) {
-          a.volume -= step;
-        } else {
-          a.pause();
-          a.currentTime = 0;
-          if (audioFadeRef.current) window.clearInterval(audioFadeRef.current);
-          audioFadeRef.current = null;
-        }
-      }, 25);
+      // Stop before the page receives input: music can never bleed into the app.
+      a.pause();
+      a.currentTime = 0;
+      a.volume = 0;
+      setIsPlayingSound(false);
     }
 
     setTimeout(() => {
@@ -314,6 +316,20 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     const render = () => {
       if (!isRunning) return;
 
+      // Outside celebration beats, leave the transparent canvas untouched. This
+      // avoids a full-screen clear/composite cost while captions are on screen.
+      if (
+        !celebrationActiveRef.current &&
+        burstQueueRef.current.length === 0 &&
+        rockets.length === 0 &&
+        rays.length === 0 &&
+        sparks.length === 0 &&
+        flares.length === 0
+      ) {
+        requestAnimationFrame(render);
+        return;
+      }
+
       // Clean, zero-lag canvas clear (100x faster than destination-out trails)
       ctx.clearRect(0, 0, width, height);
 
@@ -325,7 +341,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
       // Periodically launch ascending golden rockets
       launchTimer++;
-      if (launchTimer % 45 === 0) {
+      if (celebrationActiveRef.current && launchTimer % 78 === 0) {
         const x = width * (0.2 + Math.random() * 0.6);
         const targetY = height * (0.22 + Math.random() * 0.28);
         rockets.push({
@@ -560,10 +576,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         playsInline
       />
 
-      {/* 1. Neon art background with animated pulsing cardiac heart (100% full screen, 60FPS) */}
-      <NeonArtBackground theme={currentItem.theme} />
-
-      {/* Premium composition layer: a calm architectural stage over the neon art. */}
+      {/* Lightweight premium composition. It replaces the expensive continuous art canvas. */}
       <div className="bmi-premium-scene" aria-hidden="true">
         <div className="bmi-aurora bmi-aurora-one" />
         <div className="bmi-aurora bmi-aurora-two" />
@@ -571,9 +584,13 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         <div className="bmi-wave bmi-wave-back" />
         <div className="bmi-wave bmi-wave-mid" />
         <div className="bmi-wave bmi-wave-front" />
+        <div className="bmi-wave bmi-wave-far" />
         <div className="bmi-stage-grid" />
         <div className="bmi-side-rule bmi-side-rule-left" />
         <div className="bmi-side-rule bmi-side-rule-right" />
+        <div className="bmi-tech-mark bmi-tech-cloud">☁</div>
+        <div className="bmi-tech-mark bmi-tech-code">&lt;/&gt;</div>
+        <div className="bmi-tech-mark bmi-tech-nodes"><i /><i /><i /></div>
       </div>
 
       {/* 2. 60FPS Golden Chrysanthemum Fireworks Canvas (Matching reference image) */}
