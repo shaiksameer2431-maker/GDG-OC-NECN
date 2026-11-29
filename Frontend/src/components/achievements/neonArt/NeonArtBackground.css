@@ -1,0 +1,11 @@
+/* Neon art background — a single opaque canvas, painted behind everything else in the overlay. */
+.bmi-neon-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+  background: #05020b; /* shown for the instant before the first frame */
+}

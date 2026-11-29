@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { NeonArtBackground } from './neonArt/NeonArtBackground';
 import './BronzeMilestoneIntro.css';
 
 interface BronzeMilestoneIntroProps {
@@ -58,15 +59,6 @@ const LUXURY_CAPTIONS: LuxuryCaption[] = [
   { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 15000, isCelebration: true },
 ];
 
-interface LaserPhoton {
-  t: number;
-  speed: number;
-  color: string;
-  size: number;
-  offset: number;
-  pulsePhase: number;
-}
-
 export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   onComplete,
   onPreload,
@@ -75,10 +67,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const [isExiting, setIsExiting] = useState<boolean>(false);
 
   const fireworksCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const photonCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const animFrameRef = useRef<number | null>(null);
   const burstQueueRef = useRef<Array<{ x: number; y: number; color: string; isBig: boolean }>>([]);
 
   const onCompleteRef = useRef(onComplete);
@@ -260,159 +249,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     };
   }, [isFinalScreen, isGoldClimax]);
 
-  // Ensure HD video autoplay plays reliably across all browsers
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {
-        // Autoplay policy fallback handled cleanly
-      });
-    }
-  }, []);
-
-  // -------------------------------------------------------------------------
-  // COHERENT PHOTONICS LASER ANIMATION ENGINE
-  // Renders real streaming photons, fiber-optic laser pulses, and data particles
-  // traveling along the curved trajectory of the Coherent hero graphic
-  // -------------------------------------------------------------------------
-  useEffect(() => {
-    const canvas = photonCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener('resize', handleResize);
-
-    // Quadratic Bezier Curve evaluation for the Coherent photonics arc
-    const getCurvePoint = (t: number, offset: number) => {
-      const p0 = { x: width * 0.04, y: height * 0.08 };
-      const p1 = { x: width * 0.36, y: height * 0.94 };
-      const p2 = { x: width * 0.98, y: height * 0.58 };
-
-      const u = 1 - t;
-      const tt = t * t;
-      const uu = u * u;
-
-      let x = uu * p0.x + 2 * u * t * p1.x + tt * p2.x;
-      let y = uu * p0.y + 2 * u * t * p1.y + tt * p2.y;
-
-      const dx = 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
-      const dy = 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
-      const len = Math.hypot(dx, dy) || 1;
-      const nx = -dy / len;
-      const ny = dx / len;
-
-      return {
-        x: x + nx * offset,
-        y: y + ny * offset,
-      };
-    };
-
-    const laserColors = [
-      '#00F0FF', // Coherent Cyan
-      '#FF007F', // Magenta Laser
-      '#A855F7', // Violet Beam
-      '#FFD700', // Gold Pulse
-      '#FFFFFF', // Core White
-    ];
-
-    const photons: LaserPhoton[] = [];
-    const photonCount = 55;
-    for (let i = 0; i < photonCount; i++) {
-      photons.push({
-        t: Math.random(),
-        speed: 0.0018 + Math.random() * 0.0035,
-        color: laserColors[Math.floor(Math.random() * laserColors.length)],
-        size: 1.8 + Math.random() * 3.2,
-        offset: (Math.random() - 0.5) * 65,
-        pulsePhase: Math.random() * Math.PI * 2,
-      });
-    }
-
-    let isRunning = true;
-    let frame = 0;
-
-    const render = () => {
-      if (!isRunning) return;
-      frame++;
-      ctx.clearRect(0, 0, width, height);
-
-      // 1. Draw Subtle Glowing Photonics Trajectory Wave
-      ctx.save();
-      ctx.lineWidth = 2.0;
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.18)';
-      ctx.shadowColor = '#00F0FF';
-      ctx.shadowBlur = 15;
-      ctx.beginPath();
-      for (let s = 0; s <= 50; s++) {
-        const pt = getCurvePoint(s / 50, 0);
-        if (s === 0) ctx.moveTo(pt.x, pt.y);
-        else ctx.lineTo(pt.x, pt.y);
-      }
-      ctx.stroke();
-
-      ctx.lineWidth = 1.2;
-      ctx.strokeStyle = 'rgba(255, 0, 127, 0.15)';
-      ctx.shadowColor = '#FF007F';
-      ctx.shadowBlur = 12;
-      ctx.beginPath();
-      for (let s = 0; s <= 50; s++) {
-        const pt = getCurvePoint(s / 50, 18);
-        if (s === 0) ctx.moveTo(pt.x, pt.y);
-        else ctx.lineTo(pt.x, pt.y);
-      }
-      ctx.stroke();
-      ctx.restore();
-
-      // 2. Stream Optical Photons along the Laser Channel
-      photons.forEach((p) => {
-        p.t += p.speed;
-        if (p.t > 1) {
-          p.t = 0;
-          p.offset = (Math.random() - 0.5) * 65;
-        }
-
-        const curr = getCurvePoint(p.t, p.offset);
-        const prev = getCurvePoint(Math.max(0, p.t - 0.025), p.offset);
-
-        ctx.save();
-        ctx.strokeStyle = p.color;
-        ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 12;
-
-        ctx.lineWidth = p.size;
-        ctx.beginPath();
-        ctx.moveTo(prev.x, prev.y);
-        ctx.lineTo(curr.x, curr.y);
-        ctx.stroke();
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.arc(curr.x, curr.y, p.size * 0.7, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      animFrameRef.current = requestAnimationFrame(render);
-    };
-
-    animFrameRef.current = requestAnimationFrame(render);
-
-    return () => {
-      isRunning = false;
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
   // Trigger high-burst fireworks crackers on celebratory moments
   const fireCelebration = useCallback(() => {
     const w = window.innerWidth;
@@ -510,33 +346,13 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       aria-label="Google Cloud Gold Milestone Celebration"
       onClick={advanceNext} // Click anywhere to step forward
     >
-      {/* 1. Official Coherent Photonics HD Video Loop */}
-      <video
-        ref={videoRef}
-        className="bmi-bg-video"
-        autoPlay
-        loop
-        muted
-        playsInline
-        poster="/coherent-photonics-bg.jpg"
-        aria-hidden="true"
-      >
-        <source src="/coherent-bg.mp4" type="video/mp4" />
-      </video>
+      {/* 1. Neon art background: baked-glow sprites + flow-field ribbons (no video) */}
+      <NeonArtBackground theme={currentItem.theme} />
 
-      {/* 2. Living Animated Coherent Photonics Video Layer (Fallback & ambient drift) */}
-      <div className="bmi-bg-animated-layer" aria-hidden="true" />
-
-      {/* 3. Optical Laser Vignette */}
-      <div className="bmi-ambient-wall" aria-hidden="true" />
-
-      {/* 4. Real 60FPS Streaming Photonics Laser & Data Pulse Canvas */}
-      <canvas ref={photonCanvasRef} className="bmi-photon-canvas" aria-hidden="true" />
-
-      {/* 5. Real 60FPS Fireworks & Crackers Canvas */}
+      {/* 2. Real 60FPS Fireworks & Crackers Canvas */}
       <canvas ref={fireworksCanvasRef} className="bmi-fireworks-canvas" aria-hidden="true" />
 
-      {/* 6. Pure Full-Screen Center Stage */}
+      {/* 3. Pure Full-Screen Center Stage */}
       <main className="bmi-fullscreen-stage">
         <div
           key={captionIndex}
