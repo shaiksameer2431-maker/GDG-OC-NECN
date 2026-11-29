@@ -43,6 +43,25 @@
   z-index: 3;
 }
 
+/* A composed, luxury stage: all movement is transform-only so it remains fluid. */
+.bmi-premium-scene { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.bmi-aurora { position: absolute; width: 58vmax; height: 22vmax; border-radius: 50%; filter: blur(46px); opacity: .28; will-change: transform; }
+.bmi-aurora-one { top: -12vmax; left: -14vmax; background: #134e8f; animation: bmiAuroraOne 16s ease-in-out infinite alternate; }
+.bmi-aurora-two { right: -16vmax; bottom: 8vmax; background: #8a4c0f; animation: bmiAuroraTwo 18s ease-in-out infinite alternate; }
+.bmi-horizon-glow { position: absolute; left: 50%; bottom: 13%; width: min(76vw, 900px); height: 14rem; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(255,198,67,.23), transparent 68%); }
+.bmi-wave { position: absolute; left: -12vw; width: 124vw; height: 28vh; border: 1px solid rgba(255,211,105,.22); border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform-origin: 50% 100%; will-change: transform; }
+.bmi-wave-back { bottom: -17vh; border-width: 2px; border-color: rgba(108,214,255,.2); animation: bmiWave 11s ease-in-out infinite alternate; }
+.bmi-wave-mid { bottom: -20vh; height: 35vh; border-color: rgba(255,194,57,.31); animation: bmiWave 14s ease-in-out -3s infinite alternate-reverse; }
+.bmi-wave-front { bottom: -23vh; height: 42vh; border-color: rgba(255,242,182,.18); animation: bmiWave 18s ease-in-out -8s infinite alternate; }
+.bmi-stage-grid { position: absolute; inset: 61% 0 0; opacity: .32; background: linear-gradient(rgba(255,207,88,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,207,88,.09) 1px, transparent 1px); background-size: 44px 28px; mask-image: linear-gradient(to bottom, transparent, #000 70%); transform: perspective(320px) rotateX(56deg) scale(1.5); transform-origin: bottom; }
+.bmi-side-rule { position: absolute; top: 19%; bottom: 14%; width: 1px; background: linear-gradient(transparent, rgba(255,225,139,.72), transparent); opacity: .7; }
+.bmi-side-rule::before, .bmi-side-rule::after { content: ''; position: absolute; left: 50%; width: 7px; height: 7px; border: 1px solid #ffd966; transform: translateX(-50%) rotate(45deg); }
+.bmi-side-rule::before { top: 0; } .bmi-side-rule::after { bottom: 0; }
+.bmi-side-rule-left { left: clamp(1rem, 6vw, 7rem); } .bmi-side-rule-right { right: clamp(1rem, 6vw, 7rem); }
+@keyframes bmiAuroraOne { to { transform: translate3d(15vw, 9vh, 0) scale(1.18); } }
+@keyframes bmiAuroraTwo { to { transform: translate3d(-13vw, -7vh, 0) scale(.88); } }
+@keyframes bmiWave { to { transform: translate3d(0, -2.5vh, 0) scaleX(.94); } }
+
 /* Pure Full-Screen Center Stage */
 .bmi-fullscreen-stage {
   position: relative;
@@ -79,6 +98,11 @@
   animation: bmiMusicBeatPulse 0.468s ease-in-out infinite alternate;
   will-change: transform, filter;
 }
+
+.bmi-caption-shell { position: relative; }
+.bmi-caption-copy { position: relative; padding-block: 2.2rem; }
+.bmi-caption-copy::before, .bmi-caption-copy::after { content: ''; position: absolute; left: 50%; width: min(14rem, 54vw); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #ffd86a 18%, #fff2b3 50%, #ffd86a 82%, transparent); box-shadow: 0 0 14px rgba(255,205,72,.55); }
+.bmi-caption-copy::before { top: .6rem; } .bmi-caption-copy::after { bottom: .6rem; }
 
 /* Audio-Reactive Music Beat Synchronized Text Animation (~128 BPM) */
 @keyframes bmiMusicBeatPulse {
@@ -128,7 +152,9 @@
 
 /* 4. Luxury 24K Gold Neon Tube */
 .bmi-tube-gold {
-  -webkit-text-stroke: 2.5px #FFE066;
+  color: #fff4c5 !important;
+  -webkit-text-fill-color: #fff4c5 !important;
+  -webkit-text-stroke: 1px #FFE066;
   text-shadow:
     0 0 4px #FFFFFF,
     0 0 14px #FFD700,
@@ -226,15 +252,15 @@
 .bmi-enter-btn {
   padding: 13px 32px;
   border-radius: 9999px;
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.95) 0%, rgba(168, 85, 247, 0.95) 50%, rgba(255, 0, 127, 0.95) 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #fff0a5 0%, #e9ae2d 45%, #8b4a06 100%);
+  color: #1b1002;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 900;
   font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.4), 0 12px 24px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 245, 190, 0.8);
+  box-shadow: 0 0 25px rgba(255, 190, 43, 0.35), inset 0 1px 0 rgba(255,255,255,.65), 0 12px 24px rgba(0, 0, 0, 0.6);
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
@@ -244,7 +270,7 @@
 
 .bmi-enter-btn:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 0 35px rgba(0, 240, 255, 0.65), 0 0 45px rgba(255, 0, 127, 0.45), 0 16px 28px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 35px rgba(255, 207, 83, 0.65), 0 16px 28px rgba(0, 0, 0, 0.8);
 }
 
 .bmi-enter-btn:active {
@@ -280,6 +306,10 @@
   height: clamp(220px, 34vh, 360px);
   margin-bottom: 0.25rem;
 }
+
+.bmi-medal-halo { position: absolute; inset: -34%; border-radius: 50%; background: radial-gradient(circle, rgba(255,234,148,.32) 0, rgba(255,180,31,.08) 36%, transparent 68%); animation: bmiHaloPulse 3.5s ease-in-out infinite; }
+.bmi-medal-pedestal { position: absolute; z-index: 2; bottom: 1%; width: 78%; height: 12%; border: 1px solid rgba(255,229,135,.7); border-radius: 50%; background: radial-gradient(ellipse, rgba(255,215,90,.34), rgba(102,47,0,.14) 48%, transparent 70%); box-shadow: 0 12px 22px rgba(0,0,0,.62); }
+@keyframes bmiHaloPulse { 50% { opacity: .6; transform: scale(1.1); } }
 
 /* Crisp Golden Shockwave Ring expanding on entrance (NO BLUR) */
 .bmi-medal-shockwave {
@@ -438,6 +468,8 @@
   overflow-wrap: normal;
   animation: bmiMusicBeatPulse 0.468s ease-in-out infinite alternate;
 }
+
+.bmi-achievement-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .48rem 1rem; border: 1px solid rgba(255,215,110,.68); border-radius: 999px; background: linear-gradient(90deg, rgba(107,58,0,.24), rgba(255,204,73,.17), rgba(107,58,0,.24)); box-shadow: inset 0 1px rgba(255,255,255,.15), 0 0 24px rgba(255,192,47,.18); }
 
 @keyframes gmmSweep {
   0%, 60% {

@@ -563,6 +563,19 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       {/* 1. Neon art background with animated pulsing cardiac heart (100% full screen, 60FPS) */}
       <NeonArtBackground theme={currentItem.theme} />
 
+      {/* Premium composition layer: a calm architectural stage over the neon art. */}
+      <div className="bmi-premium-scene" aria-hidden="true">
+        <div className="bmi-aurora bmi-aurora-one" />
+        <div className="bmi-aurora bmi-aurora-two" />
+        <div className="bmi-horizon-glow" />
+        <div className="bmi-wave bmi-wave-back" />
+        <div className="bmi-wave bmi-wave-mid" />
+        <div className="bmi-wave bmi-wave-front" />
+        <div className="bmi-stage-grid" />
+        <div className="bmi-side-rule bmi-side-rule-left" />
+        <div className="bmi-side-rule bmi-side-rule-right" />
+      </div>
+
       {/* 2. 60FPS Golden Chrysanthemum Fireworks Canvas (Matching reference image) */}
       <canvas ref={fireworksCanvasRef} className="bmi-fireworks-canvas" aria-hidden="true" />
 
@@ -597,7 +610,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       <main className="bmi-fullscreen-stage">
         <div
           key={captionIndex}
-          className="bmi-caption-ignition w-full flex flex-col items-center justify-center px-4"
+          className="bmi-caption-ignition bmi-caption-shell w-full flex flex-col items-center justify-center px-4"
         >
           {isFinalScreen ? (
             /* =========================================================================
@@ -613,16 +626,18 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
                 <div className="bmi-medal-orbit-inner" aria-hidden="true" />
                 {/* Crisp rotating optical rays without blur */}
                 <div className="bmi-medal-rays" aria-hidden="true" />
+                <div className="bmi-medal-halo" aria-hidden="true" />
 
                 {/* Custom Handcrafted 3D Gold Milestone Medal (Enlarged Luxury 3D Presence) */}
                 <div className="bmi-medal-frame relative z-10 flex items-center justify-center">
                   <GoldMilestoneMedal size="clamp(190px, 30vh, 310px)" animate={true} showRibbon={true} />
                 </div>
+                <div className="bmi-medal-pedestal" aria-hidden="true" />
               </div>
 
               {/* Title & Stats — 100% Balanced, Non-Cropping Typography */}
               <div className="bmi-final-text-stage space-y-3 text-center max-w-2xl px-4 w-full">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 shadow-[0_0_20px_rgba(255,215,0,0.3)]">
+                <div className="bmi-achievement-kicker">
                   <Sparkles className="w-4 h-4 text-amber-300 animate-spin" style={{ animationDuration: '6s' }} />
                   <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-amber-300">
                     Official Gold Milestone Achieved
@@ -649,7 +664,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
             </div>
           ) : (
             /* Standard and Climax Captions (100% Full-Screen Centered Neon Text, Safe Bounds) */
-            <h1 className="w-full max-w-5xl text-center px-2">
+            <h1 className="bmi-caption-copy w-full max-w-5xl text-center px-2">
               {currentItem.text.split('\n').map((line, idx) => (
                 <span
                   key={idx}
