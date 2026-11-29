@@ -43,6 +43,23 @@
   z-index: 3;
 }
 
+/* Exact continuous-line clips restored from the supplied original project.
+   They are a dedicated layer: original neon engine → clips → premium stage. */
+.bmi-legacy-line-art { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.bmi-legacy-clip { position: absolute; width: clamp(76px, 11vw, 148px); height: auto; opacity: .74; overflow: visible; filter: drop-shadow(0 0 8px rgba(0,240,255,.5)) drop-shadow(0 0 15px rgba(255,0,127,.24)); will-change: transform, opacity; }
+.bmi-legacy-journey { top: 16%; left: 9%; animation: bmiLegacyDriftOne 10s ease-in-out infinite alternate; }
+.bmi-legacy-code { top: 14%; right: 11%; animation: bmiLegacyDriftTwo 12s ease-in-out -3s infinite alternate; }
+.bmi-legacy-unity { bottom: 18%; left: 11%; animation: bmiLegacyDriftTwo 11s ease-in-out -5s infinite alternate-reverse; }
+.bmi-legacy-community { bottom: 14%; right: 10%; animation: bmiLegacyDriftOne 13s ease-in-out -7s infinite alternate-reverse; }
+.bmi-legacy-trophy { top: 39%; left: 4%; width: clamp(62px, 8vw, 112px); animation: bmiLegacyTrophy 7s ease-in-out infinite; }
+.bmi-legacy-cloud { top: 41%; right: 4%; width: clamp(92px, 14vw, 184px); animation: bmiLegacyCloud 12s linear infinite; }
+.bmi-line-draw { stroke-dasharray: 200; animation: bmiLegacyLineReveal 3.8s ease-in-out infinite; }
+@keyframes bmiLegacyLineReveal { 0% { stroke-dashoffset: 200; opacity: .18; } 38%, 78% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -200; opacity: .22; } }
+@keyframes bmiLegacyDriftOne { to { transform: translate3d(8px,-13px,0) rotate(3deg); } }
+@keyframes bmiLegacyDriftTwo { to { transform: translate3d(-10px,10px,0) rotate(-4deg); } }
+@keyframes bmiLegacyTrophy { 50% { transform: translate3d(0,-10px,0) scale(1.06); } }
+@keyframes bmiLegacyCloud { to { transform: rotate(360deg); } }
+
 /* A composed, luxury stage: all movement is transform-only so it remains fluid. */
 .bmi-premium-scene { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; background: radial-gradient(circle at 50% 45%, #17132a 0, #080814 44%, #03030a 100%); }
 .bmi-aurora { position: absolute; width: 58vmax; height: 22vmax; border-radius: 50%; opacity: .28; will-change: transform; }
@@ -520,6 +537,10 @@
   .bmi-heritage-orbits { left: -8%; top: 14%; opacity: .34; }
   .bmi-heritage-heart { right: -9%; bottom: 13%; opacity: .34; }
   .bmi-tech-mark { opacity: .58; }
+  .bmi-legacy-clip { opacity: .38; }
+  .bmi-legacy-journey { left: 2%; top: 17%; } .bmi-legacy-code { right: 2%; top: 14%; }
+  .bmi-legacy-unity, .bmi-legacy-community { bottom: 18%; }
+  .bmi-legacy-trophy, .bmi-legacy-cloud { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
