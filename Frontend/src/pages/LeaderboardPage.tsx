@@ -34,7 +34,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   const [redemptionFilter, setRedemptionFilter] = useState<'all' | 'redeemed' | 'not-redeemed'>('all');
   const [milestoneFilter, setMilestoneFilter] = useState<string>('all');
   const [badgeFilter, setBadgeFilter] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<'rank' | 'points' | 'badges' | 'name'>('name');
+  const [sortBy, setSortBy] = useState<'rank' | 'points' | 'badges' | 'name'>('rank');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
 
   // Modal for Tie-breaking & Scoring Rules
@@ -61,7 +61,6 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   // Filter and sort students
   const filteredStudents = useMemo(() => {
     return students.filter(student => {
-      if (student.skillBadgeCount < 5) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         const matchesName = matchesSearchQuery(searchQuery, student.fullName, student.id, student.milestone, student.redemptionStatus);
@@ -97,13 +96,29 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
     }).sort((a, b) => {
       let comparison = 0;
       if (sortBy === 'rank') {
-        comparison = a.rank - b.rank;
+        // Enforce: 5+ badge achievers first (ordered alphabetically by initial letters/name)
+        // Followed by 1-4 and 0 badge students (badges desc, then points/name)
+        const isGoldA = a.skillBadgeCount >= 5;
+        const isGoldB = b.skillBadgeCount >= 5;
+        if (isGoldA && isGoldB) {
+          comparison = a.fullName.localeCompare(b.fullName, undefined, { sensitivity: 'base' });
+        } else if (isGoldA !== isGoldB) {
+          comparison = isGoldA ? -1 : 1;
+        } else {
+          if (b.skillBadgeCount !== a.skillBadgeCount) {
+            comparison = b.skillBadgeCount - a.skillBadgeCount;
+          } else if (b.points !== a.points) {
+            comparison = b.points - a.points;
+          } else {
+            comparison = a.rank - b.rank || a.fullName.localeCompare(b.fullName, undefined, { sensitivity: 'base' });
+          }
+        }
       } else if (sortBy === 'points') {
         comparison = b.points - a.points;
       } else if (sortBy === 'badges') {
         comparison = b.skillBadgeCount - a.skillBadgeCount;
       } else if (sortBy === 'name') {
-        comparison = a.fullName.localeCompare(b.fullName);
+        comparison = a.fullName.localeCompare(b.fullName, undefined, { sensitivity: 'base' });
       }
       return sortOrder === 'asc' ? comparison : -comparison;
     });
@@ -385,10 +400,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setCurrentPage(1);
-            }}
+            onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search champion by name, ID (e.g. 'Sameer', 'Shaik', 'necn-102')..."
             className="w-full neo-inset pl-10 pr-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
@@ -403,17 +415,17 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             </span>
             <div className="flex p-1 rounded-xl bg-slate-200/60 border border-slate-300/40">
               <button
-                onClick={() => { setRedemptionFilter('all'); setCurrentPage(1); }}
+                onClick={() => setRedemptionFilter('all')}
                 className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
                   redemptionFilter === 'all'
                     ? 'bg-white text-blue-600 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                All ({stats.totalStudents})
+                All ({stats.totalRegistered || students.length})
               </button>
               <button
-                onClick={() => { setRedemptionFilter('redeemed'); setCurrentPage(1); }}
+                onClick={() => setRedemptionFilter('redeemed')}
                 className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
                   redemptionFilter === 'redeemed'
                     ? 'bg-white text-emerald-600 shadow-xs'
@@ -423,14 +435,14 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                 Claimed ({stats.redeemedCount})
               </button>
               <button
-                onClick={() => { setRedemptionFilter('not-redeemed'); setCurrentPage(1); }}
+                onClick={() => setRedemptionFilter('not-redeemed')}
                 className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
                   redemptionFilter === 'not-redeemed'
                     ? 'bg-white text-amber-600 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Pending ({stats.totalStudents - stats.redeemedCount})
+                Pending ({(stats.totalRegistered || students.length) - stats.redeemedCount})
               </button>
             </div>
           </div>
@@ -442,17 +454,14 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             </span>
             <select
               value={milestoneFilter}
-              onChange={(e) => {
-                setMilestoneFilter(e.target.value);
-                setCurrentPage(1);
-              }}
+              onChange={(e) => setMilestoneFilter(e.target.value)}
               className="neo-inset w-full px-3 py-1.5 sm:py-2 rounded-xl text-xs text-slate-700 focus:outline-none cursor-pointer"
             >
-              <option value="all">All Milestones ({stats.totalStudents})</option>
+              <option value="all">All Milestones ({stats.totalRegistered || students.length})</option>
               <option value="Milestone 3">Milestone 3 ({stats.milestone3Count})</option>
               <option value="Milestone 2">Milestone 2 ({stats.milestone2Count})</option>
               <option value="Milestone 1">Milestone 1 ({stats.milestone1Count})</option>
-              <option value="none">No Milestone ({stats.totalStudents - (stats.milestone1Count + stats.milestone2Count + stats.milestone3Count)})</option>
+              <option value="none">No Milestone ({(stats.totalRegistered || students.length) - (stats.milestone1Count + stats.milestone2Count + stats.milestone3Count)})</option>
             </select>
           </div>
 
@@ -463,10 +472,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             </span>
             <select
               value={badgeFilter}
-              onChange={(e) => {
-                setBadgeFilter(e.target.value);
-                setCurrentPage(1);
-              }}
+              onChange={(e) => setBadgeFilter(e.target.value)}
               className="neo-inset w-full px-3 py-1.5 sm:py-2 rounded-xl text-xs text-slate-700 focus:outline-none cursor-pointer"
             >
               <option value="all">All Badge Counts</option>
@@ -498,6 +504,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
               onChange={(e) => setSortBy(e.target.value as any)}
               className="neo-inset px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs text-slate-700 focus:outline-none cursor-pointer"
             >
+              <option value="rank">Rank (5+ Achievers First)</option>
               <option value="points">Points</option>
               <option value="badges">Badges</option>
               <option value="name">Name</option>
@@ -566,7 +573,11 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                   <div className="flex-1 min-w-0 pr-1">
                     <div className="flex items-center gap-1 truncate">
                       <span 
-                        className="font-bold text-xs text-amber-700 truncate hover:text-amber-600 transition-colors"
+                        className={`font-bold text-xs truncate transition-colors ${
+                          student.skillBadgeCount >= 5
+                            ? 'text-amber-800 font-extrabold hover:text-amber-600'
+                            : 'text-slate-800 hover:text-blue-600'
+                        }`}
                         title={student.fullName}
                       >
                         {student.fullName}
@@ -676,7 +687,11 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                           </div>
                           <div className="space-y-0.5 min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-amber-700 group-hover:text-amber-600 transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block">
+                              <span className={`font-bold transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block ${
+                                student.skillBadgeCount >= 5 
+                                  ? 'text-amber-800 font-extrabold group-hover:text-amber-600' 
+                                  : 'text-slate-800 group-hover:text-blue-600'
+                              }`}>
                                 {student.fullName}
                               </span>
                               {student.skillBadgeCount >= 5 && (

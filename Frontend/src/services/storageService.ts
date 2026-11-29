@@ -6,16 +6,16 @@ import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 
 const STORAGE_KEYS = {
-  STUDENTS: 'necn_cloud_champions_students_v25',
-  ADMIN_VAULT: 'necn_cloud_champions_vault_v24',
-  IMPORT_LOGS: 'necn_cloud_champions_import_logs_v24',
+  STUDENTS: 'necn_cloud_champions_students_v26',
+  ADMIN_VAULT: 'necn_cloud_champions_vault_v26',
+  IMPORT_LOGS: 'necn_cloud_champions_import_logs_v26',
   ADMIN_TOKEN: 'necn_cloud_champions_admin_token_v24',
-  COURSE_PROGRESS: 'necn_cloud_champions_course_progress_v24',
+  COURSE_PROGRESS: 'necn_cloud_champions_course_progress_v26',
 };
 
 // Initial import history log
 const INITIAL_IMPORT_LOG: ImportLog = {
-  id: 'imp-019',
+  id: 'imp-020',
   filename: 'GDGC-NECNL [27 Nov].csv',
   fileType: 'CSV',
   insertedCount: 438,
@@ -40,7 +40,7 @@ class StorageService {
   private init() {
     try {
       // Clear legacy storage versions to prevent stale caches
-      ['necn_cloud_champions_students_v1', 'necn_cloud_champions_students_v2', 'necn_cloud_champions_students_v3', 'necn_cloud_champions_students_v4', 'necn_cloud_champions_students_v5', 'necn_cloud_champions_students_v6', 'necn_cloud_champions_students_v7', 'necn_cloud_champions_students_v8', 'necn_cloud_champions_students_v9', 'necn_cloud_champions_students_v10', 'necn_cloud_champions_students_v11', 'necn_cloud_champions_students_v12', 'necn_cloud_champions_students_v13', 'necn_cloud_champions_students_v14', 'necn_cloud_champions_students_v15', 'necn_cloud_champions_students_v16', 'necn_cloud_champions_students_v17', 'necn_cloud_champions_students_v18', 'necn_cloud_champions_students_v19', 'necn_cloud_champions_students_v20', 'necn_cloud_champions_students_v21', 'necn_cloud_champions_students_v22', 'necn_cloud_champions_students_v23', 'necn_students'].forEach(k => {
+      ['necn_cloud_champions_students_v1', 'necn_cloud_champions_students_v2', 'necn_cloud_champions_students_v3', 'necn_cloud_champions_students_v4', 'necn_cloud_champions_students_v5', 'necn_cloud_champions_students_v6', 'necn_cloud_champions_students_v7', 'necn_cloud_champions_students_v8', 'necn_cloud_champions_students_v9', 'necn_cloud_champions_students_v10', 'necn_cloud_champions_students_v11', 'necn_cloud_champions_students_v12', 'necn_cloud_champions_students_v13', 'necn_cloud_champions_students_v14', 'necn_cloud_champions_students_v15', 'necn_cloud_champions_students_v16', 'necn_cloud_champions_students_v17', 'necn_cloud_champions_students_v18', 'necn_cloud_champions_students_v19', 'necn_cloud_champions_students_v20', 'necn_cloud_champions_students_v21', 'necn_cloud_champions_students_v22', 'necn_cloud_champions_students_v23', 'necn_cloud_champions_students_v24', 'necn_cloud_champions_students_v25', 'necn_students'].forEach(k => {
         try { localStorage.removeItem(k); } catch { }
       });
 
@@ -134,34 +134,42 @@ class StorageService {
       return 0;
     };
 
+    // User specification:
+    // 1. Order student names as per initial letters for ONLY 5 and above badge students
+    // 2. Keep 1-4, 0 badge students after completing the 5 and above badge students
     this.students.sort((a, b) => {
-      // 1. Points (descending) - Higher Total Verified Points
+      const isGoldA = (a.skillBadgeCount || 0) >= 5;
+      const isGoldB = (b.skillBadgeCount || 0) >= 5;
+
+      // 1. For only 5+ badge students: alphabetical by initial letters / full name
+      if (isGoldA && isGoldB) {
+        return a.fullName.localeCompare(b.fullName, undefined, { sensitivity: 'base' });
+      }
+
+      // 2. 5+ badge achievers always rank ahead of < 5 badge students
+      if (isGoldA !== isGoldB) {
+        return isGoldA ? -1 : 1;
+      }
+
+      // 3. For 1-4, 0 badge students after completing 5+ achievers:
+      // Badge count descending (4, 3, 2, 1, then 0)
+      if ((b.skillBadgeCount || 0) !== (a.skillBadgeCount || 0)) {
+        return (b.skillBadgeCount || 0) - (a.skillBadgeCount || 0);
+      }
+
+      // Tied by badge count: Points descending
       if (b.points !== a.points) return b.points - a.points;
 
-      // 2. Badges (descending) - Total Verified Skill Badges Completed
-      if (b.skillBadgeCount !== a.skillBadgeCount) return b.skillBadgeCount - a.skillBadgeCount;
-
-      // 3. Milestone level (descending) - Highest Milestone Tier Achieved (M3 > M2 > M1)
+      // Milestone level descending
       const mDiff = getMilestoneRank(b.milestone) - getMilestoneRank(a.milestone);
       if (mDiff !== 0) return mDiff;
 
-      // 4. Redemption Status Tie-Breaker: Active access code redemption prioritized among ties
+      // Redemption status
       const aRedeemed = a.redemptionStatus === 'Redeemed';
       const bRedeemed = b.redemptionStatus === 'Redeemed';
-      if (aRedeemed !== bRedeemed) {
-        return aRedeemed ? -1 : 1;
-      }
+      if (aRedeemed !== bRedeemed) return aRedeemed ? -1 : 1;
 
-      // 5. Google Skills Profile Status All Good
-      if ((b.googleSkillsProfileStatus === 'All Good') !== (a.googleSkillsProfileStatus === 'All Good')) {
-        return b.googleSkillsProfileStatus === 'All Good' ? 1 : -1;
-      }
-
-      return a.fullName.localeCompare(b.fullName);
-    });
-
-    this.students.forEach((s, idx) => {
-      s.rank = idx + 1;
+      return a.fullName.localeCompare(b.fullName, undefined, { sensitivity: 'base' });
     });
 
     this.students.forEach((s, idx) => {

@@ -86,10 +86,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
             {/* Adaptive Brand Typography across breakpoints */}
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="text-xs sm:text-xs lg:text-sm font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors whitespace-nowrap">
+                <span className="text-xs sm:text-xs lg:text-sm font-black tracking-tight bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 bg-clip-text text-transparent drop-shadow-[0_1px_2px_rgba(180,83,9,0.3)] transition-all whitespace-nowrap">
                   <span className="hidden min-[380px]:inline">NECN </span>CLOUD CHAMPIONS
                 </span>
-                <span className="hidden md:inline-block px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-50 text-blue-700 border border-blue-200 font-mono">
+                <span className="hidden md:inline-block px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-50 text-amber-800 border border-amber-300 font-mono">
                   2026
                 </span>
               </div>
