@@ -579,8 +579,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
       {/* Original animated neon-line artwork, restored behind the new premium stage. */}
       <NeonArtBackground theme={currentItem.theme} />
-      {/* The original full-scene neon circuit graphic from the supplied ZIP. */}
-      <div className="bmi-original-graphic-bg" aria-hidden="true" />
 
       {/* Lightweight premium composition layered over the restored line artwork. */}
       <div className="bmi-premium-scene" aria-hidden="true">

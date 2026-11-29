@@ -18,9 +18,7 @@ export const NeonArtBackground: React.FC<NeonArtBackgroundProps> = ({ theme }) =
     const canvas = canvasRef.current;
     if (!canvas) return;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    // The original line-art scene is deliberately rendered at a restrained DPR.
-    // This preserves its heart, orbit and clip-art motion on modest devices.
-    const engine = createNeonArt(canvas, { theme: themeRef.current, reducedMotion: reduced, maxDpr: 1 });
+    const engine = createNeonArt(canvas, { theme: themeRef.current, reducedMotion: reduced });
     engineRef.current = engine;
     engine.resize(window.innerWidth, window.innerHeight);
     engine.start();
