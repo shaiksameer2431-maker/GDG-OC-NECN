@@ -3,6 +3,7 @@ import type { OfficialCourse, Student, CohortStats } from '../types';
 import { Avatar } from '../components/common/Avatar';
 import { MilestonePill } from '../components/common/BadgePill';
 import { RankMedal } from '../components/common/RankMedal';
+import { GoldMilestoneMedal } from '../components/achievements/GoldMilestoneMedal';
 import goldMilestoneMedal from '../assets/gdg-gold-medal.png';
 import { 
   Award, 
@@ -33,10 +34,10 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
   const goldAchievers = students
     .filter(s => (s.skillBadgeCount || 0) >= 5)
     .sort((a, b) => a.rank - b.rank);
-  const achievementFrames = [
-    { name: 'Gold Milestone', threshold: '5+ Labs', tone: 'border-amber-300 bg-amber-50/70', filter: 'none' },
-    { name: 'Silver Milestone', threshold: '3+ Labs', tone: 'border-slate-300 bg-slate-50', filter: 'grayscale(1) brightness(1.1) contrast(.9)' },
-    { name: 'Bronze Milestone', threshold: '1+ Lab', tone: 'border-[#a95d35] bg-[#fff1e8]', filter: 'sepia(1) saturate(3.2) hue-rotate(335deg) brightness(.72) contrast(1.18)' },
+  const achievementFrames: Array<{ name: string; threshold: string; tone: string; tier: 'gold' | 'silver' | 'bronze' }> = [
+    { name: 'Gold Milestone', threshold: '5+ Labs', tone: 'border-amber-300 bg-amber-50/70', tier: 'gold' },
+    { name: 'Silver Milestone', threshold: '3+ Labs', tone: 'border-slate-300 bg-slate-50', tier: 'silver' },
+    { name: 'Bronze Milestone', threshold: '1+ Lab', tone: 'border-[#b87333]/40 bg-[#fff5ee]', tier: 'bronze' },
   ];
   const bronzeTargetPercentage = Math.round((bronzeAchieversCount / 50) * 100);
 
@@ -121,11 +122,15 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 max-w-4xl mx-auto gap-4 sm:gap-6">
           {achievementFrames.map(frame => (
-            <div key={frame.name} className={`rounded-2xl border shadow-[5px_5px_15px_#E7DABC,-5px_-5px_15px_#FFFFFF] p-3 sm:p-4 text-center ${frame.tone}`}>
+            <div key={frame.name} className={`rounded-2xl border shadow-[5px_5px_15px_#E7DABC,-5px_-5px_15px_#FFFFFF] p-3 sm:p-4 text-center ${frame.tone} flex flex-col items-center justify-between`}>
               <p className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">Achievement Frame</p>
-              <img src={goldMilestoneMedal} alt={`${frame.name} medal`} className="mx-auto w-40 sm:w-48 aspect-square object-contain" style={{ filter: frame.filter }} />
-              <h3 className="font-black text-slate-900">{frame.name}</h3>
-              <p className="mt-0.5 text-xs font-bold text-slate-600">{frame.threshold} completed</p>
+              <div className="my-2 flex items-center justify-center">
+                <GoldMilestoneMedal tier={frame.tier} size={168} animate={true} showRibbon={true} />
+              </div>
+              <div>
+                <h3 className="font-black text-slate-900">{frame.name}</h3>
+                <p className="mt-0.5 text-xs font-bold text-slate-600">{frame.threshold} completed</p>
+              </div>
             </div>
           ))}
         </div>

@@ -29,6 +29,12 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
   const [counterValue, setCounterValue] = useState(0);
   const [podiumInView, setPodiumInView] = useState(false);
 
+  // Exact Badge Completion Breakdown (438 Verified Students)
+  const count10Badges = students.filter(s => (s.skillBadgeCount || 0) === 10).length;
+  const count5Badges = students.filter(s => (s.skillBadgeCount || 0) === 5).length;
+  const countAbove5Badges = students.filter(s => (s.skillBadgeCount || 0) > 5).length;
+  const count5To10Badges = students.filter(s => (s.skillBadgeCount || 0) >= 5).length;
+
   const stageRef = useRef<HTMLDivElement | null>(null);
   const siRef = useRef<HTMLDivElement | null>(null);
   const crackersCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -482,6 +488,77 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
         </div>
       </div>
     </section>
+
+      {/* =========================================================================
+          OFFICIAL COHORT BADGE REPORT (Exact 4-Card Milestone Grid)
+          Matches user attached report: 241, 24, 256, 280
+          ========================================================================= */}
+      <section className="max-w-[1180px] mx-auto px-5 pt-8 pb-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {/* Card 1: 241 · 10 Badges */}
+          <div className="p-6 rounded-2xl bg-[#0B0F19] border border-slate-800 shadow-xl flex flex-col justify-between hover:border-emerald-500/50 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)] transition-all duration-300">
+            <span className="text-4xl sm:text-5xl font-extrabold text-[#22c55e] tracking-tight block">
+              {count10Badges}
+            </span>
+            <div className="mt-4">
+              <h3 className="text-lg font-bold text-white tracking-tight">
+                10 Badges
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1 font-normal leading-snug">
+                Students completed all 10 badges
+              </p>
+            </div>
+          </div>
+
+          {/* Card 2: 24 · 5 Badges */}
+          <div className="p-6 rounded-2xl bg-[#0B0F19] border border-slate-800 shadow-xl flex flex-col justify-between hover:border-emerald-500/50 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)] transition-all duration-300">
+            <span className="text-4xl sm:text-5xl font-extrabold text-[#22c55e] tracking-tight block">
+              {count5Badges}
+            </span>
+            <div className="mt-4">
+              <h3 className="text-lg font-bold text-white tracking-tight">
+                5 Badges
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1 font-normal leading-snug">
+                Students completed exactly 5 badges
+              </p>
+            </div>
+          </div>
+
+          {/* Card 3: 256 · Above 5 Badges */}
+          <div className="p-6 rounded-2xl bg-[#0B0F19] border border-slate-800 shadow-xl flex flex-col justify-between hover:border-slate-700 hover:shadow-[0_8px_30px_rgba(255,255,255,0.06)] transition-all duration-300">
+            <span className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight block">
+              {countAbove5Badges}
+            </span>
+            <div className="mt-4">
+              <h3 className="text-lg font-bold text-white tracking-tight">
+                Above 5 Badges
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1 font-normal leading-snug">
+                Students with 6–10
+              </p>
+            </div>
+          </div>
+
+          {/* Card 4: 280 · 5–10 Badges */}
+          <div className="p-6 rounded-2xl bg-[#0B0F19] border border-amber-500/40 shadow-xl flex flex-col justify-between hover:border-amber-400 hover:shadow-[0_8px_30px_rgba(245,158,11,0.15)] transition-all duration-300 relative overflow-hidden">
+            <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase tracking-wider border border-amber-400/30">
+              Gold Tier
+            </div>
+            <span className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight block">
+              {count5To10Badges}
+            </span>
+            <div className="mt-4">
+              <h3 className="text-lg font-bold text-white tracking-tight">
+                5–10 Badges
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1 font-normal leading-snug">
+                Students with at least 5
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* =========================================================================
           SECTION 2: 3D TILT CARDS (LEARN · EARN · BUILD)

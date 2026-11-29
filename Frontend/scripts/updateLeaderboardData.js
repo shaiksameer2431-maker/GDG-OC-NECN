@@ -1,15 +1,21 @@
 import fs from 'fs';
 import path from 'path';
+import Papa from 'papaparse';
 
-const csvSourcePath = 'C:/Users/shaik/.gemini/antigravity/brain/ce87615f-2c1d-4871-b182-af7a190a5b58/.user_uploaded/media_1795972070819_61c7ace5.csv';
+const csvSourcePath = 'C:/Users/shaik/.gemini/antigravity/brain/ce87615f-2c1d-4871-b182-af7a190a5b58/.user_uploaded/media_1795973216002_7082ea7c.csv';
+const fallbackCsvSourcePath = 'C:/Users/shaik/.gemini/antigravity/brain/ce87615f-2c1d-4871-b182-af7a190a5b58/.user_uploaded/media_1795972070819_61c7ace5.csv';
+
+const actualPath = fs.existsSync(csvSourcePath) ? csvSourcePath : fallbackCsvSourcePath;
+console.log('Reading from CSV source:', actualPath);
+
 const targetCsv1 = path.resolve('GDGC-NECNL [27 Nov].csv');
 const targetCsv2 = path.resolve('data-updates/latest_pasted_data.csv');
 const targetCsv3 = path.resolve('data-updates/update_29_Nov.csv');
 
 // Copy CSV to repository locations
-fs.copyFileSync(csvSourcePath, targetCsv1);
-fs.copyFileSync(csvSourcePath, targetCsv2);
-fs.copyFileSync(csvSourcePath, targetCsv3);
+fs.copyFileSync(actualPath, targetCsv1);
+fs.copyFileSync(actualPath, targetCsv2);
+fs.copyFileSync(actualPath, targetCsv3);
 console.log('Copied latest CSV to project data-updates directories.');
 
 // Official 10 courses
@@ -25,68 +31,6 @@ const OFFICIAL_COURSES = [
   { id: 9, courseNumber: '09', title: 'Using the Google Cloud Speech API', url: 'https://www.skills.google/course_templates/756', category: 'Audio & NLP', iconName: 'Volume2', estimatedHours: '3h', badgeName: 'Using the Google Cloud Speech API' },
   { id: 10, courseNumber: '10', title: 'Explore Generative AI in Agent Platform', url: 'https://www.skills.google/course_templates/959', category: 'Autonomous Agents', iconName: 'Cpu', estimatedHours: '4h', badgeName: 'Explore Generative AI in Agent Platform' }
 ];
-
-function parseCSV(content) {
-  const lines = [];
-  let currentLine = '';
-  let inQuotes = false;
-
-  for (let i = 0; i < content.length; i++) {
-    const char = content[i];
-    if (char === '"') {
-      if (inQuotes && content[i + 1] === '"') {
-        currentLine += '"';
-        i++;
-      } else {
-        inQuotes = !inQuotes;
-      }
-    } else if ((char === '\n' || (char === '\r' && content[i + 1] === '\n')) && !inQuotes) {
-      if (char === '\r') i++;
-      lines.push(currentLine);
-      currentLine = '';
-    } else {
-      currentLine += char;
-    }
-  }
-  if (currentLine.trim()) lines.push(currentLine);
-
-  function parseFields(line) {
-    const fields = [];
-    let cur = '';
-    let inQ = false;
-    for (let j = 0; j < line.length; j++) {
-      const c = line[j];
-      if (c === '"') {
-        if (inQ && line[j + 1] === '"') {
-          cur += '"';
-          j++;
-        } else {
-          inQ = !inQ;
-        }
-      } else if (c === ',' && !inQ) {
-        fields.push(cur);
-        cur = '';
-      } else {
-        cur += c;
-      }
-    }
-    fields.push(cur);
-    return fields.map(f => f.trim());
-  }
-
-  const rawHeaders = parseFields(lines[0]);
-  const rows = [];
-  for (let i = 1; i < lines.length; i++) {
-    if (!lines[i].trim()) continue;
-    const f = parseFields(lines[i]);
-    const obj = {};
-    rawHeaders.forEach((h, idx) => {
-      obj[h] = f[idx] || '';
-    });
-    rows.push(obj);
-  }
-  return rows;
-}
 
 function extractBadgeList(badgeNamesRaw) {
   if (!badgeNamesRaw || !badgeNamesRaw.trim()) return [];
@@ -119,9 +63,14 @@ function calculatePoints(student) {
   return pts;
 }
 
-const rawContent = fs.readFileSync(csvSourcePath, 'utf8');
-const rows = parseCSV(rawContent);
-console.log(`Parsed ${rows.length} rows from CSV.`);
+const rawContent = fs.readFileSync(actualPath, 'utf8');
+const parsed = Papa.parse(rawContent, {
+  header: true,
+  skipEmptyLines: true,
+  transformHeader: (h) => h.trim()
+});
+const rows = parsed.data;
+console.log(`Parsed ${rows.length} rows from CSV using Papa.parse.`);
 
 const publicStudents = [];
 const adminVault = [];
