@@ -593,21 +593,24 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                   </div>
 
                   {/* Column 2: Avatar (Fixed width 28px) */}
-                  <div className="shrink-0">
+                  <div className="relative shrink-0">
                     <Avatar name={student.fullName} rank={student.rank} size="sm" />
+                    {student.skillBadgeCount >= 5 && (
+                      <span className="absolute -right-1 -bottom-1 grid h-4 w-4 place-items-center rounded-full border border-amber-100 bg-gradient-to-br from-amber-200 to-amber-600 text-[9px] text-white shadow-sm" title="Gold Milestone Achieved · 5+ Skill Badges">★</span>
+                    )}
                   </div>
 
                   {/* Column 3: Student Name & ID (Flex 1 min-w-0, truncating cleanly) */}
                   <div className="flex-1 min-w-0 pr-1">
                     <div className="flex items-center gap-1 truncate">
                       <span 
-                        className="font-bold text-xs text-slate-900 truncate hover:text-blue-600 transition-colors"
+                        className="font-bold text-xs text-amber-700 truncate hover:text-amber-600 transition-colors"
                         title={student.fullName}
                       >
                         {student.fullName}
                       </span>
                       {student.skillBadgeCount >= 5 && (
-                        <span title="Official Gold Medalist (5+ Skill Badges)" className="inline-block shrink-0">
+                        <span title="Gold Milestone Achieved (5+ Skill Badges)" className="inline-block shrink-0">
                           <GoldMilestoneMedal size={16} animate={false} showRibbon={false} />
                         </span>
                       )}
@@ -725,14 +728,19 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                       {/* Student Column with Avatar */}
                       <td className="py-3.5 px-4 text-left">
                         <div className="flex items-center gap-3">
-                          <Avatar name={student.fullName} rank={student.rank} size="md" />
+                          <div className="relative shrink-0">
+                            <Avatar name={student.fullName} rank={student.rank} size="md" />
+                            {student.skillBadgeCount >= 5 && (
+                              <span className="absolute -right-1 -bottom-1 grid h-4 w-4 place-items-center rounded-full border border-amber-100 bg-gradient-to-br from-amber-200 to-amber-600 text-[9px] text-white shadow-sm" title="Gold Milestone Achieved · 5+ Skill Badges">★</span>
+                            )}
+                          </div>
                           <div className="space-y-0.5 min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block">
+                              <span className="font-bold text-amber-700 group-hover:text-amber-600 transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block">
                                 {student.fullName}
                               </span>
                               {student.skillBadgeCount >= 5 && (
-                                <span title="Official Gold Medalist (5+ Skill Badges)" className="inline-block shrink-0">
+                                <span title="Gold Milestone Achieved (5+ Skill Badges)" className="inline-block shrink-0">
                                   <GoldMilestoneMedal size={18} animate={false} showRibbon={false} />
                                 </span>
                               )}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Sparkles } from 'lucide-react';
 import type { Student, CohortStats, OfficialCourse } from '../../types';
@@ -33,23 +33,6 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
   const siRef = useRef<HTMLDivElement | null>(null);
   const crackersCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const crackerBurstsRef = useRef<Array<{ x: number; y: number; color: string }>>([]);
-
-  const fireCrackers = useCallback(() => {
-    const canvas = crackersCanvasRef.current;
-    if (!canvas) return;
-    const w = canvas.width;
-    const h = canvas.height;
-    const colors = ['#FFD700', '#FFA500', '#FF4500', '#00F0FF', '#FF007F', '#FFFFFF'];
-    for (let i = 0; i < 5; i++) {
-      setTimeout(() => {
-        crackerBurstsRef.current.push({
-          x: w * (0.2 + Math.random() * 0.6),
-          y: h * (0.15 + Math.random() * 0.45),
-          color: colors[Math.floor(Math.random() * colors.length)],
-        });
-      }, i * 140);
-    }
-  }, []);
 
   // 60FPS Crackers Animation Engine
   useEffect(() => {
@@ -114,12 +97,13 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
       }
 
       ticker++;
-      // Subtle ambient sparkle crackers when stage is in view
-      if (podiumInView && ticker % 40 === 0) {
+      // Default two-sided, all-gold celebration—no button interaction required.
+      if (podiumInView && ticker % 54 === 0) {
+        const left = (ticker / 54) % 2 === 0;
         createBurst(
-          w * 0.15 + Math.random() * (w * 0.7),
-          h * 0.2 + Math.random() * (h * 0.4),
-          ['#FFD700', '#FFA500', '#00F0FF', '#FF007F'][Math.floor(Math.random() * 4)]
+          w * (left ? 0.14 + Math.random() * 0.1 : 0.76 + Math.random() * 0.1),
+          h * (0.18 + Math.random() * 0.34),
+          ['#FFF8D1', '#FFE57F', '#FFD700', '#F6B100'][Math.floor(Math.random() * 4)]
         );
       }
 
@@ -544,14 +528,14 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
           A chapter celebration in gold.
         </p>
         <p className="text-slate-500 max-w-md mx-auto mb-10 text-xs sm:text-sm luxury-rv">
-          Tap the medal to launch a natural gold cracker celebration.
+          A continuous gold cracker celebration honors the milestone.
         </p>
 
-        {/* Interactive Gold Medal & Champions Stage with 60FPS Crackers */}
+        {/* Automatic two-sided gold crackers behind a single medal. */}
         <div
           ref={stageRef}
           id="stage"
-          onClick={fireCrackers}
+          onClick={undefined}
           className="gold-achievement-stage relative min-h-[500px] rounded-[2rem] p-6 sm:p-10 overflow-hidden luxury-rv cursor-pointer"
         >
           {/* Crackers Canvas Background */}
@@ -591,12 +575,8 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
 
             {/* Centerpiece: The Grand Official Gold Medal Achievement Display */}
             <div
-              onClick={(e) => {
-                e.stopPropagation();
-                fireCrackers();
-              }}
+              onClick={undefined}
               className="gold-achievement-medal relative flex flex-col items-center justify-center p-7 sm:p-9 rounded-[1.8rem] max-w-md w-full transition-transform hover:scale-[1.02] duration-500 group"
-              title="Click to launch celebration crackers!"
             >
               <div className="absolute -inset-2 rounded-3xl border border-amber-400/40 pointer-events-none animate-pulse" />
               <img src={goldMilestoneImage} alt="Gold milestone achievement medal" className="gold-achievement-medal-image" />
@@ -605,17 +585,6 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
                   <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                   <span>Gold Milestone Achieved</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    fireCrackers();
-                  }}
-                  className="mt-2.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-extrabold text-xs shadow-md shadow-amber-500/30 transition-all active:scale-95 flex items-center gap-1.5 mx-auto cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Launch Crackers</span>
-                </button>
               </div>
             </div>
 

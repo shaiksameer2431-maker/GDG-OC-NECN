@@ -204,16 +204,16 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
 
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-amber-700 tracking-tight">
                   {student.fullName}
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 shadow-xs">
                   Rank #{student.rank}
                 </span>
                 {student.skillBadgeCount >= 5 && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-900 border border-amber-400/60 shadow-xs" title="Official Gold Medalist (5+ Skill Badges)">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-900 border border-amber-400/60 shadow-xs" title="Gold Milestone Achieved (5+ Skill Badges)">
                     <GoldMilestoneMedal size={16} animate={false} showRibbon={false} />
-                    <span>Gold Medalist</span>
+                    <span>Milestone Achieved</span>
                   </span>
                 )}
                 <span className="text-xs font-mono text-slate-400">
@@ -284,7 +284,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
         </div>
       </div>
 
-      {/* OFFICIAL GDG GOLD MEDAL ACHIEVEMENT CARD (For Students with 5+ Skill Badges) */}
+      {/* GOLD MILESTONE ACHIEVEMENT CARD (For Students with 5+ Skill Badges) */}
       {student.skillBadgeCount >= 5 && (
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-500/15 via-yellow-400/25 to-amber-600/15 backdrop-blur-xl border-2 border-amber-400/60 shadow-[0_12px_32px_rgba(217,119,6,0.18),8px_8px_24px_#E8DEC7,-8px_-8px_24px_#FFFDF5] p-5 sm:p-7 transition-all duration-300">
           <div className="absolute -right-10 -bottom-10 w-44 h-44 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
@@ -295,7 +295,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
             <div className="text-center sm:text-left space-y-1.5 flex-1">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/25 text-amber-900 border border-amber-500/40 shadow-xs">
                 <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-                <span>Official GDG Gold Medalist</span>
+                <span>Gold Milestone Achieved</span>
                 <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-600/20 text-amber-950 font-bold">5+ Badges</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">

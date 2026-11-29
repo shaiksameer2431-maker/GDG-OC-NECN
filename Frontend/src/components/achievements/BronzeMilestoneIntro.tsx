@@ -160,14 +160,16 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     onPreloadRef.current?.();
 
     if (audioFadeRef.current) window.clearInterval(audioFadeRef.current);
-    if (audioRef.current) {
-      const a = audioRef.current;
-      // Stop before the page receives input: music can never bleed into the app.
-      a.pause();
-      a.currentTime = 0;
-      a.volume = 0;
+    const audio = audioRef.current;
+    // Keep sound through the 0.4s visual exit (27.4s overall), then stop it
+    // before the website receives input.
+    window.setTimeout(() => {
+      if (!audio) return;
+      audio.pause();
+      audio.currentTime = 0;
+      audio.volume = 0;
       setIsPlayingSound(false);
-    }
+    }, 380);
 
     setTimeout(() => {
       onCompleteRef.current?.();
