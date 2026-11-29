@@ -34,9 +34,9 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
     .filter(s => (s.skillBadgeCount || 0) >= 5)
     .sort((a, b) => a.rank - b.rank);
   const achievementFrames = [
-    { name: 'Gold Milestone', threshold: '5+ Labs', tone: 'border-amber-300 bg-amber-50/70', filter: '' },
-    { name: 'Silver Milestone', threshold: '3+ Labs', tone: 'border-slate-300 bg-slate-50', filter: 'grayscale brightness-110 contrast-90' },
-    { name: 'Bronze Milestone', threshold: '1+ Lab', tone: 'border-[#b87333] bg-[#fff4ea]', filter: 'sepia-[.95] saturate-[2.6] hue-rotate-[-24deg] brightness-[.78] contrast-[1.12]' },
+    { name: 'Gold Milestone', threshold: '5+ Labs', tone: 'border-amber-300 bg-amber-50/70', filter: 'none' },
+    { name: 'Silver Milestone', threshold: '3+ Labs', tone: 'border-slate-300 bg-slate-50', filter: 'grayscale(1) brightness(1.1) contrast(.9)' },
+    { name: 'Bronze Milestone', threshold: '1+ Lab', tone: 'border-[#a95d35] bg-[#fff1e8]', filter: 'sepia(1) saturate(3.2) hue-rotate(335deg) brightness(.72) contrast(1.18)' },
   ];
   const bronzeTargetPercentage = Math.round((bronzeAchieversCount / 50) * 100);
 
@@ -123,7 +123,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
           {achievementFrames.map(frame => (
             <div key={frame.name} className={`rounded-2xl border shadow-[5px_5px_15px_#E7DABC,-5px_-5px_15px_#FFFFFF] p-3 sm:p-4 text-center ${frame.tone}`}>
               <p className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">Achievement Frame</p>
-              <img src={goldMilestoneMedal} alt={`${frame.name} medal`} className={`mx-auto w-40 sm:w-48 aspect-square object-contain ${frame.filter}`} />
+              <img src={goldMilestoneMedal} alt={`${frame.name} medal`} className="mx-auto w-40 sm:w-48 aspect-square object-contain" style={{ filter: frame.filter }} />
               <h3 className="font-black text-slate-900">{frame.name}</h3>
               <p className="mt-0.5 text-xs font-bold text-slate-600">{frame.threshold} completed</p>
             </div>
@@ -139,10 +139,10 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
               className="text-left p-4 rounded-2xl bg-white/85 backdrop-blur-xl border border-amber-200/80 shadow-[5px_5px_16px_#E1D8C7,-5px_-5px_16px_#FFFFFF] hover:-translate-y-1 hover:border-amber-400 transition-all duration-300"
             >
               <div className="flex items-center gap-3">
-                <Avatar name={student.fullName} rank={student.rank} size="md" />
+                <Avatar name={student.fullName} size="md" />
                 <div className="min-w-0 flex-1">
                   <h3 className="truncate text-sm font-black text-amber-700">{student.fullName}</h3>
-                  <p className="text-[11px] font-mono text-slate-500">Rank #{student.rank} · {student.points} pts</p>
+                  <p className="text-[11px] font-mono text-slate-500">{student.points} pts</p>
                 </div>
                 <img src={goldMilestoneMedal} alt="Gold milestone" className="h-10 w-10 object-contain drop-shadow-[0_3px_4px_rgba(113,70,0,0.24)]" />
               </div>

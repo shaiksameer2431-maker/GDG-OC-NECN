@@ -6,8 +6,6 @@ import { GoldMilestoneMedal } from '../components/achievements/GoldMilestoneMeda
 import { 
   Search, 
   ArrowUpDown, 
-  ChevronLeft, 
-  ChevronRight, 
   ExternalLink, 
   Trophy, 
   CheckCircle, 
@@ -38,8 +36,6 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   const [badgeFilter, setBadgeFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'rank' | 'points' | 'badges' | 'name'>('name');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState<number>(25);
 
   // Modal for Tie-breaking & Scoring Rules
   const [showTieBreakRules, setShowTieBreakRules] = useState(false);
@@ -65,6 +61,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   // Filter and sort students
   const filteredStudents = useMemo(() => {
     return students.filter(student => {
+      if (student.skillBadgeCount < 5) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         const matchesName = matchesSearchQuery(searchQuery, student.fullName, student.id, student.milestone, student.redemptionStatus);
@@ -113,12 +110,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
   }, [students, searchQuery, redemptionFilter, milestoneFilter, badgeFilter, sortBy, sortOrder]);
 
   // Pagination
-  const totalPages = pageSize === -1 ? 1 : Math.ceil(filteredStudents.length / pageSize);
-  const paginatedStudents = useMemo(() => {
-    if (pageSize === -1) return filteredStudents;
-    const start = (currentPage - 1) * pageSize;
-    return filteredStudents.slice(start, start + pageSize);
-  }, [filteredStudents, currentPage, pageSize]);
+  const paginatedStudents = filteredStudents;
 
   return (
     <div className="space-y-4 sm:space-y-6 pt-16 sm:pt-20 md:pt-24 pb-12">
@@ -742,54 +734,6 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         </div>
       </div>
 
-      {/* PAGINATION CONTROLS */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-[#FAF6EC] shadow-[8px_8px_20px_#E8DEC7,-8px_-8px_20px_#FFFDF7] border border-amber-300/40 text-xs text-slate-600">
-        <div className="flex items-center gap-2">
-          <span>Show:</span>
-          <select
-            value={pageSize}
-            onChange={(e) => {
-              setPageSize(Number(e.target.value));
-              setCurrentPage(1);
-            }}
-            className="neo-inset px-2.5 py-1 rounded-xl font-bold text-slate-700 focus:outline-none cursor-pointer"
-          >
-            <option value={10}>10 per page</option>
-            <option value={25}>25 per page</option>
-            <option value={50}>50 per page</option>
-            <option value={100}>100 per page</option>
-            <option value={-1}>All ({filteredStudents.length})</option>
-          </select>
-        </div>
-
-        {pageSize !== -1 && (
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] text-slate-500">
-              Page <strong className="text-slate-900">{currentPage}</strong> of{' '}
-              <strong className="text-slate-900">{totalPages || 1}</strong>
-            </span>
-
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-                className="neo-btn p-1.5 rounded-xl disabled:opacity-40 disabled:cursor-not-allowed hover:text-blue-600 cursor-pointer"
-                aria-label="Previous Page"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                disabled={currentPage >= totalPages}
-                className="neo-btn p-1.5 rounded-xl disabled:opacity-40 disabled:cursor-not-allowed hover:text-blue-600 cursor-pointer"
-                aria-label="Next Page"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
     </div>
   );
 };
