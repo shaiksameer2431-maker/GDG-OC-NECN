@@ -168,6 +168,28 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
   const activeLab = labs[selectedLabIndex] || labs[0];
 
   const badgePercentage = Math.round((completedCount / 10) * 100);
+  const hasGoldMilestone = completedCount >= 5;
+  const trackTheme = hasGoldMilestone
+    ? {
+        header: 'bg-gradient-to-br from-amber-400 to-yellow-600 shadow-amber-500/20',
+        points: 'bg-amber-50 text-amber-800 border-amber-200',
+        dot: 'bg-gradient-to-br from-amber-400 to-yellow-600',
+        line: 'bg-gradient-to-r from-amber-400 to-yellow-500',
+        circle: 'bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-700 text-white shadow-[0_6px_18px_rgba(217,119,6,0.38)] ring-4 ring-amber-100 border border-amber-300',
+        check: 'text-amber-700',
+        text: 'text-amber-800',
+        label: 'Completed Lab (Gold)',
+      }
+    : {
+        header: 'bg-gradient-to-br from-emerald-500 to-green-600 shadow-emerald-500/20',
+        points: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        dot: 'bg-gradient-to-br from-emerald-500 to-green-600',
+        line: 'bg-gradient-to-r from-emerald-500 to-green-500',
+        circle: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-green-700 text-white shadow-[0_6px_18px_rgba(16,185,129,0.38)] ring-4 ring-emerald-100 border border-emerald-400',
+        check: 'text-emerald-600',
+        text: 'text-emerald-700',
+        label: 'Completed Lab (Green)',
+      };
 
   // Achievement title based on milestone and badge points
   const getAchievementTitle = (s: Student) => {
@@ -287,7 +309,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
               <img
                 src={goldMilestoneMedal}
                 alt="GDG OC NECN gold milestone medal"
-                className="h-[130px] w-[130px] object-contain mix-blend-screen drop-shadow-[0_10px_10px_rgba(113,70,0,0.28)] motion-safe:animate-[luxuryMedalFloat_4.5s_ease-in-out_infinite]"
+                className="h-[130px] w-[130px] object-contain drop-shadow-[0_10px_10px_rgba(113,70,0,0.28)] motion-safe:animate-[luxuryMedalFloat_4.5s_ease-in-out_infinite]"
               />
             </div>
             <div className="text-center sm:text-left space-y-1.5 flex-1">
@@ -319,7 +341,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/60 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/20">
+            <div className={`w-10 h-10 rounded-2xl text-white flex items-center justify-center shadow-md ${trackTheme.header}`}>
               <Award className="w-5 h-5" />
             </div>
             <div>
@@ -333,7 +355,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
-            <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-bold shadow-xs">
+            <span className={`px-3 py-1 rounded-full border text-xs font-mono font-bold shadow-xs ${trackTheme.points}`}>
               +{completedCount * 50} pts earned
             </span>
             <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-mono font-bold">
@@ -346,8 +368,8 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs bg-slate-50/80 p-3 rounded-2xl border border-slate-200/60">
           <div className="flex items-center gap-4 text-xs font-medium">
             <div className="flex items-center gap-2">
-              <span className="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 shadow-xs inline-block" />
-              <span className="text-slate-800 font-semibold">Completed Lab (Green)</span>
+              <span className={`w-3.5 h-3.5 rounded-full shadow-xs inline-block ${trackTheme.dot}`} />
+              <span className="text-slate-800 font-semibold">{trackTheme.label}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-3.5 h-3.5 rounded-full bg-slate-200 border border-slate-300 inline-block" />
@@ -369,7 +391,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
             {/* Connecting progress track line */}
             <div className="absolute top-1/2 left-6 right-6 -translate-y-1/2 h-2.5 bg-slate-200/80 rounded-full z-0 hidden sm:block">
               <div 
-                className="h-full bg-gradient-to-r from-emerald-500 to-green-500 rounded-full transition-all duration-500"
+                className={`h-full rounded-full transition-all duration-500 ${trackTheme.line}`}
                 style={{
                   width: `${Math.min(100, (Math.min(completedCount, 5) / 5) * 100)}%`
                 }}
@@ -415,13 +437,13 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                     <div 
                       className={`w-11 h-11 sm:w-16 sm:h-16 rounded-full flex flex-col items-center justify-center transition-all duration-300 group-hover:scale-110 relative ${
                         lab.isCompleted
-                          ? 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-green-700 text-white shadow-[0_6px_18px_rgba(16,185,129,0.38)] ring-4 ring-emerald-100 border border-emerald-400'
+                          ? trackTheme.circle
                           : 'bg-slate-100 text-slate-400 border-2 border-dashed border-slate-300 shadow-inner'
                       } ${isSelected ? 'ring-4 ring-blue-400 scale-105' : ''}`}
                     >
                       {/* Top checkmark badge for completed labs */}
                       {lab.isCompleted && (
-                        <div className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white text-emerald-600 shadow-sm flex items-center justify-center">
+                        <div className={`absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white shadow-sm flex items-center justify-center ${trackTheme.check}`}>
                           <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[3]" />
                         </div>
                       )}
@@ -435,7 +457,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                     {/* Compact Label under circle */}
                     <span className="mt-2 text-[10px] sm:text-xs font-bold text-center truncate max-w-full px-1 text-slate-600">
                       {lab.isCompleted ? (
-                        <span className="text-emerald-700">Done</span>
+                        <span className={trackTheme.text}>Done</span>
                       ) : (
                         <span className="text-slate-400">Lab {lab.index}</span>
                       )}
@@ -456,7 +478,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
             {/* Connecting progress track line */}
             <div className="absolute top-1/2 left-6 right-6 -translate-y-1/2 h-2.5 bg-slate-200/80 rounded-full z-0 hidden sm:block">
               <div 
-                className="h-full bg-gradient-to-r from-emerald-500 to-green-500 rounded-full transition-all duration-500"
+                className={`h-full rounded-full transition-all duration-500 ${trackTheme.line}`}
                 style={{
                   width: `${completedCount > 5 ? Math.min(100, ((completedCount - 5) / 5) * 100) : 0}%`
                 }}
@@ -503,13 +525,13 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                     <div 
                       className={`w-11 h-11 sm:w-16 sm:h-16 rounded-full flex flex-col items-center justify-center transition-all duration-300 group-hover:scale-110 relative ${
                         lab.isCompleted
-                          ? 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-green-700 text-white shadow-[0_6px_18px_rgba(16,185,129,0.38)] ring-4 ring-emerald-100 border border-emerald-400'
+                          ? trackTheme.circle
                           : 'bg-slate-100 text-slate-400 border-2 border-dashed border-slate-300 shadow-inner'
                       } ${isSelected ? 'ring-4 ring-blue-400 scale-105' : ''}`}
                     >
                       {/* Top checkmark badge for completed labs */}
                       {lab.isCompleted && (
-                        <div className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white text-emerald-600 shadow-sm flex items-center justify-center">
+                        <div className={`absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white shadow-sm flex items-center justify-center ${trackTheme.check}`}>
                           <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[3]" />
                         </div>
                       )}
@@ -523,7 +545,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                     {/* Compact Label under circle */}
                     <span className="mt-2 text-[10px] sm:text-xs font-bold text-center truncate max-w-full px-1 text-slate-600">
                       {lab.isCompleted ? (
-                        <span className="text-emerald-700">Done</span>
+                        <span className={trackTheme.text}>Done</span>
                       ) : (
                         <span className="text-slate-400">Lab {lab.index}</span>
                       )}
