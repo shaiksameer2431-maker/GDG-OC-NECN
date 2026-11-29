@@ -16,8 +16,7 @@ interface LuxuryCaption {
   isCelebration?: boolean;
 }
 
-// Strict 27.0 second cinematic timeline. The medal reveal owns the final 13.2s.
-// Audio is stopped before the application becomes interactive.
+// Cinematic milestone celebration timeline with 30-second grand gold medal showcase.
 const LUXURY_CAPTIONS: LuxuryCaption[] = [
   { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 2600 },
   { text: 'WE LEARNED\nTOGETHER.', theme: 'violet', duration: 2500 },
@@ -25,10 +24,9 @@ const LUXURY_CAPTIONS: LuxuryCaption[] = [
   { text: 'THE WAIT\nIS OVER.', theme: 'gold', duration: 2400 },
   { text: 'WE REACHED\nGOLD.', theme: 'gold', duration: 3000, isCelebration: true },
   { text: '280 ACHIEVERS.\n2,661 SKILL BADGES.', theme: 'gold', duration: 2900, isCelebration: true },
-  // The added time lives in the penultimate beat; the website opens immediately
-  // when the 5s medal choreography completes (27.0s total remains exact).
-  { text: 'WE MADE IT\nHAPPEN.', theme: 'rainbow', duration: 5700, isCelebration: true },
-  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 5000, isCelebration: true },
+  { text: 'WE MADE IT\nHAPPEN.', theme: 'rainbow', duration: 3800, isCelebration: true },
+  // Grand Gold Medal Showcase: exactly 30.0 seconds
+  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 30000, isCelebration: true },
 ];
 
 export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
@@ -577,7 +575,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         src="/gdg-celebration.mp3"
         preload="auto"
         autoPlay
-        loop={false}
+        loop={true}
         playsInline
       />
 
