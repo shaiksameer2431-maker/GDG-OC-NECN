@@ -32,9 +32,6 @@ export interface DeadlineCountdownProps {
   variant?: 'card' | 'compact';
   className?: string;
   onExploreClick?: () => void;
-  totalBadges?: number | string;
-  m3Champions?: number | string;
-  totalStudents?: number | string;
 }
 
 /**
@@ -49,9 +46,6 @@ export const DeadlineCountdown: React.FC<DeadlineCountdownProps> = ({
   variant = 'card',
   className = '',
   onExploreClick,
-  totalBadges = 2661,
-  m3Champions = 241,
-  totalStudents = 438,
 }) => {
   // ===========================================================================
   // 1. COMPACT VARIANT (For Sub-headers, Navigation Pills, Status Bars)
@@ -184,48 +178,6 @@ export const DeadlineCountdown: React.FC<DeadlineCountdownProps> = ({
         <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-semibold">
           The Google Cloud Learn with Communities 2026 campaign has officially come to an end. Thank you to all the students who participated, completed labs, and earned Skill Badges!
         </p>
-
-        {/* CELEBRATORY CHAPTER MILESTONES SHOWCASE (3 Glassy Fluid Metric Chips) */}
-        <div className="grid grid-cols-3 gap-2 pt-1">
-          {/* Chip 1: Total Badges (Google Blue Glass) */}
-          <div className="p-2 sm:p-2.5 rounded-xl bg-white/45 backdrop-blur-md border border-[#4285F4]/30 flex flex-col items-center text-center transition-transform hover:-translate-y-0.5 shadow-2xs">
-            <div className="flex items-center gap-1 text-[#1D4ED8] mb-0.5">
-              <Award className="w-3.5 h-3.5 text-[#4285F4]" />
-              <span className="text-[12px] sm:text-sm font-black font-mono">
-                {typeof totalBadges === 'number' ? totalBadges.toLocaleString() : totalBadges}
-              </span>
-            </div>
-            <span className="text-[9px] sm:text-[10px] font-bold text-slate-700 uppercase tracking-tight">
-              Badges Earned
-            </span>
-          </div>
-
-          {/* Chip 2: M3 Champions (Google Amber/Gold Glass) */}
-          <div className="p-2 sm:p-2.5 rounded-xl bg-white/45 backdrop-blur-md border border-[#FBBC04]/40 flex flex-col items-center text-center transition-transform hover:-translate-y-0.5 shadow-2xs">
-            <div className="flex items-center gap-1 text-[#B45309] mb-0.5">
-              <Trophy className="w-3.5 h-3.5 text-[#FBBC04]" />
-              <span className="text-[12px] sm:text-sm font-black font-mono">
-                {m3Champions}
-              </span>
-            </div>
-            <span className="text-[9px] sm:text-[10px] font-bold text-slate-700 uppercase tracking-tight">
-              M3 Champions
-            </span>
-          </div>
-
-          {/* Chip 3: Registered Students (Google Green Glass) */}
-          <div className="p-2 sm:p-2.5 rounded-xl bg-white/45 backdrop-blur-md border border-[#34A853]/30 flex flex-col items-center text-center transition-transform hover:-translate-y-0.5 shadow-2xs">
-            <div className="flex items-center gap-1 text-[#15803D] mb-0.5">
-              <Users className="w-3.5 h-3.5 text-[#34A853]" />
-              <span className="text-[12px] sm:text-sm font-black font-mono">
-                {totalStudents}
-              </span>
-            </div>
-            <span className="text-[9px] sm:text-[10px] font-bold text-slate-700 uppercase tracking-tight">
-              Champions
-            </span>
-          </div>
-        </div>
 
         {/* BOTTOM FOOTER STATUS STRIP */}
         <div className="pt-2 border-t border-slate-300/50 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-600 font-semibold">

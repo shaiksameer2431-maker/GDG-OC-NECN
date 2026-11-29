@@ -437,9 +437,6 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
             <div className="pt-2 sm:pt-3 w-full max-w-lg">
               <DeadlineCountdown
                 variant="card"
-                totalBadges={2661}
-                m3Champions={count10Badges || 241}
-                totalStudents={students.length || 438}
               />
             </div>
 
