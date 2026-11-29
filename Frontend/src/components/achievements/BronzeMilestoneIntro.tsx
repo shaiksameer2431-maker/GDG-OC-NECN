@@ -25,8 +25,10 @@ const LUXURY_CAPTIONS: LuxuryCaption[] = [
   { text: 'THE WAIT\nIS OVER.', theme: 'gold', duration: 2400 },
   { text: 'WE REACHED\nGOLD.', theme: 'gold', duration: 3000, isCelebration: true },
   { text: '280 ACHIEVERS.\n2,661 SKILL BADGES.', theme: 'gold', duration: 2900, isCelebration: true },
-  { text: 'WE MADE IT\nHAPPEN.', theme: 'rainbow', duration: 2700, isCelebration: true },
-  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 8000, isCelebration: true },
+  // The added time lives in the penultimate beat; the website opens immediately
+  // when the 5s medal choreography completes (27.0s total remains exact).
+  { text: 'WE MADE IT\nHAPPEN.', theme: 'rainbow', duration: 5700, isCelebration: true },
+  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 5000, isCelebration: true },
 ];
 
 export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
