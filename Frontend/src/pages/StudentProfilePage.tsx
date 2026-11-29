@@ -210,16 +210,6 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 shadow-xs">
                   Rank #{student.rank}
                 </span>
-                {student.skillBadgeCount >= 5 && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-900 border border-amber-400/60 shadow-xs" title="Gold Milestone Achieved (5+ Skill Badges)">
-                    <img
-                      src={goldMilestoneMedal}
-                      alt="GDG OC NECN gold milestone medal"
-                      className="h-5 w-5 object-contain mix-blend-screen"
-                    />
-                    <span>Milestone Achieved</span>
-                  </span>
-                )}
                 <span className="text-xs font-mono text-slate-400">
                   {student.id}
                 </span>
