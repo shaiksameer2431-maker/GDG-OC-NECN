@@ -682,7 +682,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
                   </span>
                 </div>
 
-                <h1 className="bmi-final-neon-title bmi-tube-gold">
+                <h1 className="bmi-final-neon-title bmi-tube-gold text-[#FED45C]">
                   <span>GDG ON-CAMPUS</span> <span>NECN</span>
                 </h1>
 

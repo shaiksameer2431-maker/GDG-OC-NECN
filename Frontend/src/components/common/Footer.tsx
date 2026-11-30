@@ -25,8 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </button>
             <div className="text-left min-w-0">
               <h3
-                className="text-xs sm:text-sm font-black luxury-gold tracking-tight truncate"
-                style={{ color: '#B8922D' }}
+                className="text-xs sm:text-sm font-black text-[#FED45C] drop-shadow-[0_1px_2px_rgba(200,155,29,0.3)] tracking-tight truncate"
               >
                 NECN CLOUD CHAMPIONS
               </h3>

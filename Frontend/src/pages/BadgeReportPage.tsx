@@ -155,7 +155,7 @@ export const BadgeReportPage: React.FC<BadgeReportPageProps> = ({
                   <div className="flex items-center gap-3 min-w-0">
                     <Avatar name={s.fullName} rank={s.rank} size="sm" />
                     <div className="min-w-0">
-                      <h4 className="text-xs font-bold text-slate-900 group-hover:text-amber-700 transition-colors truncate">
+                      <h4 className="text-xs font-extrabold text-[#FED45C] drop-shadow-[0_1px_1.5px_rgba(100,70,0,0.35)] transition-colors truncate">
                         {s.fullName}
                       </h4>
                       <span className="text-[10px] text-slate-400 font-mono block">

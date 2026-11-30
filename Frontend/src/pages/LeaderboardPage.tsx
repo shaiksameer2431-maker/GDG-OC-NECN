@@ -208,7 +208,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
               <div className="flex items-center gap-3">
                 <Avatar name={eyeStudent.fullName} size="md" />
                 <div>
-                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
+                  <h3 className="text-sm sm:text-base font-extrabold text-[#FED45C] drop-shadow-[0_1px_1.5px_rgba(100,70,0,0.35)] leading-tight">
                     {eyeStudent.fullName}
                   </h3>
                   <span className="text-[10px] font-mono text-slate-400">
@@ -599,11 +599,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                   <div className="flex-1 min-w-0 pr-1">
                     <div className="flex items-center gap-1 truncate">
                       <span 
-                        className={`font-bold text-xs truncate transition-colors ${
-                          student.skillBadgeCount >= 5
-                            ? 'text-amber-800 font-extrabold hover:text-amber-600'
-                            : 'text-slate-800 hover:text-amber-700'
-                        }`}
+                        className="font-extrabold text-xs truncate transition-colors text-[#FED45C] hover:brightness-110 drop-shadow-[0_1px_1.5px_rgba(100,70,0,0.35)]"
                         title={student.fullName}
                       >
                         {student.fullName}
@@ -709,11 +705,10 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                           </div>
                           <div className="space-y-0.5 min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className={`font-bold transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block ${
-                                student.skillBadgeCount >= 5 
-                                   ? 'text-amber-800 font-extrabold group-hover:text-amber-600' 
-                                  : 'text-slate-800 group-hover:text-amber-700'
-                              }`}>
+                              <span 
+                                className="font-extrabold transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block text-[#FED45C] group-hover:brightness-110 drop-shadow-[0_1px_1.5px_rgba(100,70,0,0.35)]"
+                                title={student.fullName}
+                              >
                                 {student.fullName}
                               </span>
                               <span className="text-[10px] font-mono text-slate-400 whitespace-nowrap hidden sm:inline">

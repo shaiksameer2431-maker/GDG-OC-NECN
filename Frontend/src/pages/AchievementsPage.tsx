@@ -236,7 +236,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
                 <div className="flex items-center gap-3 min-w-0">
                   <Avatar name={champ.fullName} rank={champ.rank} size="md" />
                   <div className="min-w-0">
-                    <h3 className="text-xs font-bold text-slate-900 group-hover:text-amber-700 transition-colors truncate">
+                    <h3 className="text-xs font-extrabold text-[#FED45C] drop-shadow-[0_1px_1.5px_rgba(100,70,0,0.35)] transition-colors truncate">
                       {champ.fullName}
                     </h3>
                     <span className="text-[10px] font-mono text-slate-500 block truncate">
