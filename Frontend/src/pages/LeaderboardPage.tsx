@@ -608,11 +608,6 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                       >
                         {student.fullName}
                       </span>
-                      {student.skillBadgeCount >= 5 && (
-                        <span title="Gold Milestone Achieved (5+ Skill Badges)" className="inline-block shrink-0">
-                          <GoldMedalBadge size={16} />
-                        </span>
-                      )}
                     </div>
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <span className="text-[10px] font-mono text-slate-400 truncate">
@@ -721,11 +716,6 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                               }`}>
                                 {student.fullName}
                               </span>
-                              {student.skillBadgeCount >= 5 && (
-                                <span title="Gold Milestone Achieved (5+ Skill Badges)" className="inline-block shrink-0">
-                                  <GoldMedalBadge size={18} />
-                                </span>
-                              )}
                               <span className="text-[10px] font-mono text-slate-400 whitespace-nowrap hidden sm:inline">
                                 {student.id}
                               </span>

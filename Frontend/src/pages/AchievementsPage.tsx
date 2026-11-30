@@ -34,10 +34,10 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
   const goldAchievers = students
     .filter(s => (s.skillBadgeCount || 0) >= 5)
     .sort((a, b) => a.rank - b.rank);
-  const achievementFrames: Array<{ name: string; threshold: string; tone: string; tier: 'gold' | 'silver' | 'bronze' }> = [
-    { name: 'Gold Milestone', threshold: '5+ Labs', tone: 'border-amber-300 bg-amber-50/70', tier: 'gold' },
-    { name: 'Silver Milestone', threshold: '3+ Labs', tone: 'border-slate-300 bg-slate-50', tier: 'silver' },
-    { name: 'Bronze Milestone', threshold: '1+ Lab', tone: 'border-[#b87333]/40 bg-[#fff5ee]', tier: 'bronze' },
+  const achievementFrames: Array<{ name: string; threshold: string; completedCount: string; tier: 'gold' | 'silver' | 'bronze' }> = [
+    { name: 'Gold Milestone', threshold: '5+ Labs completed', completedCount: '280 students completed', tier: 'gold' },
+    { name: 'Silver Milestone', threshold: '3+ Labs completed', completedCount: '100 students completed', tier: 'silver' },
+    { name: 'Bronze Milestone', threshold: '1+ Lab completed', completedCount: '50 students completed', tier: 'bronze' },
   ];
   const bronzeTargetPercentage = Math.round((bronzeAchieversCount / 50) * 100);
 
@@ -122,14 +122,30 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 max-w-4xl mx-auto gap-4 sm:gap-6">
           {achievementFrames.map(frame => (
-            <div key={frame.name} className={`rounded-2xl border shadow-[5px_5px_15px_#E7DABC,-5px_-5px_15px_#FFFFFF] p-3 sm:p-4 text-center ${frame.tone} flex flex-col items-center justify-between`}>
-              <p className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-500">Achievement Frame</p>
-              <div className="my-2 flex items-center justify-center">
+            <div
+              key={frame.name}
+              className="rounded-3xl border border-amber-300/80 shadow-[10px_10px_24px_#E8DEC7,-10px_-10px_24px_#FFFDF7] p-4 sm:p-5 text-center bg-gradient-to-b from-[#FFFDF7] to-[#FAF5E8] flex flex-col items-center justify-between transition-transform duration-300 hover:-translate-y-1"
+            >
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.14em] text-amber-900 bg-amber-200/50 border border-amber-300/80 shadow-2xs">
+                <Sparkles className="w-3 h-3 text-amber-600" />
+                <span>Achievement Frame</span>
+              </div>
+
+              <div className="my-2.5 flex items-center justify-center">
                 <GoldMilestoneMedal tier={frame.tier} size={168} animate={true} showRibbon={true} />
               </div>
-              <div>
-                <h3 className="font-black text-slate-900">{frame.name}</h3>
-                <p className="mt-0.5 text-xs font-bold text-slate-600">{frame.threshold} completed</p>
+
+              <div className="w-full space-y-1">
+                <h3 className="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight">{frame.name}</h3>
+                <p className="text-xs font-bold text-slate-600">{frame.threshold}</p>
+
+                {/* Below Badges Count: 280 / 100 / 50 Students Completed */}
+                <div className="mt-3 pt-2.5 border-t border-amber-200/70 w-full">
+                  <div className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-400/25 to-amber-500/15 border border-amber-400/60 shadow-[inset_1px_1px_3px_rgba(255,255,255,0.9),0_2px_6px_rgba(217,119,6,0.12)] text-xs font-black text-amber-950 uppercase tracking-wide">
+                    <Trophy className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                    <span>{frame.completedCount}</span>
+                  </div>
+                </div>
               </div>
             </div>
           ))}
@@ -141,17 +157,17 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
               type="button"
               key={student.id}
               onClick={() => onSelectStudent(student.id)}
-              className="text-left p-4 rounded-2xl bg-white/85 backdrop-blur-xl border border-amber-200/80 shadow-[5px_5px_16px_#E1D8C7,-5px_-5px_16px_#FFFFFF] hover:-translate-y-1 hover:border-amber-400 transition-all duration-300"
+              className="text-left p-4 rounded-2xl bg-gradient-to-b from-[#FFFDF7] to-[#FAF5E8] border border-amber-300/60 shadow-[6px_6px_16px_#E8DEC7,-6px_-6px_16px_#FFFDF7] hover:-translate-y-1 hover:border-amber-400 transition-all duration-300 cursor-pointer"
             >
               <div className="flex items-center gap-3">
                 <Avatar name={student.fullName} size="md" />
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-black text-amber-700">{student.fullName}</h3>
+                  <h3 className="truncate text-sm font-black text-amber-800">{student.fullName}</h3>
                   <p className="text-[11px] font-mono text-slate-500">{student.points} pts</p>
                 </div>
                 <img src={goldMilestoneMedal} alt="Gold milestone" className="h-10 w-10 object-contain drop-shadow-[0_3px_4px_rgba(113,70,0,0.24)]" />
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-amber-100 pt-2 text-xs">
+              <div className="mt-3 flex items-center justify-between border-t border-amber-200/60 pt-2 text-xs">
                 <span className="font-bold text-slate-600">Gold Milestone</span>
                 <span className="font-mono font-black text-amber-700">{student.skillBadgeCount} labs</span>
               </div>
@@ -161,13 +177,13 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
       </section>
 
       {/* OFFICIAL GDG ON CAMPUS CHAPTER BRONZE MILESTONE ANNOUNCEMENT */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#F8F8FA] via-white to-[#F5F5F9] border border-[#B87345]/30 p-5 sm:p-6 shadow-sm">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#FFFDF7] via-[#FAF5E8] to-[#FFFDF7] border border-amber-300/80 p-5 sm:p-6 shadow-[8px_8px_20px_#E8DEC7,-8px_-8px_20px_#FFFDF7]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#B87345]/10 text-[#7A4320] border border-[#B87345]/25">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-900 border border-amber-400/40">
               <span>✦</span>
               <span>OFFICIAL COMMUNITY MILESTONE</span>
-              <span className="text-slate-400">•</span>
+              <span className="text-amber-400">•</span>
               <span>GDG ON CAMPUS NECN</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-black italic text-[#7A4320] tracking-tight uppercase">
@@ -180,7 +196,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
             </p>
           </div>
           <div className="shrink-0 flex items-center gap-3">
-            <div className="px-4 py-2 rounded-xl bg-white border border-[#B87345]/20 shadow-xs text-center">
+            <div className="px-4 py-2 rounded-xl bg-white/90 border border-amber-300/50 shadow-xs text-center">
               <span className="block text-lg font-black text-[#7A4320]">{bronzeAchieversCount}</span>
               <span className="text-[10px] font-bold text-slate-500 uppercase">Achievers (5+ Badges)</span>
             </div>
