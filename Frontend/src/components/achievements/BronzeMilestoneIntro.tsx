@@ -29,6 +29,9 @@ const LUXURY_CAPTIONS: LuxuryCaption[] = [
   { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 30000, isCelebration: true },
 ];
 
+// Exact soundtrack timestamp thresholds for each caption (BPM-aligned)
+const CAPTION_TIMESTAMPS = [0, 2.6, 5.1, 8.0, 10.4, 13.4, 16.3, 20.1];
+
 export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   onComplete,
   onPreload,
@@ -37,6 +40,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const [isExiting, setIsExiting] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [isPlayingSound, setIsPlayingSound] = useState<boolean>(false);
+  const [needsUserTap, setNeedsUserTap] = useState<boolean>(false);
 
   const fireworksCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -45,7 +49,8 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const burstQueueRef = useRef<Array<{ x: number; y: number; scale?: number }>>([]);
   const isExitingRef = useRef(false);
   const celebrationActiveRef = useRef(false);
-  const finaleActiveRef = useRef(false);
+  const audioStartedRef = useRef<boolean>(false);
+  const medalRevealedAtRef = useRef<number | null>(null);
 
   const onCompleteRef = useRef(onComplete);
   const onPreloadRef = useRef(onPreload);
@@ -60,138 +65,294 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
   useEffect(() => {
     celebrationActiveRef.current = Boolean(currentItem?.isCelebration);
-    finaleActiveRef.current = captionIndex === LUXURY_CAPTIONS.length - 1;
-  }, [currentItem]);
+    if (isFinalScreen && medalRevealedAtRef.current === null) {
+      medalRevealedAtRef.current = performance.now();
+    }
+  }, [currentItem, isFinalScreen]);
 
   // -------------------------------------------------------------------------
-  // HIGH-ENERGY CELEBRATION SOUNDTRACK (Immediate Unmuted Play & Universal Screen Tap)
+  // CLEAN EXIT HANDLER (Ends music & transitions smoothly to dashboard)
   // -------------------------------------------------------------------------
-  const unmuteAndPlay = useCallback(() => {
+  const handleExit = useCallback(() => {
+    if (isExitingRef.current) return;
+    isExitingRef.current = true;
+    setIsExiting(true);
+    onPreloadRef.current?.();
+
+    if (audioFadeRef.current) window.clearInterval(audioFadeRef.current);
+    if (audioRef.current) {
+      const a = audioRef.current;
+      a.pause();
+      a.currentTime = 0;
+      a.volume = 0;
+      setIsPlayingSound(false);
+    }
+
+    setTimeout(() => {
+      onCompleteRef.current?.();
+    }, 400);
+  }, []);
+
+  // -------------------------------------------------------------------------
+  // FIREWORKS CLUSTER TRIGGER
+  // -------------------------------------------------------------------------
+  const fireGoldCluster = useCallback(() => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    burstQueueRef.current.push(
+      { x: w * 0.50, y: h * 0.42, scale: 1.35 },
+      { x: w * 0.28, y: h * 0.40, scale: 1.15 },
+      { x: w * 0.72, y: h * 0.38, scale: 1.20 },
+      { x: w * 0.38, y: h * 0.22, scale: 1.10 },
+      { x: w * 0.62, y: h * 0.24, scale: 1.10 }
+    );
+  }, []);
+
+  // -------------------------------------------------------------------------
+  // GUARANTEED AUDIO PLAYBACK FROM STARTING (0:00)
+  // -------------------------------------------------------------------------
+  const startCelebration = useCallback(() => {
     if (isExitingRef.current) return;
     const audio = audioRef.current;
     if (!audio) return;
+
+    // Reset audio explicitly to the start: 0:00
+    audio.currentTime = 0;
     audio.muted = false;
     audio.volume = 1.0;
+
     const playPromise = audio.play();
     if (playPromise !== undefined) {
       playPromise
         .then(() => {
+          audioStartedRef.current = true;
+          setNeedsUserTap(false);
           setIsPlayingSound(true);
           setIsMuted(false);
+          setCaptionIndex(0);
         })
-        .catch(() => {});
-    } else {
-      setIsPlayingSound(true);
-      setIsMuted(false);
+        .catch(() => {
+          // If still blocked for some reason, don't crash
+        });
     }
   }, []);
 
-  // Clicking or tapping ANYWHERE on the screen triggers audio immediately if paused
-  const handleOverlayClick = useCallback(() => {
-    const audio = audioRef.current;
-    if (audio && (audio.paused || audio.muted)) {
-      unmuteAndPlay();
-    }
-  }, [unmuteAndPlay]);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    audio.volume = 1.0;
-    audio.muted = false;
-
-    const playWithSound = () => {
-      if (isExitingRef.current) return;
-      audio.muted = false;
-      audio.volume = 1.0;
-      const p = audio.play();
-      if (p !== undefined) {
-        p.then(() => {
-          setIsPlayingSound(true);
-          setIsMuted(false);
-        }).catch(() => {});
-      }
-    };
-
-    // 1. Direct immediate unmuted play attempt on component mount
-    playWithSound();
-
-    // 2. Global window listeners for ANY natural interaction (pointerdown, touchstart, click, keydown)
-    window.addEventListener('pointerdown', playWithSound, { capture: true });
-    window.addEventListener('touchstart', playWithSound, { capture: true });
-    window.addEventListener('click', playWithSound, { capture: true });
-    window.addEventListener('keydown', playWithSound, { capture: true });
-
-    return () => {
-      window.removeEventListener('pointerdown', playWithSound, { capture: true });
-      window.removeEventListener('touchstart', playWithSound, { capture: true });
-      window.removeEventListener('click', playWithSound, { capture: true });
-      window.removeEventListener('keydown', playWithSound, { capture: true });
-      if (audio) {
-        audio.pause();
-        audio.currentTime = 0;
-      }
-    };
-  }, []);
-
-  // Speaker Icon Mute / Unmute Toggle
+  // Speaker button toggle
   const toggleSound = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation();
       const audio = audioRef.current;
       if (!audio) return;
 
-      if (audio.paused || audio.muted) {
-        unmuteAndPlay();
+      if (!audioStartedRef.current || audio.paused) {
+        startCelebration();
+      } else if (audio.muted) {
+        audio.muted = false;
+        setIsMuted(false);
       } else {
         audio.muted = true;
         setIsMuted(true);
       }
     },
-    [unmuteAndPlay]
+    [startCelebration]
   );
 
-  // -------------------------------------------------------------------------
-  // CLEAN EXIT HANDLER (Ends music & transitions to dashboard)
-  // -------------------------------------------------------------------------
-  const handleExit = useCallback(() => {
-    if (isExiting) return;
-    isExitingRef.current = true;
-    setIsExiting(true);
-    onPreloadRef.current?.();
-
-    if (audioFadeRef.current) window.clearInterval(audioFadeRef.current);
-    const audio = audioRef.current;
-    // Keep sound through the 0.4s visual exit (27.4s overall), then stop it
-    // before the website receives input.
-    window.setTimeout(() => {
-      if (!audio) return;
-      audio.pause();
-      audio.currentTime = 0;
-      audio.volume = 0;
+  // Play silently fallback (when user explicitly skips sound)
+  const handlePlaySilently = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      setNeedsUserTap(false);
+      audioStartedRef.current = false;
       setIsPlayingSound(false);
-    }, 380);
+      setIsMuted(true);
+    },
+    []
+  );
 
-    setTimeout(() => {
-      onCompleteRef.current?.();
-    }, 400);
-  }, [isExiting]);
-
-  // The soundtrack belongs exclusively to the celebration overlay; it can never
-  // continue beneath the website after the neon sequence has completed.
-  useEffect(() => () => {
-    if (audioFadeRef.current) window.clearInterval(audioFadeRef.current);
-    const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      audio.currentTime = 0;
+  // Screen click/touch handler: any tap while waiting starts celebration immediately from 0:00
+  const handleOverlayClick = useCallback(() => {
+    if (!audioStartedRef.current && needsUserTap) {
+      startCelebration();
     }
-  }, []);
+  }, [needsUserTap, startCelebration]);
+
+  // Initial mount & audio autoplay attempt
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.currentTime = 0;
+    audio.volume = 1.0;
+    audio.muted = false;
+
+    try {
+      audio.load();
+    } catch {
+      // safe fallback
+    }
+
+    // 1. Attempt unmuted autoplay from starting (0:00)
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          // Autoplay allowed by browser (e.g. desktop with MEI)
+          audioStartedRef.current = true;
+          setNeedsUserTap(false);
+          setIsPlayingSound(true);
+          setIsMuted(false);
+        })
+        .catch(() => {
+          // Autoplay blocked by browser policy (standard mobile behavior)
+          // Keep timeline paused at Caption 0 until user taps to ensure 0:00 playback
+          audioStartedRef.current = false;
+          setNeedsUserTap(true);
+          setIsPlayingSound(false);
+          setIsMuted(true);
+        });
+    }
+
+    // 2. Window listeners for first user gesture anywhere
+    const onFirstUserGesture = () => {
+      if (isExitingRef.current) return;
+      if (!audioStartedRef.current) {
+        startCelebration();
+      }
+    };
+
+    window.addEventListener('pointerdown', onFirstUserGesture, { capture: true, passive: true });
+    window.addEventListener('touchstart', onFirstUserGesture, { capture: true, passive: true });
+    window.addEventListener('click', onFirstUserGesture, { capture: true, passive: true });
+    window.addEventListener('keydown', onFirstUserGesture, { capture: true, passive: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', onFirstUserGesture, { capture: true });
+      window.removeEventListener('touchstart', onFirstUserGesture, { capture: true });
+      window.removeEventListener('click', onFirstUserGesture, { capture: true });
+      window.removeEventListener('keydown', onFirstUserGesture, { capture: true });
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+    };
+  }, [startCelebration]);
+
+  // Primary: Synchronize captions strictly to active audio playback time
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    let rafId: number;
+
+    const syncToAudio = () => {
+      if (isExitingRef.current) return;
+
+      if (audioStartedRef.current) {
+        const t = audio.currentTime;
+        let targetIdx = 0;
+        for (let i = CAPTION_TIMESTAMPS.length - 1; i >= 0; i--) {
+          if (t >= CAPTION_TIMESTAMPS[i]) {
+            targetIdx = i;
+            break;
+          }
+        }
+
+        // Only advance forward to prevent any backward jumping or stutter
+        setCaptionIndex((prev) => {
+          if (targetIdx > prev) {
+            if (targetIdx === CAPTION_TIMESTAMPS.length - 1 || LUXURY_CAPTIONS[targetIdx]?.isCelebration) {
+              fireGoldCluster();
+            }
+            return targetIdx;
+          }
+          return prev;
+        });
+
+        // 30 seconds medal showcase after reveal at 20.1s (total 50.1s)
+        if (t >= 50.1) {
+          handleExit();
+          return;
+        }
+
+        // If audio finished naturally at 44.8s, ensure medal remains visible for full 30s
+        if (audio.ended && medalRevealedAtRef.current) {
+          const medalElapsed = (performance.now() - medalRevealedAtRef.current) / 1000;
+          if (medalElapsed >= 30.0) {
+            handleExit();
+            return;
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(syncToAudio);
+    };
+
+    rafId = requestAnimationFrame(syncToAudio);
+    return () => cancelAnimationFrame(rafId);
+  }, [fireGoldCluster, handleExit]);
+
+  // Fallback timer: only active when audio is NOT actively driving AND user chose silent mode
+  const advanceNext = useCallback(() => {
+    if (captionIndex < LUXURY_CAPTIONS.length - 1) {
+      const nextIdx = captionIndex + 1;
+      setCaptionIndex(nextIdx);
+      if (nextIdx === LUXURY_CAPTIONS.length - 1 || LUXURY_CAPTIONS[nextIdx]?.isCelebration) {
+        fireGoldCluster();
+      }
+    } else {
+      handleExit();
+    }
+  }, [captionIndex, fireGoldCluster, handleExit]);
+
+  useEffect(() => {
+    // While waiting for user tap, keep timeline paused at Caption 0
+    if (needsUserTap) return;
+
+    // If audio is actively driving, do not run fallback timer
+    const audio = audioRef.current;
+    if (audioStartedRef.current && audio && !audio.paused && audio.currentTime > 0) return;
+
+    if (timerRef.current) clearTimeout(timerRef.current);
+
+    const current = LUXURY_CAPTIONS[captionIndex];
+    if (!current) return;
+
+    timerRef.current = setTimeout(advanceNext, current.duration);
+
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [captionIndex, advanceNext, needsUserTap]);
+
+  // Complete immediately on final button click
+  const handleButtonClick = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      handleExit();
+    },
+    [handleExit]
+  );
+
+  // Map theme to neon tube style
+  const getTubeClass = (theme: LuxuryCaption['theme']): string => {
+    switch (theme) {
+      case 'pink':
+        return 'bmi-tube-pink';
+      case 'cyan':
+        return 'bmi-tube-cyan';
+      case 'violet':
+        return 'bmi-tube-violet';
+      case 'gold':
+        return 'bmi-tube-gold';
+      case 'rainbow':
+        return 'bmi-tube-rainbow';
+      default:
+        return 'bmi-tube-pink';
+    }
+  };
 
   // -------------------------------------------------------------------------
   // 60FPS HARDWARE-ACCELERATED GOLD CHRYSANTHEMUM FIREWORKS ENGINE
-  // Zero shadowBlur CPU thrashing, dual-pass needle glow, pure silky 60FPS
   // -------------------------------------------------------------------------
   useEffect(() => {
     const canvas = fireworksCanvasRef.current;
@@ -220,7 +381,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
     const GOLD_COLORS = ['#FFFFFF', '#FFF9D2', '#FFE57F', '#FFD700', '#FFB703'];
 
-    // Pre-bake radial flare sprite once (100x faster than creating gradients inside render loop)
     const flareCanvas = document.createElement('canvas');
     flareCanvas.width = 128;
     flareCanvas.height = 128;
@@ -279,9 +439,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     const sparks: Spark[] = [];
     let isRunning = true;
 
-    // Spawn rich Golden Chrysanthemum burst matching reference photo
     const spawnGoldBurst = (x: number, y: number, scale = 1.0) => {
-      // White-gold central core flare
       flares.push({
         x,
         y,
@@ -290,8 +448,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         alpha: 1,
       });
 
-      // Radiating golden needle rays
-      // A restrained particle count feels more natural and protects frame time.
       const count = Math.min(48, Math.floor((36 + Math.random() * 12) * scale));
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08;
@@ -313,7 +469,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         });
       }
 
-      // Keep arrays within strict caps for locked 60FPS
       if (rays.length > 120) rays.splice(0, rays.length - 120);
     };
 
@@ -321,8 +476,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     const render = () => {
       if (!isRunning) return;
 
-      // Outside celebration beats, leave the transparent canvas untouched. This
-      // avoids a full-screen clear/composite cost while captions are on screen.
       if (
         !celebrationActiveRef.current &&
         burstQueueRef.current.length === 0 &&
@@ -335,23 +488,15 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         return;
       }
 
-      // Clean, zero-lag canvas clear (100x faster than destination-out trails)
       ctx.clearRect(0, 0, width, height);
 
-      // Drain burst queue (from celebrations & medal reveal)
       while (burstQueueRef.current.length > 0) {
         const b = burstQueueRef.current.shift();
         if (b) spawnGoldBurst(b.x, b.y, b.scale ?? 1.0);
       }
 
-      // Periodically launch ascending golden rockets
       launchTimer++;
-      if (finaleActiveRef.current && launchTimer % 48 === 0) {
-        // The finale always fires in mirrored left/right pairs.
-        const burstY = height * (0.22 + Math.random() * 0.24);
-        spawnGoldBurst(width * (0.12 + Math.random() * 0.1), burstY, 1.1);
-        spawnGoldBurst(width * (0.78 + Math.random() * 0.1), burstY, 1.1);
-      } else if (celebrationActiveRef.current && launchTimer % 78 === 0) {
+      if (celebrationActiveRef.current && launchTimer % 78 === 0) {
         const x = width * (0.2 + Math.random() * 0.6);
         const targetY = height * (0.22 + Math.random() * 0.28);
         rockets.push({
@@ -362,12 +507,10 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         });
       }
 
-      // Update rockets & upward glittering sparks
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.y += r.vy;
 
-        // Sparkling tracer spark
         sparks.push({
           x: r.x + (Math.random() - 0.5) * 3,
           y: r.y + Math.random() * 6,
@@ -378,7 +521,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           decay: 0.05,
         });
 
-        // Glowing rocket head
         ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
         ctx.arc(r.x, r.y, 2, 0, Math.PI * 2);
@@ -390,7 +532,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         }
       }
 
-      // Render white-gold core flares via pre-baked sprite (Hardware-accelerated blit)
       for (let i = flares.length - 1; i >= 0; i--) {
         const fl = flares[i];
         fl.radius += (fl.maxRadius - fl.radius) * 0.28;
@@ -406,7 +547,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         ctx.drawImage(flareCanvas, fl.x - fl.radius, fl.y - fl.radius, d, d);
       }
 
-      // Update needle rays & spawn weeping willow sparks
       for (let i = rays.length - 1; i >= 0; i--) {
         const ray = rays[i];
         ray.prevX = ray.x;
@@ -415,7 +555,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         ray.y += ray.vy;
         ray.vx *= 0.972;
         ray.vy *= 0.972;
-        ray.vy += 0.045; // weeping willow gravity
+        ray.vy += 0.045;
         ray.alpha -= ray.decay;
 
         if (ray.alpha <= 0) {
@@ -423,7 +563,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           continue;
         }
 
-        // Spawn occasional willow glitter spark
         if (Math.random() > 0.7 && sparks.length < 100) {
           sparks.push({
             x: ray.x,
@@ -437,11 +576,8 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         }
       }
 
-      // Render needle rays in TWO fast GPU batches (2 draw calls instead of 300!)
       if (rays.length > 0) {
         ctx.lineCap = 'round';
-
-        // Batch 1: Warm amber outer aura
         ctx.globalAlpha = 0.35;
         ctx.lineWidth = 3.2;
         ctx.strokeStyle = '#FFA500';
@@ -453,7 +589,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         }
         ctx.stroke();
 
-        // Batch 2: Sharp golden inner needle
         ctx.globalAlpha = 0.95;
         ctx.lineWidth = 1.6;
         ctx.strokeStyle = '#FFE066';
@@ -466,7 +601,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         ctx.stroke();
       }
 
-      // Render weeping willow glitter sparks (Single batched fillRect, zero overhead)
       if (sparks.length > 0) {
         ctx.globalAlpha = 0.85;
         ctx.fillStyle = '#FFE066';
@@ -501,98 +635,26 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     };
   }, []);
 
-  // Signature 5-Burst Golden Chrysanthemum Formation (Exact layout of reference photo)
-  const fireGoldCluster = useCallback(() => {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    burstQueueRef.current.push(
-      { x: w * 0.50, y: h * 0.42, scale: 1.35 }, // Centerpiece
-      { x: w * 0.28, y: h * 0.40, scale: 1.15 }, // Mid-left
-      { x: w * 0.72, y: h * 0.38, scale: 1.2 },  // Mid-right
-      { x: w * 0.38, y: h * 0.22, scale: 1.1 },  // Top-left
-      { x: w * 0.62, y: h * 0.24, scale: 1.1 }   // Top-right
-    );
-  }, []);
-
-  // Advance smoothly to next caption via synchronized timer
-  const advanceNext = useCallback(() => {
-    if (captionIndex < LUXURY_CAPTIONS.length - 1) {
-      const nextIdx = captionIndex + 1;
-      setCaptionIndex(nextIdx);
-
-      // Trigger spectacular golden fireworks on celebrations and medal reveal
-      if (nextIdx === LUXURY_CAPTIONS.length - 1 || LUXURY_CAPTIONS[nextIdx]?.isCelebration) {
-        fireGoldCluster();
-      }
-    } else {
-      handleExit();
-    }
-  }, [captionIndex, fireGoldCluster, handleExit]);
-
-  // Synchronized automatic timeline advance (Sum of durations = exactly 25.0s)
-  useEffect(() => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-
-    const current = LUXURY_CAPTIONS[captionIndex];
-    if (!current) return;
-
-    timerRef.current = setTimeout(advanceNext, current.duration);
-
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, [captionIndex, advanceNext]);
-
-  // Complete immediately on final button click
-  const handleButtonClick = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation();
-      handleExit();
-    },
-    [handleExit]
-  );
-
-  // Map theme to neon tube style
-  const getTubeClass = (theme: LuxuryCaption['theme']): string => {
-    switch (theme) {
-      case 'pink':
-        return 'bmi-tube-pink';
-      case 'cyan':
-        return 'bmi-tube-cyan';
-      case 'violet':
-        return 'bmi-tube-violet';
-      case 'gold':
-        return 'bmi-tube-gold';
-      case 'rainbow':
-        return 'bmi-tube-rainbow';
-      default:
-        return 'bmi-tube-pink';
-    }
-  };
-
   return (
     <div
       className={`bmi-overlay ${isExiting ? 'bmi-exiting' : ''} ${isFinalScreen ? 'bmi-finale' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label="Google Cloud Gold Milestone Celebration"
-      onClick={handleOverlayClick} // Tap anywhere on screen to unmute sound immediately without skipping
+      onClick={handleOverlayClick}
     >
-      {/* Native HTML5 Audio Element (High reliability across iOS & Desktop) */}
+      {/* High-reliability HTML5 Audio Element */}
       <audio
         ref={audioRef}
         src="/gdg-celebration.mp3"
         preload="auto"
-        autoPlay
-        loop={true}
         playsInline
       />
 
-      {/* The original moving neon-line artwork remains behind the medal too,
-          so the finale feels connected to the text celebration. */}
-      <NeonArtBackground theme={isFinalScreen ? 'gold' : currentItem.theme} />
+      {/* Moving neon-line artwork is hidden during final medal screen for a clean, pristine stage */}
+      {!isFinalScreen && <NeonArtBackground theme={currentItem.theme} />}
 
-      {/* Lightweight premium composition layered over the restored line artwork. */}
+      {/* Lightweight premium composition layered over line artwork */}
       <div className="bmi-premium-scene" aria-hidden="true">
         <div className="bmi-aurora bmi-aurora-one" />
         <div className="bmi-aurora bmi-aurora-two" />
@@ -606,15 +668,15 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         <div className="bmi-side-rule bmi-side-rule-right" />
       </div>
 
-      {/* 2. 60FPS Golden Chrysanthemum Fireworks Canvas (Matching reference image) */}
+      {/* 60FPS Golden Chrysanthemum Fireworks Canvas */}
       <canvas ref={fireworksCanvasRef} className="bmi-fireworks-canvas" aria-hidden="true" />
 
-      {/* 3. Minimal Full-Screen Sound HUD (Universal Tap-to-Play & Speaker Toggle) */}
+      {/* Minimal Full-Screen HUD Bar (Speaker Toggle & Direct Skip) */}
       <header className="bmi-hud-bar" onClick={(e) => e.stopPropagation()}>
         <button
           type="button"
           onClick={toggleSound}
-          className="bmi-speaker-btn"
+          className={`bmi-speaker-btn ${isMuted && !needsUserTap ? 'bmi-speaker-unmute-pulse' : ''}`}
           aria-label={isMuted ? 'Unmute Sound' : 'Mute Sound'}
           title={isMuted ? 'Click to Unmute Sound' : 'Mute Sound'}
         >
@@ -624,9 +686,19 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
             <Volume2 className="w-5 h-5 text-amber-300 animate-pulse" />
           )}
         </button>
+
+        <button
+          type="button"
+          onClick={handleExit}
+          className="bmi-skip-btn"
+          aria-label="Skip to Leaderboard"
+          title="Skip Celebration"
+        >
+          <span>Skip</span>
+        </button>
       </header>
 
-      {/* 4. Pure Full-Screen Center Stage */}
+      {/* Pure Full-Screen Center Stage */}
       <main className="bmi-fullscreen-stage">
         <div
           key={captionIndex}
@@ -634,21 +706,17 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         >
           {isFinalScreen ? (
             /* =========================================================================
-               GRAND GOLD MEDAL REVEAL (Crisp, custom 3D gold milestone medal reveal)
+               GRAND GOLD MEDAL REVEAL (Pristine, 3D Gold Milestone Medal showcase)
                ========================================================================= */
             <div className="bmi-medal-reveal-wrapper flex flex-col items-center justify-center space-y-4 sm:space-y-6">
-              {/* Stylish Floating Gold Medal Stage without blur background */}
               <div className="bmi-medal-stage relative flex items-center justify-center">
                 <div className="bmi-medal-halo" aria-hidden="true" />
-
-                {/* Custom Handcrafted 3D Gold Milestone Medal (Enlarged Luxury 3D Presence) */}
                 <div className="bmi-medal-frame relative z-10 flex items-center justify-center">
                   <GoldMilestoneMedal className="bmi-cinematic-medal" size="clamp(205px, 32vh, 332px)" animate={true} showRibbon={true} />
                 </div>
                 <div className="bmi-medal-pedestal" aria-hidden="true" />
               </div>
 
-              {/* Title & Stats — 100% Balanced, Non-Cropping Typography */}
               <div className="bmi-final-text-stage space-y-3 text-center max-w-2xl px-4 w-full">
                 <div className="bmi-achievement-kicker">
                   <Sparkles className="w-4 h-4 text-amber-300 animate-spin" style={{ animationDuration: '6s' }} />
@@ -657,7 +725,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
                   </span>
                 </div>
 
-                {/* Non-cropping adaptive title */}
                 <h1 className="bmi-final-neon-title bmi-tube-gold">
                   <span>GDG ON-CAMPUS</span> <span>NECN</span>
                 </h1>
@@ -667,7 +734,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
                 </p>
               </div>
 
-              {/* Action Button to Leaderboard */}
               <div className="pt-2">
                 <button onClick={handleButtonClick} className="bmi-enter-btn">
                   <span>Enter Chapter Leaderboard & Dashboard</span>
@@ -676,7 +742,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
               </div>
             </div>
           ) : (
-            /* Standard and Climax Captions (100% Full-Screen Centered Neon Text, Safe Bounds) */
+            /* Standard and Climax Captions (100% Full-Screen Centered Neon Text) */
             <h1 className="bmi-caption-copy w-full max-w-5xl text-center px-2">
               {currentItem.text.split('\n').map((line, idx) => (
                 <span
@@ -689,6 +755,28 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
             </h1>
           )}
         </div>
+
+        {/* Clean Luxury Interactive Tap-To-Start Prompt (Shown when mobile/browser blocks unmuted autoplay) */}
+        {needsUserTap && !isFinalScreen && (
+          <div className="bmi-tap-prompt-wrapper" onClick={(e) => { e.stopPropagation(); startCelebration(); }}>
+            <button
+              type="button"
+              className="bmi-tap-start-btn"
+              onClick={(e) => { e.stopPropagation(); startCelebration(); }}
+            >
+              <Volume2 className="w-5 h-5 text-amber-300 animate-pulse" />
+              <span>Tap Anywhere to Play Celebration</span>
+              <Sparkles className="w-4 h-4 text-amber-300 animate-spin" style={{ animationDuration: '4s' }} />
+            </button>
+            <button
+              type="button"
+              className="bmi-silent-link"
+              onClick={handlePlaySilently}
+            >
+              continue without sound →
+            </button>
+          </div>
+        )}
       </main>
     </div>
   );

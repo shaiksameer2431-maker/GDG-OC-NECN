@@ -195,7 +195,7 @@
 }
 
 /* -------------------------------------------------------------------------
-   FLOATING HUD CONTROLS (Sound Toggle)
+   FLOATING HUD CONTROLS (Sound Toggle & Direct Skip)
    ------------------------------------------------------------------------- */
 .bmi-hud-bar {
   position: fixed;
@@ -235,6 +235,38 @@
   transform: scale(0.92);
 }
 
+/* Minimalist Skip Button in HUD */
+.bmi-skip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  background: rgba(14, 8, 28, 0.78);
+  border: 1px solid rgba(255, 215, 0, 0.38);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  color: rgba(255, 235, 170, 0.85);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bmi-skip-btn:hover {
+  background: rgba(28, 16, 52, 0.9);
+  border-color: rgba(255, 215, 0, 0.85);
+  color: #FFFFFF;
+  transform: scale(1.04);
+}
+
+.bmi-skip-btn:active {
+  transform: scale(0.96);
+}
+
 /* Pulsing golden aura when muted to invite unmuting */
 .bmi-speaker-unmute-pulse {
   animation: bmiSpeakerPulse 2s ease-in-out infinite;
@@ -250,6 +282,101 @@
     border-color: rgba(255, 255, 255, 0.95);
     transform: scale(1.05);
   }
+}
+
+/* -------------------------------------------------------------------------
+   LUXURY TAP-TO-START PROMPT (Guarantees Audio from 0:00 on Mobile & Desktop)
+   ------------------------------------------------------------------------- */
+.bmi-tap-prompt-wrapper {
+  position: absolute;
+  bottom: clamp(2.5rem, 9vh, 5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 40;
+  pointer-events: auto;
+  animation: bmiTapPromptFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  width: max-content;
+  max-width: 90vw;
+}
+
+@keyframes bmiTapPromptFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.bmi-tap-start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.28) 0%, rgba(20, 14, 38, 0.92) 100%);
+  border: 1.5px solid rgba(255, 215, 0, 0.8);
+  box-shadow: 0 0 26px rgba(255, 215, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #FFF9D2;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(12px, 2.7vw, 14px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: bmiTapPulse 2.2s ease-in-out infinite;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@keyframes bmiTapPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.8);
+    border-color: rgba(255, 215, 0, 0.65);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 0 35px rgba(255, 215, 0, 0.75), 0 12px 28px rgba(0, 0, 0, 0.85);
+    border-color: rgba(255, 255, 255, 0.95);
+  }
+}
+
+.bmi-tap-start-btn:hover {
+  transform: scale(1.06);
+  border-color: #FFFFFF;
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.85);
+}
+
+.bmi-tap-start-btn:active {
+  transform: scale(0.96);
+}
+
+.bmi-silent-link {
+  background: none;
+  border: none;
+  color: rgba(255, 235, 160, 0.65);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s ease;
+}
+
+.bmi-silent-link:hover {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: underline;
 }
 
 /* Final Screen Dashboard Action Button */
