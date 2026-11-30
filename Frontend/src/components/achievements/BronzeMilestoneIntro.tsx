@@ -16,7 +16,7 @@ interface LuxuryCaption {
   isCelebration?: boolean;
 }
 
-// Cinematic milestone celebration timeline with 30-second grand gold medal showcase.
+// Snappy, celebratory milestone celebration timeline with 6.0-second grand gold medal showcase
 const LUXURY_CAPTIONS: LuxuryCaption[] = [
   { text: 'EVERY CHALLENGE\nMADE US STRONGER.', theme: 'cyan', duration: 2600 },
   { text: 'WE LEARNED\nTOGETHER.', theme: 'violet', duration: 2500 },
@@ -25,8 +25,8 @@ const LUXURY_CAPTIONS: LuxuryCaption[] = [
   { text: 'WE REACHED\nGOLD.', theme: 'gold', duration: 3000, isCelebration: true },
   { text: '280 ACHIEVERS.\n2,661 SKILL BADGES.', theme: 'gold', duration: 2900, isCelebration: true },
   { text: 'WE MADE IT\nHAPPEN.', theme: 'rainbow', duration: 3800, isCelebration: true },
-  // Grand Gold Medal Showcase: exactly 30.0 seconds
-  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 30000, isCelebration: true },
+  // Grand Gold Medal Showcase: exactly 6.0 seconds of celebratory crackers & neon visuals
+  { text: 'GDG ON-CAMPUS\nNECN', theme: 'gold', duration: 6000, isCelebration: true },
 ];
 
 // Exact soundtrack timestamp thresholds for each caption (BPM-aligned)
@@ -49,6 +49,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   const burstQueueRef = useRef<Array<{ x: number; y: number; scale?: number }>>([]);
   const isExitingRef = useRef(false);
   const celebrationActiveRef = useRef(false);
+  const isFinalScreenRef = useRef(false);
   const audioStartedRef = useRef<boolean>(false);
   const medalRevealedAtRef = useRef<number | null>(null);
 
@@ -65,6 +66,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
   useEffect(() => {
     celebrationActiveRef.current = Boolean(currentItem?.isCelebration);
+    isFinalScreenRef.current = isFinalScreen;
     if (isFinalScreen && medalRevealedAtRef.current === null) {
       medalRevealedAtRef.current = performance.now();
     }
@@ -90,21 +92,22 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
     setTimeout(() => {
       onCompleteRef.current?.();
-    }, 400);
+    }, 380);
   }, []);
 
   // -------------------------------------------------------------------------
-  // FIREWORKS CLUSTER TRIGGER
+  // MULTI-BURST CRACKERS CLUSTER (Explodes across entire screen)
   // -------------------------------------------------------------------------
   const fireGoldCluster = useCallback(() => {
     const w = window.innerWidth;
     const h = window.innerHeight;
     burstQueueRef.current.push(
-      { x: w * 0.50, y: h * 0.42, scale: 1.35 },
-      { x: w * 0.28, y: h * 0.40, scale: 1.15 },
-      { x: w * 0.72, y: h * 0.38, scale: 1.20 },
-      { x: w * 0.38, y: h * 0.22, scale: 1.10 },
-      { x: w * 0.62, y: h * 0.24, scale: 1.10 }
+      { x: w * 0.50, y: h * 0.38, scale: 1.4 },
+      { x: w * 0.22, y: h * 0.32, scale: 1.2 },
+      { x: w * 0.78, y: h * 0.30, scale: 1.2 },
+      { x: w * 0.32, y: h * 0.58, scale: 1.15 },
+      { x: w * 0.68, y: h * 0.55, scale: 1.15 },
+      { x: w * 0.50, y: h * 0.20, scale: 1.25 }
     );
   }, []);
 
@@ -116,7 +119,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     const audio = audioRef.current;
     if (!audio) return;
 
-    // Reset audio explicitly to the start: 0:00
     audio.currentTime = 0;
     audio.muted = false;
     audio.volume = 1.0;
@@ -131,9 +133,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           setIsMuted(false);
           setCaptionIndex(0);
         })
-        .catch(() => {
-          // If still blocked for some reason, don't crash
-        });
+        .catch(() => {});
     }
   }, []);
 
@@ -157,18 +157,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     [startCelebration]
   );
 
-  // Play silently fallback (when user explicitly skips sound)
-  const handlePlaySilently = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation();
-      setNeedsUserTap(false);
-      audioStartedRef.current = false;
-      setIsPlayingSound(false);
-      setIsMuted(true);
-    },
-    []
-  );
-
   // Screen click/touch handler: any tap while waiting starts celebration immediately from 0:00
   const handleOverlayClick = useCallback(() => {
     if (!audioStartedRef.current && needsUserTap) {
@@ -187,24 +175,19 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
     try {
       audio.load();
-    } catch {
-      // safe fallback
-    }
+    } catch {}
 
-    // 1. Attempt unmuted autoplay from starting (0:00)
     const playPromise = audio.play();
     if (playPromise !== undefined) {
       playPromise
         .then(() => {
-          // Autoplay allowed by browser (e.g. desktop with MEI)
           audioStartedRef.current = true;
           setNeedsUserTap(false);
           setIsPlayingSound(true);
           setIsMuted(false);
         })
         .catch(() => {
-          // Autoplay blocked by browser policy (standard mobile behavior)
-          // Keep timeline paused at Caption 0 until user taps to ensure 0:00 playback
+          // Autoplay blocked by mobile browser -> pause at Caption 0 and show tap prompt
           audioStartedRef.current = false;
           setNeedsUserTap(true);
           setIsPlayingSound(false);
@@ -212,7 +195,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         });
     }
 
-    // 2. Window listeners for first user gesture anywhere
     const onFirstUserGesture = () => {
       if (isExitingRef.current) return;
       if (!audioStartedRef.current) {
@@ -268,16 +250,16 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           return prev;
         });
 
-        // 30 seconds medal showcase after reveal at 20.1s (total 50.1s)
-        if (t >= 50.1) {
+        // Crisp 6.0 seconds medal showcase after reveal at 20.1s (total 26.1s)
+        if (t >= 26.1) {
           handleExit();
           return;
         }
 
-        // If audio finished naturally at 44.8s, ensure medal remains visible for full 30s
-        if (audio.ended && medalRevealedAtRef.current) {
+        // If medal has been visible for 6.0 seconds, transition smoothly
+        if (medalRevealedAtRef.current) {
           const medalElapsed = (performance.now() - medalRevealedAtRef.current) / 1000;
-          if (medalElapsed >= 30.0) {
+          if (medalElapsed >= 6.0) {
             handleExit();
             return;
           }
@@ -291,7 +273,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     return () => cancelAnimationFrame(rafId);
   }, [fireGoldCluster, handleExit]);
 
-  // Fallback timer: only active when audio is NOT actively driving AND user chose silent mode
+  // Fallback timer: only active when audio is NOT actively driving AND user started without sound
   const advanceNext = useCallback(() => {
     if (captionIndex < LUXURY_CAPTIONS.length - 1) {
       const nextIdx = captionIndex + 1;
@@ -305,10 +287,8 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   }, [captionIndex, fireGoldCluster, handleExit]);
 
   useEffect(() => {
-    // While waiting for user tap, keep timeline paused at Caption 0
     if (needsUserTap) return;
 
-    // If audio is actively driving, do not run fallback timer
     const audio = audioRef.current;
     if (audioStartedRef.current && audio && !audio.paused && audio.currentTime > 0) return;
 
@@ -352,7 +332,8 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
   };
 
   // -------------------------------------------------------------------------
-  // 60FPS HARDWARE-ACCELERATED GOLD CHRYSANTHEMUM FIREWORKS ENGINE
+  // 60FPS HARDWARE-ACCELERATED FULL-SCREEN CONTINUOUS CRACKERS ENGINE
+  // No rockets from bottom — direct continuous fireworks bursting across the full screen
   // -------------------------------------------------------------------------
   useEffect(() => {
     const canvas = fireworksCanvasRef.current;
@@ -379,8 +360,9 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     };
     window.addEventListener('resize', handleResize);
 
-    const GOLD_COLORS = ['#FFFFFF', '#FFF9D2', '#FFE57F', '#FFD700', '#FFB703'];
+    const GOLD_COLORS = ['#FFFFFF', '#FFF9D2', '#FFE57F', '#FFD700', '#FFB703', '#FFA000'];
 
+    // Pre-baked radial core flare sprite (100x faster than creating gradients in loop)
     const flareCanvas = document.createElement('canvas');
     flareCanvas.width = 128;
     flareCanvas.height = 128;
@@ -388,18 +370,11 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
     if (fCtx) {
       const g = fCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
       g.addColorStop(0, 'rgba(255, 255, 255, 1)');
-      g.addColorStop(0.25, 'rgba(255, 245, 180, 0.85)');
-      g.addColorStop(0.55, 'rgba(255, 215, 0, 0.35)');
+      g.addColorStop(0.22, 'rgba(255, 245, 180, 0.9)');
+      g.addColorStop(0.55, 'rgba(255, 215, 0, 0.4)');
       g.addColorStop(1, 'rgba(255, 160, 0, 0)');
       fCtx.fillStyle = g;
       fCtx.fillRect(0, 0, 128, 128);
-    }
-
-    interface Rocket {
-      x: number;
-      y: number;
-      targetY: number;
-      vy: number;
     }
 
     interface Flare {
@@ -433,18 +408,18 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       decay: number;
     }
 
-    const rockets: Rocket[] = [];
     const flares: Flare[] = [];
     const rays: Ray[] = [];
     const sparks: Spark[] = [];
     let isRunning = true;
 
-    const spawnGoldBurst = (x: number, y: number, scale = 1.0) => {
+    // Direct explosion burst at (x, y) with sharp needle rays + weeping glitter
+    const spawnFullCrackersBurst = (x: number, y: number, scale = 1.0) => {
       flares.push({
         x,
         y,
-        radius: 3,
-        maxRadius: (38 + Math.random() * 16) * scale,
+        radius: 4,
+        maxRadius: (44 + Math.random() * 18) * scale,
         alpha: 1,
       });
 
@@ -452,7 +427,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08;
         const isOuter = i % 2 === 0;
-        const speed = (isOuter ? 3.8 + Math.random() * 1.8 : 2.2 + Math.random() * 1.2) * scale;
+        const speed = (isOuter ? 4.2 + Math.random() * 2.2 : 2.5 + Math.random() * 1.5) * scale;
         const color = GOLD_COLORS[i % GOLD_COLORS.length];
 
         rays.push({
@@ -464,22 +439,37 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           vy: Math.sin(angle) * speed,
           alpha: 1,
           color,
-          lineWidth: isOuter ? 1.4 : 2.0,
-          decay: 0.018 + Math.random() * 0.014,
+          lineWidth: isOuter ? 1.4 : 2.2,
+          decay: 0.020 + Math.random() * 0.015,
         });
+
+        // Cascading festive glitter spark
+        if (i % 2 === 0) {
+          sparks.push({
+            x: x + (Math.random() - 0.5) * 6,
+            y: y + (Math.random() - 0.5) * 6,
+            vx: Math.cos(angle) * (speed * 0.4) + (Math.random() - 0.5) * 0.6,
+            vy: Math.sin(angle) * (speed * 0.4) + (Math.random() - 0.5) * 0.6,
+            alpha: 1,
+            size: 1.6 + Math.random() * 0.8,
+            decay: 0.018 + Math.random() * 0.012,
+          });
+        }
       }
 
-      if (rays.length > 120) rays.splice(0, rays.length - 120);
+      if (rays.length > 200) rays.splice(0, rays.length - 200);
+      if (sparks.length > 160) sparks.splice(0, sparks.length - 160);
     };
 
-    let launchTimer = 0;
+    let frameCount = 0;
     const render = () => {
       if (!isRunning) return;
 
+      const isCelebration = celebrationActiveRef.current || isFinalScreenRef.current;
+
       if (
-        !celebrationActiveRef.current &&
+        !isCelebration &&
         burstQueueRef.current.length === 0 &&
-        rockets.length === 0 &&
         rays.length === 0 &&
         sparks.length === 0 &&
         flares.length === 0
@@ -490,52 +480,38 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
 
       ctx.clearRect(0, 0, width, height);
 
+      // Drain queued cluster bursts
       while (burstQueueRef.current.length > 0) {
         const b = burstQueueRef.current.shift();
-        if (b) spawnGoldBurst(b.x, b.y, b.scale ?? 1.0);
+        if (b) spawnFullCrackersBurst(b.x, b.y, b.scale ?? 1.0);
       }
 
-      launchTimer++;
-      if (celebrationActiveRef.current && launchTimer % 78 === 0) {
-        const x = width * (0.2 + Math.random() * 0.6);
-        const targetY = height * (0.22 + Math.random() * 0.28);
-        rockets.push({
-          x,
-          y: height,
-          targetY,
-          vy: -9 - Math.random() * 3,
-        });
-      }
+      // Continuous full-screen crackers blasting across the screen (no bottom-up rockets)
+      frameCount++;
+      if (isCelebration) {
+        // Fast, continuous crackers rhythm (every 11 frames on final screen, 16 on celebration)
+        const burstInterval = isFinalScreenRef.current ? 11 : 16;
+        if (frameCount % burstInterval === 0) {
+          // Full-screen distribution: random x (8% to 92%), random y (10% to 75%)
+          const burstX = width * (0.08 + Math.random() * 0.84);
+          const burstY = height * (0.10 + Math.random() * 0.65);
+          spawnFullCrackersBurst(burstX, burstY, 0.9 + Math.random() * 0.5);
+        }
 
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i];
-        r.y += r.vy;
-
-        sparks.push({
-          x: r.x + (Math.random() - 0.5) * 3,
-          y: r.y + Math.random() * 6,
-          vx: (Math.random() - 0.5) * 0.6,
-          vy: Math.random() * 1.2,
-          alpha: 0.9,
-          size: 1.6,
-          decay: 0.05,
-        });
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, 2, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (r.y <= r.targetY || r.vy >= 0) {
-          spawnGoldBurst(r.x, r.y, 1.0 + Math.random() * 0.3);
-          rockets.splice(i, 1);
+        // Additional celebratory sparkles framing the medal during final showcase
+        if (isFinalScreenRef.current && frameCount % 22 === 0) {
+          const side = Math.random() > 0.5 ? 0.20 : 0.80;
+          const burstX = width * (side + (Math.random() - 0.5) * 0.12);
+          const burstY = height * (0.25 + Math.random() * 0.35);
+          spawnFullCrackersBurst(burstX, burstY, 1.15 + Math.random() * 0.3);
         }
       }
 
+      // Render core flares
       for (let i = flares.length - 1; i >= 0; i--) {
         const fl = flares[i];
-        fl.radius += (fl.maxRadius - fl.radius) * 0.28;
-        fl.alpha -= 0.05;
+        fl.radius += (fl.maxRadius - fl.radius) * 0.32;
+        fl.alpha -= 0.055;
 
         if (fl.alpha <= 0) {
           flares.splice(i, 1);
@@ -547,38 +523,29 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         ctx.drawImage(flareCanvas, fl.x - fl.radius, fl.y - fl.radius, d, d);
       }
 
+      // Update & render needle rays
       for (let i = rays.length - 1; i >= 0; i--) {
         const ray = rays[i];
         ray.prevX = ray.x;
         ray.prevY = ray.y;
         ray.x += ray.vx;
         ray.y += ray.vy;
-        ray.vx *= 0.972;
-        ray.vy *= 0.972;
-        ray.vy += 0.045;
+        ray.vx *= 0.970;
+        ray.vy *= 0.970;
+        ray.vy += 0.04;
         ray.alpha -= ray.decay;
 
         if (ray.alpha <= 0) {
           rays.splice(i, 1);
           continue;
         }
-
-        if (Math.random() > 0.7 && sparks.length < 100) {
-          sparks.push({
-            x: ray.x,
-            y: ray.y,
-            vx: ray.vx * 0.2 + (Math.random() - 0.5) * 0.4,
-            vy: ray.vy * 0.2 + 0.3 + Math.random() * 0.5,
-            alpha: ray.alpha * 0.85,
-            size: 1.4,
-            decay: 0.025,
-          });
-        }
       }
 
       if (rays.length > 0) {
         ctx.lineCap = 'round';
-        ctx.globalAlpha = 0.35;
+
+        // Outer amber glow
+        ctx.globalAlpha = 0.38;
         ctx.lineWidth = 3.2;
         ctx.strokeStyle = '#FFA500';
         ctx.beginPath();
@@ -589,6 +556,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         }
         ctx.stroke();
 
+        // Inner sharp golden needle
         ctx.globalAlpha = 0.95;
         ctx.lineWidth = 1.6;
         ctx.strokeStyle = '#FFE066';
@@ -601,14 +569,15 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         ctx.stroke();
       }
 
+      // Render weeping willow glitter sparks
       if (sparks.length > 0) {
-        ctx.globalAlpha = 0.85;
+        ctx.globalAlpha = 0.88;
         ctx.fillStyle = '#FFE066';
         for (let i = sparks.length - 1; i >= 0; i--) {
           const sp = sparks[i];
           sp.x += sp.vx;
           sp.y += sp.vy;
-          sp.vy += 0.03;
+          sp.vy += 0.035;
           sp.alpha -= sp.decay;
 
           if (sp.alpha <= 0) {
@@ -619,8 +588,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
           ctx.fillRect(sp.x, sp.y, sp.size, sp.size);
         }
       }
-
-      if (sparks.length > 80) sparks.splice(0, sparks.length - 80);
 
       ctx.globalAlpha = 1;
       requestAnimationFrame(render);
@@ -651,10 +618,10 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         playsInline
       />
 
-      {/* Moving neon-line artwork is hidden during final medal screen for a clean, pristine stage */}
-      {!isFinalScreen && <NeonArtBackground theme={currentItem.theme} />}
+      {/* Moving neon background graphics stay active behind the medal finale too */}
+      <NeonArtBackground theme={isFinalScreen ? 'gold' : currentItem.theme} />
 
-      {/* Lightweight premium composition layered over line artwork */}
+      {/* Lightweight premium composition layered over neon artwork */}
       <div className="bmi-premium-scene" aria-hidden="true">
         <div className="bmi-aurora bmi-aurora-one" />
         <div className="bmi-aurora bmi-aurora-two" />
@@ -668,10 +635,10 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         <div className="bmi-side-rule bmi-side-rule-right" />
       </div>
 
-      {/* 60FPS Golden Chrysanthemum Fireworks Canvas */}
+      {/* 60FPS Continuous Full-Screen Crackers Canvas */}
       <canvas ref={fireworksCanvasRef} className="bmi-fireworks-canvas" aria-hidden="true" />
 
-      {/* Minimal Full-Screen HUD Bar (Speaker Toggle & Direct Skip) */}
+      {/* Minimal Full-Screen HUD Bar (Pure Speaker Toggle, Zero Skip Clutter) */}
       <header className="bmi-hud-bar" onClick={(e) => e.stopPropagation()}>
         <button
           type="button"
@@ -686,16 +653,6 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
             <Volume2 className="w-5 h-5 text-amber-300 animate-pulse" />
           )}
         </button>
-
-        <button
-          type="button"
-          onClick={handleExit}
-          className="bmi-skip-btn"
-          aria-label="Skip to Leaderboard"
-          title="Skip Celebration"
-        >
-          <span>Skip</span>
-        </button>
       </header>
 
       {/* Pure Full-Screen Center Stage */}
@@ -706,7 +663,7 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
         >
           {isFinalScreen ? (
             /* =========================================================================
-               GRAND GOLD MEDAL REVEAL (Pristine, 3D Gold Milestone Medal showcase)
+               GRAND GOLD MEDAL REVEAL (Pristine 3D Medal + Continuous Crackers + Neon Graphics)
                ========================================================================= */
             <div className="bmi-medal-reveal-wrapper flex flex-col items-center justify-center space-y-4 sm:space-y-6">
               <div className="bmi-medal-stage relative flex items-center justify-center">
@@ -765,15 +722,8 @@ export const BronzeMilestoneIntro: React.FC<BronzeMilestoneIntroProps> = ({
               onClick={(e) => { e.stopPropagation(); startCelebration(); }}
             >
               <Volume2 className="w-5 h-5 text-amber-300 animate-pulse" />
-              <span>Tap Anywhere to Play Celebration</span>
+              <span>Tap Anywhere to Start Celebration</span>
               <Sparkles className="w-4 h-4 text-amber-300 animate-spin" style={{ animationDuration: '4s' }} />
-            </button>
-            <button
-              type="button"
-              className="bmi-silent-link"
-              onClick={handlePlaySilently}
-            >
-              continue without sound →
             </button>
           </div>
         )}

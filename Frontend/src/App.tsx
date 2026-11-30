@@ -137,7 +137,9 @@ export function App() {
       setCurrentTab(tab);
       window.location.hash = tab;
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try {
+      window.scrollTo(0, 0);
+    } catch {}
   };
 
   const selectedStudent = selectedStudentId

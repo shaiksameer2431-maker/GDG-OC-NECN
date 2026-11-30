@@ -14,9 +14,34 @@ import {
   X,
   Eye,
   Award,
-  Calendar
+  Calendar,
+  Sparkles
 } from 'lucide-react';
 import { matchesSearchQuery } from '../utils/searchHelper';
+
+// Ultra-fast, lightweight vector gold medal badge for table rows (0ms mount overhead)
+export const GoldMedalBadge: React.FC<{ size?: number; className?: string }> = React.memo(({ size = 16, className = '' }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={`inline-block shrink-0 drop-shadow-[0_1px_3px_rgba(217,119,6,0.5)] ${className}`}
+    aria-label="Gold Milestone Achiever"
+  >
+    <circle cx="12" cy="12" r="10" fill="#F59E0B" stroke="#D97706" strokeWidth="1" />
+    <circle cx="12" cy="12" r="8.2" fill="#FDE68A" stroke="#B45309" strokeWidth="0.5" />
+    <path
+      d="M12 5.5L13.8 9.1L17.8 9.6L14.9 12.4L15.6 16.3L12 14.4L8.4 16.3L9.1 12.4L6.2 9.6L10.2 9.1L12 5.5Z"
+      fill="#92400E"
+    />
+    <path
+      d="M12 6.5L13.4 9.3L16.5 9.7L14.2 11.9L14.8 15L12 13.5L9.2 15L9.8 11.9L7.5 9.7L10.6 9.3L12 6.5Z"
+      fill="#FFFBEB"
+    />
+  </svg>
+));
 
 interface LeaderboardPageProps {
   students: Student[];
@@ -559,6 +584,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                 <div
                   key={student.id}
                   onClick={() => handleRowClick(student)}
+                  style={{ contentVisibility: 'auto', containIntrinsicSize: '0 54px' }}
                   className="px-3 py-2.5 flex items-center gap-2.5 transition-colors active:bg-blue-50/40 bg-white/40 hover:bg-white/70 cursor-pointer"
                 >
                   {/* Avatar */}
@@ -584,7 +610,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                       </span>
                       {student.skillBadgeCount >= 5 && (
                         <span title="Gold Milestone Achieved (5+ Skill Badges)" className="inline-block shrink-0">
-                          <GoldMilestoneMedal size={16} animate={false} showRibbon={false} />
+                          <GoldMedalBadge size={16} />
                         </span>
                       )}
                     </div>
@@ -674,6 +700,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                     <tr
                       key={student.id}
                       onClick={() => handleRowClick(student)}
+                      style={{ contentVisibility: 'auto', containIntrinsicSize: '0 52px' }}
                       className="group hover:bg-white/80 cursor-pointer transition-colors"
                     >
                       {/* Student Column with Avatar */}
@@ -689,14 +716,14 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                             <div className="flex items-center gap-2">
                               <span className={`font-bold transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block ${
                                 student.skillBadgeCount >= 5 
-                                  ? 'text-amber-800 font-extrabold group-hover:text-amber-600' 
+                                   ? 'text-amber-800 font-extrabold group-hover:text-amber-600' 
                                   : 'text-slate-800 group-hover:text-blue-600'
                               }`}>
                                 {student.fullName}
                               </span>
                               {student.skillBadgeCount >= 5 && (
                                 <span title="Gold Milestone Achieved (5+ Skill Badges)" className="inline-block shrink-0">
-                                  <GoldMilestoneMedal size={18} animate={false} showRibbon={false} />
+                                  <GoldMedalBadge size={18} />
                                 </span>
                               )}
                               <span className="text-[10px] font-mono text-slate-400 whitespace-nowrap hidden sm:inline">

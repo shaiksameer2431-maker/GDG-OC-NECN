@@ -45,9 +45,8 @@
 
 /* A composed, luxury stage: all movement is transform-only so it remains fluid. */
 .bmi-premium-scene { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; background: radial-gradient(circle at 50% 45%, rgba(23,19,42,.24) 0, rgba(8,8,20,.18) 44%, rgba(3,3,10,.34) 100%); }
-.bmi-finale .bmi-premium-scene { background: transparent; }
-.bmi-finale .bmi-premium-scene > * { display: none; }
-.bmi-finale .bmi-medal-halo, .bmi-finale .bmi-medal-pedestal { display: none; }
+.bmi-finale .bmi-premium-scene { background: radial-gradient(circle at 50% 45%, rgba(45,30,12,.32) 0, rgba(12,8,25,.22) 48%, rgba(3,3,10,.4) 100%); }
+.bmi-finale .bmi-medal-halo { opacity: 0.85; }
 .bmi-aurora { position: absolute; width: 58vmax; height: 22vmax; border-radius: 50%; opacity: .28; will-change: transform; }
 .bmi-aurora-one { top: -12vmax; left: -14vmax; background: radial-gradient(ellipse, rgba(24,121,205,.9), transparent 68%); animation: bmiAuroraOne 16s ease-in-out infinite alternate; }
 .bmi-aurora-two { right: -16vmax; bottom: 8vmax; background: radial-gradient(ellipse, rgba(184,107,11,.75), transparent 68%); animation: bmiAuroraTwo 18s ease-in-out infinite alternate; }
@@ -235,38 +234,6 @@
   transform: scale(0.92);
 }
 
-/* Minimalist Skip Button in HUD */
-.bmi-skip-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 38px;
-  padding: 0 16px;
-  border-radius: 9999px;
-  background: rgba(14, 8, 28, 0.78);
-  border: 1px solid rgba(255, 215, 0, 0.38);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
-  color: rgba(255, 235, 170, 0.85);
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.bmi-skip-btn:hover {
-  background: rgba(28, 16, 52, 0.9);
-  border-color: rgba(255, 215, 0, 0.85);
-  color: #FFFFFF;
-  transform: scale(1.04);
-}
-
-.bmi-skip-btn:active {
-  transform: scale(0.96);
-}
-
 /* Pulsing golden aura when muted to invite unmuting */
 .bmi-speaker-unmute-pulse {
   animation: bmiSpeakerPulse 2s ease-in-out infinite;
@@ -358,25 +325,6 @@
 
 .bmi-tap-start-btn:active {
   transform: scale(0.96);
-}
-
-.bmi-silent-link {
-  background: none;
-  border: none;
-  color: rgba(255, 235, 160, 0.65);
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  padding: 4px 8px;
-  transition: color 0.2s ease;
-}
-
-.bmi-silent-link:hover {
-  color: rgba(255, 255, 255, 0.95);
-  text-decoration: underline;
 }
 
 /* Final Screen Dashboard Action Button */
