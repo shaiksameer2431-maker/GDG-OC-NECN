@@ -158,8 +158,8 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 border-b border-slate-200/80 pb-3 sm:pb-5">
         <div>
           <div className="flex items-center gap-2 flex-wrap mb-1.5 sm:mb-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
-              <Trophy className="w-3.5 h-3.5 text-blue-600" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-[#FDD35B]/25 via-[#FED45C]/20 to-[#FDD35B]/25 text-amber-950 border border-amber-300/60 shadow-2xs">
+              <Trophy className="w-3.5 h-3.5 text-amber-700" />
               <span>OFFICIAL LEADERBOARD 2026</span>
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 shadow-2xs">
@@ -183,7 +183,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             className="neo-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold text-slate-700 flex items-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
             title="Ranking & Points Methodology"
           >
-            <Info className="w-3.5 h-3.5 text-blue-600" />
+            <Info className="w-3.5 h-3.5 text-amber-700" />
             <span className="whitespace-nowrap">Scoring Rules</span>
           </button>
         </div>
@@ -256,7 +256,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                 <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
                   Skill Badges
                 </span>
-                <p className="text-xl font-black text-[#1A73E8] font-mono">
+                <p className="text-xl font-black text-amber-900 font-mono">
                   {eyeStudent.skillBadgeCount} <span className="text-xs font-normal text-slate-500">/ 10</span>
                 </p>
               </div>
@@ -281,7 +281,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                     href={eyeStudent.googleSkillsProfileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-blue-600 font-bold hover:underline"
+                    className="inline-flex items-center gap-1 text-amber-800 font-bold hover:text-amber-600 hover:underline"
                   >
                     <span>View Profile</span>
                     <ExternalLink className="w-3 h-3" />
@@ -355,7 +355,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-[#FDD35B]/20 border border-[#FDD35B]/60 text-amber-800 flex items-center justify-center">
                   <Info className="w-4 h-4" />
                 </div>
                 <div>
@@ -385,7 +385,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                   <li><strong className="text-emerald-700">Milestone 3 (10 Badges):</strong> +300 points · <em>Earn an exclusive Developer Kit with a T-Shirt</em></li>
                   <li><strong className="text-amber-700">Milestone 2 (5 Badges):</strong> +200 points · <em>Earn an official branded Water Bottle</em></li>
                   <li><strong className="text-cyan-700">Milestone 1 (2 Badges):</strong> +100 points</li>
-                  <li><strong className="text-blue-700">Industry-Recognized Credentials:</strong> +50 points per completed Skill Badge for resume &amp; LinkedIn</li>
+                  <li><strong className="text-amber-800">Industry-Recognized Credentials:</strong> +50 points per completed Skill Badge for resume &amp; LinkedIn</li>
                   <li><strong className="text-emerald-700">Google Skills Profile All Good:</strong> +20 points</li>
                   <li><strong className="text-emerald-700">Google Developer Profile All Good:</strong> +20 points</li>
                 </ul>
@@ -393,7 +393,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
 
               <div className="p-4 rounded-2xl bg-white shadow-inner border border-slate-200/80 space-y-2">
                 <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-blue-600" />
+                  <ShieldCheck className="w-4 h-4 text-amber-700" />
                   <span>Deterministic Tie-Breaking Hierarchy</span>
                 </h4>
                 <ol className="list-decimal list-inside space-y-1.5 pl-1 text-slate-600">
@@ -427,7 +427,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search champion by name, ID (e.g. 'Sameer', 'Shaik', 'necn-102')..."
-            className="w-full neo-inset pl-10 pr-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full neo-inset pl-10 pr-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FDD35B]"
           />
         </div>
 
@@ -438,13 +438,13 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">
               Redemption Status
             </span>
-            <div className="flex p-1 rounded-xl bg-slate-200/60 border border-slate-300/40">
+            <div className="flex p-1 rounded-xl bg-amber-100/40 border border-amber-200/50">
               <button
                 onClick={() => setRedemptionFilter('all')}
                 className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
                   redemptionFilter === 'all'
-                    ? 'bg-white text-blue-600 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-gradient-to-r from-[#FDD35B] to-[#FED45C] text-amber-950 font-black shadow-xs border border-[#FFE88D]'
+                    : 'text-slate-600 hover:text-amber-950'
                 }`}
               >
                 All ({stats.totalRegistered || students.length})
@@ -453,7 +453,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                 onClick={() => setRedemptionFilter('redeemed')}
                 className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
                   redemptionFilter === 'redeemed'
-                    ? 'bg-white text-emerald-600 shadow-xs'
+                    ? 'bg-gradient-to-r from-emerald-400 to-emerald-500 text-white font-black shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -463,7 +463,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                 onClick={() => setRedemptionFilter('not-redeemed')}
                 className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
                   redemptionFilter === 'not-redeemed'
-                    ? 'bg-white text-amber-600 shadow-xs'
+                    ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-white font-black shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -552,18 +552,18 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
           ========================================================================= */}
       <div className="md:hidden rounded-2xl bg-[#FAF6EC] shadow-[8px_8px_20px_#E8DEC7,-8px_-8px_20px_#FFFDF7] border border-amber-300/40 overflow-hidden">
         {/* Mobile Header Bar */}
-        <div className="px-3.5 py-2.5 bg-[#E9F0F8] border-b border-slate-200/80 flex items-center justify-between text-[11px] text-slate-700 font-bold">
+        <div className="px-3.5 py-2.5 bg-gradient-to-r from-[#FFFDF7] via-[#FAF5E8] to-[#FFFDF7] border-b border-amber-300/50 flex items-center justify-between text-[11px] text-amber-950 font-bold">
           <span className="flex items-center gap-1.5">
-            <Trophy className="w-3.5 h-3.5 text-blue-600" />
+            <Trophy className="w-3.5 h-3.5 text-amber-700" />
             <span>Leaderboard Rankings</span>
           </span>
-          <span className="text-[10px] text-slate-500 font-medium">
-            Tap <Eye className="w-3 h-3 inline text-blue-600 mx-0.5" /> for full card
+          <span className="text-[10px] text-amber-900/70 font-medium">
+            Tap <Eye className="w-3 h-3 inline text-amber-700 mx-0.5" /> for full card
           </span>
         </div>
 
         {/* Mobile Smooth Flowing Table */}
-        <div className="divide-y divide-slate-200/70">
+        <div className="divide-y divide-amber-200/50">
           {paginatedStudents.length === 0 ? (
             <div className="py-12 text-center text-slate-500 px-4">
               <p className="text-sm font-semibold text-slate-700">No students match filter criteria.</p>
@@ -574,7 +574,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                   setMilestoneFilter('all');
                   setBadgeFilter('all');
                 }}
-                className="mt-3 px-4 py-1.5 rounded-xl neo-btn text-xs font-bold text-blue-600 cursor-pointer"
+                className="mt-3 px-4 py-1.5 rounded-xl neo-btn text-xs font-bold text-amber-800 cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -585,7 +585,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                   key={student.id}
                   onClick={() => handleRowClick(student)}
                   style={{ contentVisibility: 'auto', containIntrinsicSize: '0 54px' }}
-                  className="px-3 py-2.5 flex items-center gap-2.5 transition-colors active:bg-blue-50/40 bg-white/40 hover:bg-white/70 cursor-pointer"
+                  className="px-3 py-2.5 flex items-center gap-2.5 transition-colors active:bg-[#FDD35B]/20 bg-white/40 hover:bg-white/70 cursor-pointer"
                 >
                   {/* Avatar */}
                   <div className="relative shrink-0">
@@ -602,7 +602,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                         className={`font-bold text-xs truncate transition-colors ${
                           student.skillBadgeCount >= 5
                             ? 'text-amber-800 font-extrabold hover:text-amber-600'
-                            : 'text-slate-800 hover:text-blue-600'
+                            : 'text-slate-800 hover:text-amber-700'
                         }`}
                         title={student.fullName}
                       >
@@ -613,7 +613,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                       <span className="text-[10px] font-mono text-slate-400 truncate">
                         {student.id}
                       </span>
-                      <span className="text-[9px] font-bold text-blue-600 bg-blue-50 px-1 py-0.2 rounded">
+                      <span className="text-[9px] font-bold text-amber-900 bg-[#FDD35B]/25 border border-[#FDD35B]/40 px-1.5 py-0.5 rounded-md">
                         {student.skillBadgeCount} badges
                       </span>
                     </div>
@@ -627,7 +627,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                         e.stopPropagation();
                         setEyeStudent(student);
                       }}
-                      className="w-8 h-8 rounded-xl bg-[#F0F4F9] hover:bg-blue-50 text-blue-600 shadow-[3px_3px_6px_#d1d9e6,-3px_-3px_6px_#ffffff] active:shadow-[inset_2px_2px_4px_#d1d9e6,inset_-2px_-2px_4px_#ffffff] flex items-center justify-center transition-all active:scale-90 border border-white/90 cursor-pointer"
+                      className="w-8 h-8 rounded-xl bg-[#FAF6EC] hover:bg-[#FDD35B]/30 text-amber-800 shadow-[3px_3px_7px_#E8DEC7,-3px_-3px_7px_#FFFDF7] active:shadow-[inset_2px_2px_4px_#E8DEC7,inset_-2px_-2px_4px_#FFFDF7] flex items-center justify-center transition-all active:scale-90 border border-amber-300/50 cursor-pointer"
                       title="View Student Quick Card"
                       aria-label={`View details for ${student.fullName}`}
                     >
@@ -664,7 +664,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse min-w-[580px]">
             <thead>
-              <tr className="bg-[#E9F0F8] border-b border-slate-200/80 text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-600 font-bold">
+              <tr className="bg-gradient-to-r from-[#FFFDF7] via-[#FAF5E8] to-[#FFFDF7] border-b border-amber-300/50 text-[10px] sm:text-[11px] uppercase tracking-wider text-amber-950 font-bold">
                 <th className="py-3 sm:py-4 px-3 sm:px-4 whitespace-nowrap">Student</th>
                 <th className="py-3 sm:py-4 px-3 sm:px-4 w-28 sm:w-32 whitespace-nowrap">Skill Badges</th>
                 <th className="py-3 sm:py-4 px-3 sm:px-4 w-32 sm:w-36 whitespace-nowrap">Milestone</th>
@@ -672,7 +672,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                 <th className="py-3 sm:py-4 px-3 sm:px-4 w-24 sm:w-28 text-right whitespace-nowrap">Points</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200/60 font-medium">
+            <tbody className="divide-y divide-amber-200/50 font-medium">
               {paginatedStudents.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-12 text-center text-slate-500">
@@ -684,7 +684,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                         setMilestoneFilter('all');
                         setBadgeFilter('all');
                       }}
-                      className="mt-3 px-4 py-1.5 rounded-xl neo-btn text-xs font-bold text-blue-600 cursor-pointer"
+                      className="mt-3 px-4 py-1.5 rounded-xl neo-btn text-xs font-bold text-amber-800 cursor-pointer"
                     >
                       Reset All Filters
                     </button>
@@ -712,7 +712,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                               <span className={`font-bold transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block ${
                                 student.skillBadgeCount >= 5 
                                    ? 'text-amber-800 font-extrabold group-hover:text-amber-600' 
-                                  : 'text-slate-800 group-hover:text-blue-600'
+                                  : 'text-slate-800 group-hover:text-amber-700'
                               }`}>
                                 {student.fullName}
                               </span>
@@ -727,7 +727,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
-                                className="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:text-blue-700 font-medium whitespace-nowrap"
+                                className="inline-flex items-center gap-1 text-[11px] text-amber-800 hover:text-amber-600 font-medium whitespace-nowrap"
                               >
                                 <span>Google Skills Profile</span>
                                 <ExternalLink className="w-2.5 h-2.5" />
@@ -739,7 +739,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
 
                       {/* Skill Badges Column */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 font-mono font-bold text-xs">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-xl bg-[#FDD35B]/20 border border-[#FDD35B]/60 text-amber-950 font-mono font-bold text-xs shadow-2xs">
                           {student.skillBadgeCount} / 10
                         </span>
                       </td>

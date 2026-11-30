@@ -49,8 +49,8 @@ export const BadgeReportPage: React.FC<BadgeReportPageProps> = ({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-4 sm:pb-5">
         <div className="space-y-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
-              <BarChart3 className="w-3.5 h-3.5 text-blue-600" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-[#FDD35B]/25 via-[#FED45C]/20 to-[#FDD35B]/25 text-amber-950 border border-amber-300/60 shadow-2xs">
+              <BarChart3 className="w-3.5 h-3.5 text-amber-700" />
               <span>STANDALONE FEATURE • COHORT INTELLIGENCE</span>
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 shadow-2xs">
@@ -69,7 +69,7 @@ export const BadgeReportPage: React.FC<BadgeReportPageProps> = ({
         {onNavigateToLeaderboard && (
           <button
             onClick={onNavigateToLeaderboard}
-            className="neo-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 flex items-center gap-2 self-start md:self-end shadow-xs transition-all active:scale-95 cursor-pointer"
+            className="neo-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-amber-700 flex items-center gap-2 self-start md:self-end shadow-xs transition-all active:scale-95 cursor-pointer"
           >
             <Trophy className="w-3.5 h-3.5 text-amber-500" />
             <span>View Full Leaderboard</span>
@@ -113,7 +113,7 @@ export const BadgeReportPage: React.FC<BadgeReportPageProps> = ({
         >
           <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#FDD35B]/20 border border-[#FDD35B]/50 text-amber-800 flex items-center justify-center font-bold text-sm">
                 <Filter className="w-4 h-4" />
               </div>
               <div>
@@ -150,12 +150,12 @@ export const BadgeReportPage: React.FC<BadgeReportPageProps> = ({
                 <div
                   key={s.id}
                   onClick={() => onSelectStudent(s.id)}
-                  className="p-3.5 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/70 hover:border-blue-300 shadow-2xs hover:shadow-sm transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer group"
+                  className="p-3.5 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/70 hover:border-amber-400 shadow-2xs hover:shadow-sm transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <Avatar name={s.fullName} rank={s.rank} size="sm" />
                     <div className="min-w-0">
-                      <h4 className="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors truncate">
+                      <h4 className="text-xs font-bold text-slate-900 group-hover:text-amber-700 transition-colors truncate">
                         {s.fullName}
                       </h4>
                       <span className="text-[10px] text-slate-400 font-mono block">
@@ -165,7 +165,7 @@ export const BadgeReportPage: React.FC<BadgeReportPageProps> = ({
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="text-xs font-bold text-blue-700 font-mono block">
+                    <span className="text-xs font-black text-amber-900 font-mono block">
                       {s.skillBadgeCount}/10
                     </span>
                     <span className="text-[9px] text-slate-400 uppercase font-semibold">

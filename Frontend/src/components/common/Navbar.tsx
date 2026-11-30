@@ -62,8 +62,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
         <nav
           className={`pointer-events-auto flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 lg:px-6 py-2 sm:py-2.5 rounded-full border transition-all duration-300 max-w-6xl w-full overflow-hidden ${
             isScrolled
-              ? 'bg-white/95 backdrop-blur-2xl border-slate-200/90 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)]'
-              : 'bg-[#F0F4F9]/90 backdrop-blur-xl border-white/80 shadow-[6px_6px_16px_#D0DCED,-6px_-6px_16px_#FFFFFF]'
+              ? 'bg-[#FFFDF7]/95 backdrop-blur-2xl border-amber-300/60 shadow-[0_4px_24px_-2px_rgba(253,211,91,0.25)]'
+              : 'bg-[#FAF6EC]/95 backdrop-blur-xl border-amber-300/50 shadow-[6px_6px_18px_#E8DEC7,-6px_-6px_18px_#FFFDF7]'
           }`}
         >
           {/* Brand / Logo */}
@@ -87,12 +87,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
                 <span 
-                  className="text-xs sm:text-xs lg:text-sm font-black tracking-tight luxury-gold whitespace-nowrap select-none drop-shadow-[0_1px_1px_rgba(184,146,45,0.25)] transition-all"
-                  style={{ color: '#B8922D' }}
+                  className="text-xs sm:text-xs lg:text-sm font-black tracking-tight luxury-gold whitespace-nowrap select-none drop-shadow-[0_1px_1px_rgba(200,155,29,0.3)] transition-all"
                 >
                   <span className="hidden min-[380px]:inline">NECN </span>CLOUD CHAMPIONS
                 </span>
-                <span className="hidden md:inline-block px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-50 text-amber-800 border border-amber-300 font-mono">
+                <span className="hidden md:inline-block px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#FDD35B]/20 text-amber-900 border border-[#FDD35B]/60 font-mono">
                   2026
                 </span>
               </div>
@@ -114,11 +113,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
                   onClick={() => handleNavClick(link.id)}
                   className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] xl:text-xs font-bold transition-all duration-200 select-none shrink-0 ${
                     isActive
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/80 active:scale-95'
+                      ? 'bg-gradient-to-r from-[#FDD35B] via-[#FED45C] to-[#E5B833] text-amber-950 font-black shadow-[0_2px_12px_rgba(253,211,91,0.5)] border border-[#FFE88D]'
+                      : 'text-slate-700 hover:text-amber-950 hover:bg-[#FDD35B]/20 active:scale-95'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-slate-500'}`} />
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-amber-950 stroke-[2.5]' : 'text-slate-500'}`} />
                   <span className="whitespace-nowrap">
                     <span className="inline xl:hidden">{link.shortLabel}</span>
                     <span className="hidden xl:inline">{link.label}</span>
@@ -172,11 +171,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
           role="dialog"
           aria-modal="true"
           aria-label="Navigation Menu"
-          className="fixed inset-x-3 sm:inset-x-4 top-16 sm:top-20 max-w-md mx-auto z-50 p-4 sm:p-5 rounded-3xl bg-[#F0F4F9] shadow-[16px_16px_36px_#CAD7E8,-16px_-16px_36px_#FFFFFF] border border-white/95 flex flex-col gap-1.5 animate-in slide-in-from-top-4 duration-300 md:hidden"
+          className="fixed inset-x-3 sm:inset-x-4 top-16 sm:top-20 max-w-md mx-auto z-50 p-4 sm:p-5 rounded-3xl bg-[#FAF6EC] shadow-[16px_16px_36px_#E8DEC7,-16px_-16px_36px_#FFFDF7] border border-amber-300/40 flex flex-col gap-1.5 animate-in slide-in-from-top-4 duration-300 md:hidden"
         >
-          <div className="flex items-center justify-between px-2 py-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200/60 pb-2 mb-1">
+          <div className="flex items-center justify-between px-2 py-1 text-[11px] font-bold text-amber-900 uppercase tracking-wider border-b border-amber-200/60 pb-2 mb-1">
             <span>Navigation Menu</span>
-            <span className="text-[10px] font-mono text-blue-600">GDG OC NECN 2026</span>
+            <span className="text-[10px] font-mono text-amber-700">GDG OC NECN 2026</span>
           </div>
 
           {navLinks.map(link => {
@@ -189,17 +188,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
                 onClick={() => handleNavClick(link.id)}
                 className={`flex items-center justify-between px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all select-none ${
                   isActive
-                    ? 'neo-pressed text-blue-700'
-                    : 'neo-btn text-slate-700 hover:text-slate-900 active:scale-98'
+                    ? 'neo-pressed text-amber-950 font-black'
+                    : 'neo-btn text-slate-700 hover:text-amber-950 active:scale-98'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`p-1.5 rounded-xl ${isActive ? 'bg-blue-600 text-white' : 'bg-slate-200/70 text-slate-600'}`}>
+                  <div className={`p-1.5 rounded-xl ${isActive ? 'bg-gradient-to-r from-[#FDD35B] to-[#E5B833] text-amber-950 shadow-xs' : 'bg-amber-100/60 text-slate-600'}`}>
                     <Icon className="w-4 h-4" />
                   </div>
                   <span>{link.label}</span>
                 </div>
-                {isActive && <span className="w-2 h-2 rounded-full bg-blue-600" />}
+                {isActive && <span className="w-2 h-2 rounded-full bg-[#FDD35B] shadow-[0_0_8px_#FDD35B]" />}
               </button>
             );
           })}

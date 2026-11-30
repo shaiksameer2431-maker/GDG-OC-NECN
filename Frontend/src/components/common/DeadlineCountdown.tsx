@@ -188,7 +188,7 @@ export const DeadlineCountdown: React.FC<DeadlineCountdownProps> = ({
           {onExploreClick ? (
             <button
               onClick={onExploreClick}
-              className="text-[#1D4ED8] hover:text-[#4285F4] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+              className="text-amber-800 hover:text-amber-600 font-bold flex items-center gap-1 cursor-pointer transition-colors"
             >
               <span>View Standings</span>
               <span>→</span>
@@ -196,7 +196,7 @@ export const DeadlineCountdown: React.FC<DeadlineCountdownProps> = ({
           ) : (
             <a
               href="#leaderboard"
-              className="text-[#1D4ED8] hover:text-[#4285F4] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+              className="text-amber-800 hover:text-amber-600 font-bold flex items-center gap-1 cursor-pointer transition-colors"
             >
               <span>View Standings</span>
               <span>→</span>

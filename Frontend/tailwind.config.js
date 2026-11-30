@@ -7,12 +7,26 @@ export default {
   theme: {
     extend: {
       colors: {
+        gold: {
+          light: '#FFEAA0',
+          DEFAULT: '#FDD35B',
+          50: '#FFFDF5',
+          100: '#FFF9DC',
+          200: '#FEF3BA',
+          300: '#FDE88D',
+          400: '#FED45C',
+          500: '#FDD35B',
+          600: '#E5B833',
+          700: '#C89B1D',
+          800: '#8C680B',
+          900: '#614500',
+        },
         apple: {
           blue: '#0071E3',
           sky: '#0284C7',
           cyan: '#0891B2',
-          gold: '#D97706',
-          amber: '#D97706',
+          gold: '#FDD35B',
+          amber: '#FDD35B',
           emerald: '#059669',
           rose: '#E11D48',
           slate: '#475569',

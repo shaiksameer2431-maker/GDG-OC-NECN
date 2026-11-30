@@ -429,7 +429,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
             </div>
 
             {/* Script Text */}
-            <div className="luxury-script text-2xl sm:text-3xl text-[#B8922D] font-bold">
+            <div className="luxury-script text-2xl sm:text-3xl text-[#C89B1D] font-bold">
               Same Labs. Bigger Opportunities!
             </div>
 
@@ -464,7 +464,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
             <div className="flex gap-3 flex-wrap pt-4">
               <a
                 href="#leaderboard"
-                className="px-6 py-3.5 rounded-2xl bg-gradient-to-br from-[#B8922D] via-[#E6C36A] to-[#B8922D] text-[#1a1405] font-black text-xs sm:text-sm tracking-wide shadow-[0_12px_32px_rgba(184,146,45,0.4)] hover:-translate-y-1 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+                className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FDD35B] via-[#FED45C] to-[#E5B833] text-amber-950 font-black text-xs sm:text-sm tracking-wide shadow-[0_12px_32px_rgba(253,211,91,0.5)] border border-[#FFE88D] hover:-translate-y-1 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
               >
                 <span>🏆</span>
                 <span>Explore Leaderboard</span>
@@ -567,7 +567,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
               <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-black bg-slate-100 text-slate-800 mb-1 border border-slate-300/60">
                 RANK #2
               </span>
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2">
+              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-2">
                 {champion2 ? champion2.fullName : 'Champion #2'}
               </h3>
               <div className="mt-2 text-xs font-mono font-bold text-slate-700 bg-slate-100/80 py-1 px-2.5 rounded-lg border border-slate-200">
@@ -609,7 +609,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
                 <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-black bg-amber-500/20 text-amber-900 mb-1 border border-amber-400/60">
                   RANK #1 · CHAMPION
                 </span>
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
+                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-1">
                   {champion1 ? champion1.fullName : 'Champion #1'}
                 </h3>
                 <div className="mt-1.5 text-xs font-mono font-bold text-amber-900 bg-amber-500/15 py-1 px-2 rounded-lg border border-amber-300/50">
@@ -637,7 +637,7 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
                 <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-mono font-black bg-amber-700/15 text-amber-900 mb-1 border border-amber-700/30">
                   RANK #3
                 </span>
-                <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
+                <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-1">
                   {champion3 ? champion3.fullName : 'Champion #3'}
                 </h3>
                 <div className="mt-1 text-[11px] font-mono font-bold text-slate-700 bg-slate-100/80 py-0.5 px-2 rounded-lg border border-slate-200">

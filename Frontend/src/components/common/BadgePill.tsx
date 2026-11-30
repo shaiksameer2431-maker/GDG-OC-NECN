@@ -15,9 +15,9 @@ export const MilestonePill: React.FC<MilestonePillProps> = ({ milestone, size = 
     case 'Milestone 3':
       return (
         <span
-          className={`inline-flex items-center gap-1.5 font-bold rounded-full bg-amber-50 text-amber-800 border border-amber-300 shadow-sm ${sizeClass}`}
+          className={`inline-flex items-center gap-1.5 font-black rounded-full bg-[#FDD35B]/25 text-amber-950 border border-[#FDD35B]/60 shadow-2xs ${sizeClass}`}
         >
-          <Award className={isSm ? 'w-3 h-3 text-amber-600' : 'w-4 h-4 text-amber-600'} />
+          <Award className={isSm ? 'w-3 h-3 text-amber-700' : 'w-4 h-4 text-amber-700'} />
           Milestone 3
         </span>
       );

@@ -150,7 +150,7 @@ export function App() {
   const isLuxury3DTab = currentTab === 'luxury-3d' || currentTab === '3d';
 
   return (
-    <div className="relative min-h-screen bg-[#F4F8FD] text-slate-900 flex flex-col antialiased font-sans selection:bg-blue-500/20 selection:text-blue-700">
+    <div className="relative min-h-screen bg-[#FAF6EC] text-slate-900 flex flex-col antialiased font-sans selection:bg-[#FDD35B]/30 selection:text-amber-900">
       
       {/* FULL-SCREEN ANIMATED BRONZE MILESTONE ACHIEVEMENT INTRO (7-second dedicated celebratory intro) */}
       {showBronzeIntro && (

@@ -35,8 +35,8 @@ export const AboutPage: React.FC = () => {
     <div className="space-y-10 pt-20 sm:pt-24">
       {/* HEADER */}
       <div className="border-b border-slate-200/80 pb-5 space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
-          <Info className="w-3.5 h-3.5 text-blue-600" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-[#FDD35B]/25 via-[#FED45C]/20 to-[#FDD35B]/25 text-amber-950 border border-amber-300/60 shadow-2xs">
+          <Info className="w-3.5 h-3.5 text-amber-800" />
           <span>COMMUNITY & PROGRAM DIRECTORY</span>
         </div>
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -49,7 +49,7 @@ export const AboutPage: React.FC = () => {
 
       {/* INSTITUTION & CHAPTER SHOWCASE */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-6 sm:p-7 rounded-3xl bg-[#F0F4F9] shadow-[8px_8px_20px_#D0DCED,-8px_-8px_20px_#FFFFFF] border border-white/90 md:col-span-2 space-y-4">
+        <div className="p-6 sm:p-7 rounded-3xl bg-[#FAF6EC] shadow-[8px_8px_20px_#E8DEC7,-8px_-8px_20px_#FFFDF7] border border-amber-300/40 md:col-span-2 space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-white shadow-xs border border-slate-200/80 p-2 flex items-center justify-center shrink-0">
               <img
@@ -97,7 +97,7 @@ export const AboutPage: React.FC = () => {
         </div>
 
         {/* Pillars Card */}
-        <div className="p-6 rounded-3xl bg-[#F0F4F9] shadow-[8px_8px_20px_#D0DCED,-8px_-8px_20px_#FFFFFF] border border-white/90 space-y-4">
+        <div className="p-6 rounded-3xl bg-[#FAF6EC] shadow-[8px_8px_20px_#E8DEC7,-8px_-8px_20px_#FFFDF7] border border-amber-300/40 space-y-4">
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-500" />
             <span>Core Program Pillars</span>
@@ -105,7 +105,7 @@ export const AboutPage: React.FC = () => {
 
           <ul className="space-y-3 text-xs text-slate-600">
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
               <span><strong className="text-slate-800">Hands-on Practice:</strong> Real cloud environments on Google Cloud Console.</span>
             </li>
             <li className="flex items-start gap-2">
@@ -130,9 +130,9 @@ export const AboutPage: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {faqs.map((faq, idx) => (
-            <div key={idx} className="p-5 rounded-2xl bg-[#F0F4F9] shadow-[6px_6px_16px_#D0DCED,-6px_-6px_16px_#FFFFFF] border border-white/85 space-y-2">
+            <div key={idx} className="p-5 rounded-2xl bg-[#FAF6EC] shadow-[6px_6px_16px_#E8DEC7,-6px_-6px_16px_#FFFDF7] border border-amber-300/30 space-y-2">
               <h4 className="text-sm font-bold text-slate-900 flex items-start gap-2">
-                <span className="text-blue-600 font-mono font-black">Q.</span>
+                <span className="text-amber-800 font-mono font-black">Q.</span>
                 <span>{faq.q}</span>
               </h4>
               <p className="text-xs text-slate-600 leading-relaxed pl-5">

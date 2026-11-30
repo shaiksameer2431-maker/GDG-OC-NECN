@@ -149,8 +149,8 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/70 pb-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200">
-              <BarChart3 className="w-3.5 h-3.5 text-blue-600" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-[#FDD35B]/25 via-[#FED45C]/20 to-[#FDD35B]/25 text-amber-950 border border-amber-300/60 shadow-2xs">
+              <BarChart3 className="w-3.5 h-3.5 text-amber-800" />
               <span>LIVE COHORT ANALYTICS</span>
             </span>
 
@@ -242,11 +242,11 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
               Active Earners
             </span>
-            <div className="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200/60">
+            <div className="w-7 h-7 rounded-xl bg-[#FDD35B]/20 text-amber-800 flex items-center justify-center border border-[#FDD35B]/50">
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-blue-700 font-mono">
+          <div className="text-xl sm:text-2xl font-black text-amber-900 font-mono">
             {analytics.activeLearners}{' '}
             <span className="text-xs font-semibold text-slate-500">
               / {analytics.totalStudents}
@@ -342,7 +342,7 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
 
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-sm font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors">
+                            <span className="text-sm font-extrabold text-slate-900 group-hover:text-amber-700 transition-colors">
                               {badgeCount} {badgeCount === 1 ? 'Skill Badge' : 'Skill Badges'}
                             </span>
                             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${meta.bg}`}>
@@ -429,11 +429,11 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-2.5 min-w-0">
-                        <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-700 font-black text-xs font-mono flex items-center justify-center shrink-0 border border-blue-200/70 mt-0.5">
+                        <span className="w-7 h-7 rounded-lg bg-[#FDD35B]/20 text-amber-900 font-black text-xs font-mono flex items-center justify-center shrink-0 border border-[#FDD35B]/60 mt-0.5">
                           {course.courseNumber}
                         </span>
                         <div className="min-w-0">
-                          <h4 className="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                          <h4 className="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-2 leading-snug">
                             {course.badgeName}
                           </h4>
                           <span className="text-[10px] font-semibold text-slate-400 block mt-0.5">
@@ -443,7 +443,7 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
                       </div>
 
                       <div className="text-right shrink-0">
-                        <span className="text-base sm:text-lg font-black text-blue-700 font-mono block">
+                        <span className="text-base sm:text-lg font-black text-amber-900 font-mono block">
                           {course.completers}
                         </span>
                         <span className="text-[10px] text-slate-400 font-semibold block uppercase">
@@ -456,7 +456,7 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
                     <div className="space-y-1 pt-1 border-t border-slate-100">
                       <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden shadow-inner">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-500"
+                          className="h-full rounded-full bg-gradient-to-r from-[#FDD35B] to-[#C89B1D] transition-all duration-500"
                           style={{ width: `${Math.min(Math.max((course.completers / analytics.activeLearners) * 100, 2), 100)}%` }}
                         />
                       </div>
@@ -468,7 +468,7 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 text-blue-600 hover:underline font-sans font-bold"
+                            className="inline-flex items-center gap-1 text-amber-800 hover:text-amber-600 hover:underline font-sans font-bold"
                           >
                             <span>Official Lab</span>
                             <ExternalLink className="w-2.5 h-2.5" />

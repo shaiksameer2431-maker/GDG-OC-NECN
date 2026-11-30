@@ -132,24 +132,24 @@ export const HeroBannerDesign: React.FC<HeroBannerDesignProps> = ({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 w-full md:w-auto justify-center md:justify-end">
           <button
             onClick={onExploreLeaderboard}
-            className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1A73E8] hover:bg-[#1557B0] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm w-full sm:w-auto"
+            className="px-4 sm:px-5 py-2.5 rounded-xl neo-btn-primary text-amber-950 font-black text-xs flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm w-full sm:w-auto cursor-pointer"
           >
-            <Trophy className="w-4 h-4 text-amber-300 shrink-0" />
+            <Trophy className="w-4 h-4 text-amber-900 shrink-0" />
             <span>Explore Cohort Leaderboard</span>
             <ArrowRight className="w-3.5 h-3.5 ml-0.5 shrink-0" />
           </button>
 
           <button
             onClick={onExploreJourney}
-            className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 w-full sm:w-auto"
+            className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 w-full sm:w-auto cursor-pointer"
           >
-            <Compass className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+            <Compass className="w-3.5 h-3.5 text-amber-800 shrink-0" />
             <span>10-Course Curriculum</span>
           </button>
 
           <button
             onClick={handleCelebrateSwags}
-            className="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 w-full sm:w-auto border border-amber-200/60"
+            className="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 w-full sm:w-auto border border-amber-200/60 cursor-pointer"
             title="View Swags & Rewards"
           >
             <Gift className="w-4 h-4 text-amber-600 shrink-0" />
@@ -245,9 +245,9 @@ export const HeroBannerDesign: React.FC<HeroBannerDesignProps> = ({
                   setShowSwagModal(false);
                   onExploreJourney();
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-[#1A73E8] text-white font-bold text-xs flex items-center justify-center gap-2"
+                className="flex-1 py-2.5 rounded-xl neo-btn-primary text-amber-950 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Compass className="w-4 h-4" />
+                <Compass className="w-4 h-4 text-amber-900" />
                 <span>Start Learning Path</span>
               </button>
               <button

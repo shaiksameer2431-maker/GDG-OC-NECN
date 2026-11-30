@@ -206,14 +206,14 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
       <div className="flex items-center justify-between">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-amber-700 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Leaderboard</span>
         </button>
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-          <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FDD35B]/20 text-amber-950 border border-[#FDD35B]/60 shadow-2xs">
+          <Sparkles className="w-3.5 h-3.5 text-amber-700" />
           <span>Google Cloud Learner Profile</span>
         </span>
       </div>
@@ -229,7 +229,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-amber-700 tracking-tight">
                   {student.fullName}
                 </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200 shadow-xs">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FDD35B]/25 text-amber-950 border border-[#FDD35B]/60 shadow-2xs">
                   Rank #{student.rank}
                 </span>
                 <span className="text-xs font-mono text-slate-400">
@@ -252,7 +252,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                     href={student.googleSkillsProfileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-semibold"
+                    className="inline-flex items-center gap-1.5 text-amber-800 hover:text-amber-600 font-semibold"
                   >
                     <span>Google Cloud Skills Profile</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -282,7 +282,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
               <div className="text-3xl font-black font-mono text-slate-900">
                 {student.points}
               </div>
-              <span className="text-[11px] text-blue-700 font-semibold">
+              <span className="text-[11px] text-amber-900 font-bold">
                 {student.skillBadgeCount} Badges • {student.milestone}
               </span>
             </div>
@@ -605,7 +605,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                   href={activeLab.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold hover:bg-blue-100 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FDD35B]/20 text-amber-950 border border-[#FDD35B]/60 text-xs font-bold hover:bg-[#FDD35B]/30 transition-colors cursor-pointer"
                 >
                   <span>Open Lab</span>
                   <ExternalLink className="w-3 h-3" />
@@ -620,7 +620,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
               <span>Estimated duration: <strong>{activeLab.estimatedHours}</strong></span>
             </span>
             <span className="flex items-center gap-1.5 font-mono text-[11px]">
-              <Layers className="w-3.5 h-3.5 text-blue-500" />
+              <Layers className="w-3.5 h-3.5 text-amber-600" />
               <span>Official Google Cloud Skills Boost Track</span>
             </span>
           </div>

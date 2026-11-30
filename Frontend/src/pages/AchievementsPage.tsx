@@ -81,7 +81,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
       milestone: 'Skill Badges',
       badgeCount: '1+ Badges',
       rewardHeadline: 'Earn digital Google Cloud skill badges for resume & LinkedIn.',
-      accentBg: 'bg-blue-500/10 text-blue-800 border-blue-300',
+      accentBg: 'bg-[#FDD35B]/20 text-amber-950 border-[#FDD35B]/60',
       icon: Award,
       perks: [
         'Earn digital Google Cloud skill badges to display directly on your resume and LinkedIn profile',
@@ -97,8 +97,8 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
     <div className="space-y-12 pt-20 sm:pt-24">
       {/* HEADER */}
       <div className="border-b border-slate-200/80 pb-5 space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300">
-          <Award className="w-3.5 h-3.5 text-amber-600" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-[#FDD35B]/25 via-[#FED45C]/20 to-[#FDD35B]/25 text-amber-950 border border-amber-300/60 shadow-2xs">
+          <Award className="w-3.5 h-3.5 text-amber-700" />
           <span>RECOGNITION & REWARDS</span>
         </div>
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -236,7 +236,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
                 <div className="flex items-center gap-3 min-w-0">
                   <Avatar name={champ.fullName} rank={champ.rank} size="md" />
                   <div className="min-w-0">
-                    <h3 className="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors truncate">
+                    <h3 className="text-xs font-bold text-slate-900 group-hover:text-amber-700 transition-colors truncate">
                       {champ.fullName}
                     </h3>
                     <span className="text-[10px] font-mono text-slate-500 block truncate">
@@ -265,7 +265,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
 
               <div className="pt-1 flex items-center justify-between">
                 <MilestonePill milestone={champ.milestone} size="sm" />
-                <span className="text-[10px] font-semibold text-blue-600 group-hover:underline">
+                <span className="text-[10px] font-semibold text-amber-800 group-hover:underline">
                   View →
                 </span>
               </div>
@@ -277,8 +277,8 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
       {/* REWARD TIERS & SWAG CRITERIA (NEOMORPHIC CARDS) */}
       <section className="space-y-5">
         <div className="border-b border-slate-200/80 pb-4">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 uppercase tracking-wider">
-            <Gift className="w-4 h-4 text-blue-600" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 uppercase tracking-wider">
+            <Gift className="w-4 h-4 text-amber-700" />
             <span>OFFICIAL PROGRAM PERKS</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
@@ -304,8 +304,8 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
               <span className="font-extrabold text-emerald-800 block text-xs">• Complete 10 Skill Badges:</span>
               <span className="text-slate-700 text-[11px] leading-relaxed">Earn an exclusive <strong>Developer Kit with a T-Shirt</strong>.</span>
             </li>
-            <li className="p-3 rounded-xl bg-white/90 border border-blue-200/80 shadow-2xs">
-              <span className="font-extrabold text-blue-800 block text-xs">• Industry-Recognized Credentials:</span>
+            <li className="p-3 rounded-xl bg-white/90 border border-[#FDD35B]/50 shadow-2xs">
+              <span className="font-extrabold text-amber-900 block text-xs">• Industry-Recognized Credentials:</span>
               <span className="text-slate-700 text-[11px] leading-relaxed">Earn digital Google Cloud skill badges to display directly on your <strong>resume and LinkedIn profile</strong>.</span>
             </li>
           </ul>
@@ -381,7 +381,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl neo-inset text-blue-700 flex items-center justify-center font-mono font-bold text-xs shrink-0">
+                    <div className="w-9 h-9 rounded-xl neo-inset text-amber-900 flex items-center justify-center font-mono font-bold text-xs shrink-0">
                       #{course.courseNumber}
                     </div>
                     <div>
@@ -403,7 +403,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
                     href={course.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:text-blue-700 font-bold"
+                    className="inline-flex items-center gap-1 text-[11px] text-amber-800 hover:text-amber-600 font-bold"
                   >
                     <span>Lab Details</span>
                     <ExternalLink className="w-2.5 h-2.5" />

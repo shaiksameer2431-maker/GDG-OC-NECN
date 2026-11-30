@@ -9,8 +9,12 @@
     --text-muted: #78716C;
     --neo-light: #FFFDF7;
     --neo-shadow: #E8DEC7;
-    --gold-accent: #D4AF37;
-    --gold-glow: rgba(245, 158, 11, 0.28);
+    --gold-accent: #FDD35B;
+    --gold-glow: rgba(253, 211, 91, 0.45);
+    --gold-primary: #FDD35B;
+    --gold-secondary: #FED45C;
+    --gold-dark: #C89B1D;
+    --gold-deep: #8C680B;
   }
 
   *, *::before, *::after {
@@ -113,14 +117,15 @@
 
   /* Primary Accent Neomorphic button */
   .neo-btn-primary {
-    background: linear-gradient(135deg, #D4AF37 0%, #B48A1E 100%);
-    box-shadow: 4px 4px 14px rgba(212, 175, 55, 0.38), -3px -3px 10px #FFFDF7;
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #FDD35B 0%, #C89B1D 100%);
+    box-shadow: 4px 4px 14px rgba(253, 211, 91, 0.45), -3px -3px 10px #FFFDF7;
+    color: #1C1917;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.6);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .neo-btn-primary:hover {
-    box-shadow: 2px 2px 8px rgba(212, 175, 55, 0.5), -1px -1px 4px #FFFDF7;
+    box-shadow: 2px 2px 8px rgba(253, 211, 91, 0.6), -1px -1px 4px #FFFDF7;
     transform: translateY(-1px);
   }
   .neo-btn-primary:active {
@@ -215,18 +220,18 @@
   --card: rgba(255, 252, 242, 0.68);
   --ink: #14182b;
   --mute: #6b6f85;
-  --line: rgba(184, 146, 45, 0.35);
-  --gold: #B8922D;
-  --gold2: #E6C36A;
+  --line: rgba(253, 211, 91, 0.45);
+  --gold: #C89B1D;
+  --gold2: #FDD35B;
   --blue: #4285F4;
   --red: #EA4335;
   --yel: #FBBC04;
   --grn: #34A853;
   --sh: 0 24px 60px rgba(108, 73, 11, 0.16);
   background:
-    radial-gradient(circle at 14% 15%, rgba(255, 207, 75, .2), transparent 20rem),
-    radial-gradient(circle at 88% 36%, rgba(251, 188, 4, .14), transparent 24rem),
-    linear-gradient(135deg, #fffdf7 0%, #f8efd9 48%, #fffaf0 100%);
+    radial-gradient(circle at 14% 15%, rgba(253, 211, 91, .25), transparent 20rem),
+    radial-gradient(circle at 88% 36%, rgba(254, 212, 92, .2), transparent 24rem),
+    linear-gradient(135deg, #fffdf7 0%, #FAF5E8 48%, #fffaf0 100%);
 }
 
 .luxury-serif {
@@ -238,7 +243,7 @@
 }
 
 .luxury-gold {
-  background: linear-gradient(100deg, #B8922D, #E6C36A, #B8922D, #E6C36A);
+  background: linear-gradient(100deg, #C89B1D 0%, #FDD35B 25%, #FFF2BA 50%, #FED45C 75%, #C89B1D 100%);
   background-size: 250%;
   -webkit-background-clip: text;
   background-clip: text;
