@@ -4,12 +4,12 @@ import { BadgeAnalyticsReport } from '../components/analytics/BadgeAnalyticsRepo
 import { Avatar } from '../components/common/Avatar';
 import { MilestonePill } from '../components/common/BadgePill';
 import { RankMedal } from '../components/common/RankMedal';
-import { 
-  BarChart3, 
-  Trophy, 
-  Users, 
-  ExternalLink, 
-  Sparkles, 
+import {
+  BarChart3,
+  Trophy,
+  Users,
+  ExternalLink,
+  Sparkles,
   ArrowRight,
   Filter,
   X,

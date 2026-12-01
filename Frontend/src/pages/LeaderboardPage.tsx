@@ -3,12 +3,12 @@ import type { Student, CohortStats } from '../types';
 import { Avatar } from '../components/common/Avatar';
 import { MilestonePill, RedemptionPill } from '../components/common/BadgePill';
 import { GoldMilestoneMedal } from '../components/achievements/GoldMilestoneMedal';
-import { 
-  Search, 
-  ArrowUpDown, 
-  ExternalLink, 
-  Trophy, 
-  CheckCircle, 
+import {
+  Search,
+  ArrowUpDown,
+  ExternalLink,
+  Trophy,
+  CheckCircle,
   Info,
   ShieldCheck,
   X,
@@ -345,11 +345,11 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
 
       {/* SCORING & TIE-BREAKING RULES MODAL */}
       {showTieBreakRules && (
-        <div 
+        <div
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-md animate-in fade-in duration-200"
           onClick={() => setShowTieBreakRules(false)}
         >
-          <div 
+          <div
             className="relative max-w-lg w-full rounded-3xl bg-[#FAF6EC] shadow-[16px_16px_36px_#E8DEC7,-16px_-16px_36px_#FFFDF7] border border-amber-300/40 p-5 sm:p-6 space-y-4 max-h-[88vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
@@ -440,31 +440,28 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             <div className="flex p-1 rounded-xl bg-amber-100/40 border border-amber-200/50">
               <button
                 onClick={() => setRedemptionFilter('all')}
-                className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
-                  redemptionFilter === 'all'
-                    ? 'bg-gradient-to-r from-[#FDD35B] to-[#FED45C] text-amber-950 font-black shadow-xs border border-[#FFE88D]'
-                    : 'text-slate-600 hover:text-amber-950'
-                }`}
+                className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${redemptionFilter === 'all'
+                  ? 'bg-gradient-to-r from-[#FDD35B] to-[#FED45C] text-amber-950 font-black shadow-xs border border-[#FFE88D]'
+                  : 'text-slate-600 hover:text-amber-950'
+                  }`}
               >
                 All ({stats.totalRegistered || students.length})
               </button>
               <button
                 onClick={() => setRedemptionFilter('redeemed')}
-                className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
-                  redemptionFilter === 'redeemed'
-                    ? 'bg-gradient-to-r from-emerald-400 to-emerald-500 text-white font-black shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${redemptionFilter === 'redeemed'
+                  ? 'bg-gradient-to-r from-emerald-400 to-emerald-500 text-white font-black shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+                  }`}
               >
                 Claimed ({stats.redeemedCount})
               </button>
               <button
                 onClick={() => setRedemptionFilter('not-redeemed')}
-                className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
-                  redemptionFilter === 'not-redeemed'
-                    ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-white font-black shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`flex-1 py-1 sm:py-1.5 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${redemptionFilter === 'not-redeemed'
+                  ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-white font-black shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+                  }`}
               >
                 Pending ({(stats.totalRegistered || students.length) - stats.redeemedCount})
               </button>
@@ -579,66 +576,66 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
             </div>
           ) : (
             paginatedStudents.map((student) => (
-                <div
-                  key={student.id}
-                  onClick={() => handleRowClick(student)}
-                  style={{ contentVisibility: 'auto', containIntrinsicSize: '0 54px' }}
-                  className="px-3 py-2.5 flex items-center gap-2.5 transition-colors active:bg-[#FDD35B]/20 bg-white/40 hover:bg-white/70 cursor-pointer"
-                >
-                  {/* Avatar */}
-                  <div className="relative shrink-0">
-                    <Avatar name={student.fullName} size="sm" />
-                    {student.skillBadgeCount >= 5 && (
-                      <span className="absolute -right-1 -bottom-1 grid h-4 w-4 place-items-center rounded-full border border-amber-100 bg-gradient-to-br from-amber-200 to-amber-600 text-[9px] text-white shadow-sm" title="Gold Milestone Achieved · 5+ Skill Badges">★</span>
-                    )}
-                  </div>
+              <div
+                key={student.id}
+                onClick={() => handleRowClick(student)}
+                style={{ contentVisibility: 'auto', containIntrinsicSize: '0 54px' }}
+                className="px-3 py-2.5 flex items-center gap-2.5 transition-colors active:bg-[#FDD35B]/20 bg-white/40 hover:bg-white/70 cursor-pointer"
+              >
+                {/* Avatar */}
+                <div className="relative shrink-0">
+                  <Avatar name={student.fullName} size="sm" />
+                  {student.skillBadgeCount >= 5 && (
+                    <span className="absolute -right-1 -bottom-1 grid h-4 w-4 place-items-center rounded-full border border-amber-100 bg-gradient-to-br from-amber-200 to-amber-600 text-[9px] text-white shadow-sm" title="Gold Milestone Achieved · 5+ Skill Badges">★</span>
+                  )}
+                </div>
 
                   {/* Column 3: Student Name & ID (Flex 1 min-w-0, truncating cleanly) */}
                   <div className="flex-1 min-w-0 pr-1">
                     <div className="flex items-center gap-1 truncate">
                       <span 
                         className="font-extrabold text-xs truncate transition-colors text-[#C89B1D] hover:text-[#A67F12]"
-                        title={student.fullName}
-                      >
-                        {student.fullName}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="text-[10px] font-mono text-slate-400 truncate">
-                        {student.id}
-                      </span>
-                      <span className="text-[9px] font-bold text-amber-900 bg-[#FDD35B]/25 border border-[#FDD35B]/40 px-1.5 py-0.5 rounded-md">
-                        {student.skillBadgeCount} badges
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Column 4: EYE BUTTON (FIXED COLUMN WIDTH 36px) - PERFECT STRAIGHT VERTICAL ALIGNMENT */}
-                  <div className="w-9 shrink-0 flex items-center justify-center">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setEyeStudent(student);
-                      }}
-                      className="w-8 h-8 rounded-xl bg-[#FAF6EC] hover:bg-[#FDD35B]/30 text-amber-800 shadow-[3px_3px_7px_#E8DEC7,-3px_-3px_7px_#FFFDF7] active:shadow-[inset_2px_2px_4px_#E8DEC7,inset_-2px_-2px_4px_#FFFDF7] flex items-center justify-center transition-all active:scale-90 border border-amber-300/50 cursor-pointer"
-                      title="View Student Quick Card"
-                      aria-label={`View details for ${student.fullName}`}
+                      title={student.fullName}
                     >
-                      <Eye className="w-4 h-4 stroke-[2.2]" />
-                    </button>
-                  </div>
-
-                  {/* Column 5: Points & Milestone (Fixed width 58px, right-aligned) */}
-                  <div className="w-14 sm:w-16 shrink-0 text-right">
-                    <span className="font-mono font-black text-slate-900 text-xs block leading-tight">
-                      {student.points} <span className="text-[9px] font-normal text-slate-500">pts</span>
+                      {student.fullName}
                     </span>
-                    <span className="text-[9px] font-medium text-slate-500 block truncate mt-0.5">
-                      {student.milestone !== 'No Milestone' ? student.milestone.replace('Milestone ', 'M') : 'Reg'}
+                  </div>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <span className="text-[10px] font-mono text-slate-400 truncate">
+                      {student.id}
+                    </span>
+                    <span className="text-[9px] font-bold text-amber-900 bg-[#FDD35B]/25 border border-[#FDD35B]/40 px-1.5 py-0.5 rounded-md">
+                      {student.skillBadgeCount} badges
                     </span>
                   </div>
                 </div>
+
+                {/* Column 4: EYE BUTTON (FIXED COLUMN WIDTH 36px) - PERFECT STRAIGHT VERTICAL ALIGNMENT */}
+                <div className="w-9 shrink-0 flex items-center justify-center">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setEyeStudent(student);
+                    }}
+                    className="w-8 h-8 rounded-xl bg-[#FAF6EC] hover:bg-[#FDD35B]/30 text-amber-800 shadow-[3px_3px_7px_#E8DEC7,-3px_-3px_7px_#FFFDF7] active:shadow-[inset_2px_2px_4px_#E8DEC7,inset_-2px_-2px_4px_#FFFDF7] flex items-center justify-center transition-all active:scale-90 border border-amber-300/50 cursor-pointer"
+                    title="View Student Quick Card"
+                    aria-label={`View details for ${student.fullName}`}
+                  >
+                    <Eye className="w-4 h-4 stroke-[2.2]" />
+                  </button>
+                </div>
+
+                {/* Column 5: Points & Milestone (Fixed width 58px, right-aligned) */}
+                <div className="w-14 sm:w-16 shrink-0 text-right">
+                  <span className="font-mono font-black text-slate-900 text-xs block leading-tight">
+                    {student.points} <span className="text-[9px] font-normal text-slate-500">pts</span>
+                  </span>
+                  <span className="text-[9px] font-medium text-slate-500 block truncate mt-0.5">
+                    {student.milestone !== 'No Milestone' ? student.milestone.replace('Milestone ', 'M') : 'Reg'}
+                  </span>
+                </div>
+              </div>
             ))
           )}
         </div>
@@ -686,21 +683,21 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                 </tr>
               ) : (
                 paginatedStudents.map((student) => (
-                    <tr
-                      key={student.id}
-                      onClick={() => handleRowClick(student)}
-                      style={{ contentVisibility: 'auto', containIntrinsicSize: '0 52px' }}
-                      className="group hover:bg-white/80 cursor-pointer transition-colors"
-                    >
-                      {/* Student Column with Avatar */}
-                      <td className="py-3.5 px-4 text-left">
-                        <div className="flex items-center gap-3">
-                          <div className="relative shrink-0">
-                            <Avatar name={student.fullName} size="md" />
-                            {student.skillBadgeCount >= 5 && (
-                              <span className="absolute -right-1 -bottom-1 grid h-4 w-4 place-items-center rounded-full border border-amber-100 bg-gradient-to-br from-amber-200 to-amber-600 text-[9px] text-white shadow-sm" title="Gold Milestone Achieved · 5+ Skill Badges">★</span>
-                            )}
-                          </div>
+                  <tr
+                    key={student.id}
+                    onClick={() => handleRowClick(student)}
+                    style={{ contentVisibility: 'auto', containIntrinsicSize: '0 52px' }}
+                    className="group hover:bg-white/80 cursor-pointer transition-colors"
+                  >
+                    {/* Student Column with Avatar */}
+                    <td className="py-3.5 px-4 text-left">
+                      <div className="flex items-center gap-3">
+                        <div className="relative shrink-0">
+                          <Avatar name={student.fullName} size="md" />
+                          {student.skillBadgeCount >= 5 && (
+                            <span className="absolute -right-1 -bottom-1 grid h-4 w-4 place-items-center rounded-full border border-amber-100 bg-gradient-to-br from-amber-200 to-amber-600 text-[9px] text-white shadow-sm" title="Gold Milestone Achieved · 5+ Skill Badges">★</span>
+                          )}
+                        </div>
                           <div className="space-y-0.5 min-w-0">
                             <div className="flex items-center gap-2">
                               <span
@@ -714,44 +711,44 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                               </span>
                             </div>
 
-                            {student.googleSkillsProfileUrl && student.googleSkillsProfileUrl !== 'Not applicable' && (
-                              <a
-                                href={student.googleSkillsProfileUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                className="inline-flex items-center gap-1 text-[11px] text-amber-800 hover:text-amber-600 font-medium whitespace-nowrap"
-                              >
-                                <span>Google Skills Profile</span>
-                                <ExternalLink className="w-2.5 h-2.5" />
-                              </a>
-                            )}
-                          </div>
+                          {student.googleSkillsProfileUrl && student.googleSkillsProfileUrl !== 'Not applicable' && (
+                            <a
+                              href={student.googleSkillsProfileUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 text-[11px] text-amber-800 hover:text-amber-600 font-medium whitespace-nowrap"
+                            >
+                              <span>Google Skills Profile</span>
+                              <ExternalLink className="w-2.5 h-2.5" />
+                            </a>
+                          )}
                         </div>
-                      </td>
+                      </div>
+                    </td>
 
-                      {/* Skill Badges Column */}
-                      <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-xl bg-[#FDD35B]/20 border border-[#FDD35B]/60 text-amber-950 font-mono font-bold text-xs shadow-2xs">
-                          {student.skillBadgeCount} / 10
-                        </span>
-                      </td>
+                    {/* Skill Badges Column */}
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-xl bg-[#FDD35B]/20 border border-[#FDD35B]/60 text-amber-950 font-mono font-bold text-xs shadow-2xs">
+                        {student.skillBadgeCount} / 10
+                      </span>
+                    </td>
 
-                      {/* Milestone Column */}
-                      <td className="py-3.5 px-4 whitespace-nowrap">
-                        <MilestonePill milestone={student.milestone} size="sm" />
-                      </td>
+                    {/* Milestone Column */}
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <MilestonePill milestone={student.milestone} size="sm" />
+                    </td>
 
-                      {/* Redemption Column */}
-                      <td className="py-3.5 px-4 whitespace-nowrap">
-                        <RedemptionPill status={student.redemptionStatus} size="sm" />
-                      </td>
+                    {/* Redemption Column */}
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <RedemptionPill status={student.redemptionStatus} size="sm" />
+                    </td>
 
-                      {/* Points Column */}
-                      <td className="py-3.5 px-4 text-right whitespace-nowrap font-mono font-bold text-slate-900">
-                        {student.points} pts
-                      </td>
-                    </tr>
+                    {/* Points Column */}
+                    <td className="py-3.5 px-4 text-right whitespace-nowrap font-mono font-bold text-slate-900">
+                      {student.points} pts
+                    </td>
+                  </tr>
                 ))
               )}
             </tbody>

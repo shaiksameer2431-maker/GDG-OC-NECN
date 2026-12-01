@@ -5,12 +5,12 @@ import { MilestonePill } from '../components/common/BadgePill';
 import { RankMedal } from '../components/common/RankMedal';
 import { GoldMilestoneMedal } from '../components/achievements/GoldMilestoneMedal';
 import goldMilestoneMedal from '../assets/gdg-gold-medal.png';
-import { 
-  Award, 
-  Trophy, 
-  Gift, 
-  CheckCircle, 
-  Crown, 
+import {
+  Award,
+  Trophy,
+  Gift,
+  CheckCircle,
+  Crown,
   ExternalLink,
   Flame,
   Sparkles
@@ -320,8 +320,8 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
           {rewardTiers.map(tier => {
             const Icon = tier.icon;
             return (
-              <div 
-                key={tier.id} 
+              <div
+                key={tier.id}
                 className="p-6 rounded-3xl bg-white/85 backdrop-blur-xl shadow-[0_10px_32px_rgba(20,43,112,0.06),6px_6px_18px_#D0DCED,-6px_-6px_18px_#FFFFFF] border border-white/95 space-y-4 hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="flex items-start justify-between gap-3">
@@ -380,8 +380,8 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
             const count = students.filter(s => s.skillBadges.some(b => b.includes(course.badgeName) || course.badgeName.includes(b))).length;
 
             return (
-              <div 
-                key={course.id} 
+              <div
+                key={course.id}
                 className="p-5 rounded-2xl bg-[#F0F4F9] shadow-[6px_6px_16px_#D0DCED,-6px_-6px_16px_#FFFFFF] border border-white/85 hover:-translate-y-0.5 hover:shadow-[8px_8px_20px_#CAD7E8,-8px_-8px_20px_#FFFFFF] transition-all duration-300 space-y-3"
               >
                 <div className="flex items-start justify-between gap-3">

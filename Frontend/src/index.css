@@ -17,17 +17,25 @@
     --gold-deep: #8C680B;
   }
 
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
     border-color: rgba(232, 214, 180, 0.65);
     -webkit-tap-highlight-color: transparent !important;
   }
 
-  button, a, input, select {
+  button,
+  a,
+  input,
+  select {
     -webkit-tap-highlight-color: transparent !important;
   }
 
-  button:focus, button:focus-visible, a:focus, a:focus-visible {
+  button:focus,
+  button:focus-visible,
+  a:focus,
+  a:focus-visible {
     outline: none !important;
   }
 
@@ -50,7 +58,14 @@
     touch-action: manipulation;
   }
 
-  img, svg, video, canvas, audio, iframe, embed, object {
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
     max-width: 100%;
     height: auto;
   }
@@ -60,13 +75,16 @@
     width: 7px;
     height: 7px;
   }
+
   ::-webkit-scrollbar-track {
     background: #F3EBD8;
   }
+
   ::-webkit-scrollbar-thumb {
     background: #D8CCA8;
     border-radius: 9999px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: #BFA878;
   }
@@ -74,7 +92,7 @@
 
 @layer components {
   /* ================= NEOMORPHISM UI SYSTEM (LUXURY GOLD TACTILE DESIGN) ================= */
-  
+
   /* Extruded soft Neomorphic card with warm gold highlights */
   .neo-card {
     background: #FAF6EC;
@@ -105,11 +123,13 @@
     border: 1px solid rgba(245, 158, 11, 0.28);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
+
   .neo-btn:hover {
     box-shadow: 2px 2px 7px #E8DEC7, -2px -2px 7px #FFFDF7;
     border-color: rgba(245, 158, 11, 0.45);
     transform: translateY(-1px);
   }
+
   .neo-btn:active {
     box-shadow: inset 3px 3px 6px #E2D6BB, inset -3px -3px 6px #FFFDF7;
     transform: translateY(0);
@@ -124,10 +144,12 @@
     border: 1px solid rgba(255, 255, 255, 0.6);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
+
   .neo-btn-primary:hover {
     box-shadow: 2px 2px 8px rgba(253, 211, 91, 0.6), -1px -1px 4px #FFFDF7;
     transform: translateY(-1px);
   }
+
   .neo-btn-primary:active {
     box-shadow: inset 2px 2px 5px rgba(120, 53, 15, 0.45);
     transform: translateY(0);
@@ -160,7 +182,7 @@
   .apple-card-outer {
     @apply relative p-1 rounded-2xl bg-[#FAF6EC] border border-amber-300/40 shadow-[6px_6px_18px_#E8DEC7,-6px_-6px_18px_#FFFDF7] transition-all duration-300;
   }
-  
+
   .apple-card-inner {
     @apply relative w-full h-full p-5 rounded-[calc(1rem-0.0625rem)] bg-[#FAF6EC] shadow-[inset_0_1px_2px_0_rgba(255,253,247,0.95)];
   }
@@ -176,23 +198,49 @@
 
 /* Animations */
 @keyframes float1 {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-7px) rotate(2deg); }
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
 }
 
 @keyframes float2 {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-5px) rotate(-2deg); }
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
 }
 
 @keyframes float3 {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-8px) scale(1.03); }
+
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+
+  50% {
+    transform: translateY(-8px) scale(1.03);
+  }
 }
 
 @keyframes shimmer {
-  0% { transform: translateX(-150%) skewX(-25deg); }
-  100% { transform: translateX(250%) skewX(-25deg); }
+  0% {
+    transform: translateX(-150%) skewX(-25deg);
+  }
+
+  100% {
+    transform: translateX(250%) skewX(-25deg);
+  }
 }
 
 .anim-float-1 {
@@ -252,7 +300,9 @@
 }
 
 @keyframes luxuryShimmer {
-  to { background-position: 250%; }
+  to {
+    background-position: 250%;
+  }
 }
 
 .luxury-tilt {
@@ -262,7 +312,7 @@
   padding: 24px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 20px 48px rgba(108, 73, 11, 0.12), inset 0 1px rgba(255,255,255,.9);
+  box-shadow: 0 20px 48px rgba(108, 73, 11, 0.12), inset 0 1px rgba(255, 255, 255, .9);
   transform-style: preserve-3d;
   transition: transform 0.15s ease-out, box-shadow 0.25s;
   position: relative;
@@ -311,7 +361,9 @@
 }
 
 @keyframes luxuryMedalFloat {
-  50% { transform: translateY(-9px) rotate(1.5deg); }
+  50% {
+    transform: translateY(-9px) rotate(1.5deg);
+  }
 }
 
 .luxury-tilt::after {
@@ -368,13 +420,32 @@
   border-radius: 16px 16px 0 0;
 }
 
-.luxury-p1 { background: linear-gradient(#f6dc8a, #b8922d); }
-.luxury-p2 { background: linear-gradient(#e4e8f0, #9aa3b5); }
-.luxury-p3 { background: linear-gradient(#e2a977, #a8683a); }
+.luxury-p1 {
+  background: linear-gradient(#f6dc8a, #b8922d);
+}
 
-.in .luxury-p1, .luxury-p1.pod-in { height: 330px; }
-.in .luxury-p2, .luxury-p2.pod-in { height: 260px; }
-.in .luxury-p3, .luxury-p3.pod-in { height: 215px; }
+.luxury-p2 {
+  background: linear-gradient(#e4e8f0, #9aa3b5);
+}
+
+.luxury-p3 {
+  background: linear-gradient(#e2a977, #a8683a);
+}
+
+.in .luxury-p1,
+.luxury-p1.pod-in {
+  height: 330px;
+}
+
+.in .luxury-p2,
+.luxury-p2.pod-in {
+  height: 260px;
+}
+
+.in .luxury-p3,
+.luxury-p3.pod-in {
+  height: 215px;
+}
 
 .luxury-crown {
   position: absolute;
@@ -386,7 +457,9 @@
 }
 
 @keyframes luxuryBob {
-  50% { transform: translateY(-8px) rotate(6deg); }
+  50% {
+    transform: translateY(-8px) rotate(6deg);
+  }
 }
 
 .luxury-note {
@@ -454,22 +527,25 @@
   left: -150%;
   width: 400%;
   height: 400%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 120deg,
-    #4285F4 180deg,
-    #EA4335 240deg,
-    #FBBC04 300deg,
-    #34A853 360deg
-  );
+  background: conic-gradient(from 0deg,
+      transparent 0deg,
+      transparent 120deg,
+      #4285F4 180deg,
+      #EA4335 240deg,
+      #FBBC04 300deg,
+      #34A853 360deg);
   animation: rotateBorder 4s linear infinite;
   will-change: transform;
 }
 
 @keyframes rotateBorder {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .rotating-border-content {
@@ -491,10 +567,13 @@
 }
 
 @keyframes necnMotion {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
     filter: drop-shadow(0 2px 6px rgba(200, 155, 29, 0.25));
   }
+
   50% {
     transform: translateY(-4px);
     filter: drop-shadow(0 6px 16px rgba(200, 155, 29, 0.45));
@@ -507,9 +586,12 @@
 }
 
 @keyframes championsGlow {
-  0%, 100% {
+
+  0%,
+  100% {
     filter: drop-shadow(0 4px 10px rgba(200, 155, 29, 0.25));
   }
+
   50% {
     filter: drop-shadow(0 8px 20px rgba(200, 155, 29, 0.42));
   }
@@ -531,9 +613,12 @@
 }
 
 @keyframes wordWave {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-4px);
   }
@@ -593,7 +678,7 @@
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   border: 1.5px solid #00F0FF;
   border-radius: 1.15rem;
-  box-shadow: 
+  box-shadow:
     0 0 14px rgba(0, 240, 255, 0.35),
     inset 0 0 10px rgba(0, 240, 255, 0.12),
     0 8px 24px rgba(15, 23, 42, 0.05);
@@ -606,24 +691,40 @@
   transform: translateY(-2px);
 }
 
-.neon-delay-1 { animation-delay: 0s; }
-.neon-delay-2 { animation-delay: -1.5s; }
-.neon-delay-3 { animation-delay: -3.0s; }
-.neon-delay-4 { animation-delay: -4.5s; }
+.neon-delay-1 {
+  animation-delay: 0s;
+}
+
+.neon-delay-2 {
+  animation-delay: -1.5s;
+}
+
+.neon-delay-3 {
+  animation-delay: -3.0s;
+}
+
+.neon-delay-4 {
+  animation-delay: -4.5s;
+}
 
 @keyframes neonBorderShift {
-  0%, 100% {
+
+  0%,
+  100% {
     border-color: #00F0FF;
     box-shadow: 0 0 14px rgba(0, 240, 255, 0.45), inset 0 0 8px rgba(0, 240, 255, 0.18), 0 8px 20px rgba(15, 23, 42, 0.05);
   }
+
   25% {
     border-color: #3B82F6;
     box-shadow: 0 0 14px rgba(59, 130, 246, 0.45), inset 0 0 8px rgba(59, 130, 246, 0.18), 0 8px 20px rgba(15, 23, 42, 0.05);
   }
+
   50% {
     border-color: #A855F7;
     box-shadow: 0 0 14px rgba(168, 85, 247, 0.45), inset 0 0 8px rgba(168, 85, 247, 0.18), 0 8px 20px rgba(15, 23, 42, 0.05);
   }
+
   75% {
     border-color: #FF2E74;
     box-shadow: 0 0 14px rgba(255, 46, 116, 0.5), inset 0 0 8px rgba(255, 46, 116, 0.2), 0 8px 20px rgba(15, 23, 42, 0.05);
@@ -635,7 +736,7 @@
   background: rgba(255, 255, 255, 0.45);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 
+  box-shadow:
     0 2px 8px rgba(15, 23, 42, 0.02),
     inset 0 1px 2px rgba(255, 255, 255, 0.95);
   transition: all 0.25s cubic-bezier(0.32, 0.72, 0, 1);
@@ -648,73 +749,78 @@
 
 .pod-cyan {
   border: 1px solid rgba(0, 240, 255, 0.45);
-  box-shadow: 
+  box-shadow:
     0 0 12px rgba(0, 240, 255, 0.18),
     inset 0 1px 2px rgba(255, 255, 255, 0.95);
 }
 
 .pod-blue {
   border: 1px solid rgba(59, 130, 246, 0.45);
-  box-shadow: 
+  box-shadow:
     0 0 12px rgba(59, 130, 246, 0.18),
     inset 0 1px 2px rgba(255, 255, 255, 0.95);
 }
 
 .pod-amber {
   border: 1px solid rgba(251, 191, 36, 0.5);
-  box-shadow: 
+  box-shadow:
     0 0 12px rgba(251, 191, 36, 0.2),
     inset 0 1px 2px rgba(255, 255, 255, 0.95);
 }
 
 .pod-rose {
   border: 1px solid rgba(255, 46, 116, 0.55);
-  box-shadow: 
+  box-shadow:
     0 0 14px rgba(255, 46, 116, 0.25),
     inset 0 1px 2px rgba(255, 255, 255, 0.95);
 }
 
 .fluid-neon-cyan {
   color: #008AA8;
-  text-shadow: 
+  text-shadow:
     0 0 8px rgba(0, 240, 255, 0.6),
     0 0 20px rgba(0, 240, 255, 0.35);
 }
 
 .fluid-neon-blue {
   color: #1D4ED8;
-  text-shadow: 
+  text-shadow:
     0 0 8px rgba(59, 130, 246, 0.6),
     0 0 20px rgba(59, 130, 246, 0.35);
 }
 
 .fluid-neon-amber {
   color: #B45309;
-  text-shadow: 
+  text-shadow:
     0 0 8px rgba(251, 191, 36, 0.65),
     0 0 20px rgba(251, 191, 36, 0.35);
 }
 
 .fluid-neon-rose {
   color: #E11D48;
-  text-shadow: 
+  text-shadow:
     0 0 10px rgba(255, 46, 116, 0.7),
     0 0 24px rgba(255, 46, 116, 0.4);
 }
 
 .neon-laser-sweep {
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    rgba(2, 132, 199, 0.6) 30%, 
-    rgba(225, 29, 72, 0.7) 70%, 
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(2, 132, 199, 0.6) 30%,
+      rgba(225, 29, 72, 0.7) 70%,
+      transparent 100%);
   animation: laserSweep 3.6s ease-in-out infinite;
 }
 
 @keyframes laserSweep {
-  0% { transform: translateX(-100%); }
-  50%, 100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+
+  50%,
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 .neon-pulse-dot {
@@ -722,8 +828,19 @@
 }
 
 @keyframes neonPulse {
-  0%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 8px #FF2E74); }
-  50% { opacity: 0.45; transform: scale(0.85); filter: drop-shadow(0 0 2px #FF2E74); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px #FF2E74);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+    filter: drop-shadow(0 0 2px #FF2E74);
+  }
 }
 
 /* =========================================================================
@@ -731,28 +848,37 @@
    Subtle, accessible, hardware-accelerated animations for the closure visual
    ========================================================================= */
 @keyframes celebrationFloatSlow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
+
   50% {
     transform: translateY(-5px) rotate(3deg);
   }
 }
 
 @keyframes celebrationFloatFast {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
+
   50% {
     transform: translateY(-6px) rotate(-4deg);
   }
 }
 
 @keyframes celebrationSparkle {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.55;
     transform: scale(0.92);
   }
+
   50% {
     opacity: 1;
     transform: scale(1.15);
@@ -760,10 +886,13 @@
 }
 
 @keyframes celebrationGlowPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.65;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.95;
     transform: scale(1.06);
@@ -787,6 +916,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .anim-celebration-float-slow,
   .anim-celebration-float-fast,
   .anim-celebration-sparkle,
@@ -807,7 +937,7 @@
   -webkit-backdrop-filter: blur(22px) saturate(200%);
   border: 1.5px solid #00F0FF;
   border-radius: 1.5rem;
-  box-shadow: 
+  box-shadow:
     0 0 16px rgba(0, 240, 255, 0.4),
     inset 0 0 12px rgba(0, 240, 255, 0.12),
     inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
@@ -825,16 +955,10 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(255, 255, 255, 0.12) 35%,
-    transparent 60%,
-    rgba(255, 255, 255, 0.18) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.12) 35%,
+      transparent 60%,
+      rgba(255, 255, 255, 0.18) 100%);
   pointer-events: none;
 }
-
-
-
-

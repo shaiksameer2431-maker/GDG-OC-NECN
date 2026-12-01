@@ -6,11 +6,11 @@ import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 
 const STORAGE_KEYS = {
-  STUDENTS: 'necn_cloud_champions_students_v27',
-  ADMIN_VAULT: 'necn_cloud_champions_vault_v27',
-  IMPORT_LOGS: 'necn_cloud_champions_import_logs_v27',
+  STUDENTS: 'necn_cloud_champions_students_v28',
+  ADMIN_VAULT: 'necn_cloud_champions_vault_v28',
+  IMPORT_LOGS: 'necn_cloud_champions_import_logs_v28',
   ADMIN_TOKEN: 'necn_cloud_champions_admin_token_v24',
-  COURSE_PROGRESS: 'necn_cloud_champions_course_progress_v27',
+  COURSE_PROGRESS: 'necn_cloud_champions_course_progress_v28',
 };
 
 // Initial import history log
@@ -40,7 +40,7 @@ class StorageService {
   private init() {
     try {
       // Clear legacy storage versions to prevent stale caches
-      ['necn_cloud_champions_students_v1', 'necn_cloud_champions_students_v2', 'necn_cloud_champions_students_v3', 'necn_cloud_champions_students_v4', 'necn_cloud_champions_students_v5', 'necn_cloud_champions_students_v6', 'necn_cloud_champions_students_v7', 'necn_cloud_champions_students_v8', 'necn_cloud_champions_students_v9', 'necn_cloud_champions_students_v10', 'necn_cloud_champions_students_v11', 'necn_cloud_champions_students_v12', 'necn_cloud_champions_students_v13', 'necn_cloud_champions_students_v14', 'necn_cloud_champions_students_v15', 'necn_cloud_champions_students_v16', 'necn_cloud_champions_students_v17', 'necn_cloud_champions_students_v18', 'necn_cloud_champions_students_v19', 'necn_cloud_champions_students_v20', 'necn_cloud_champions_students_v21', 'necn_cloud_champions_students_v22', 'necn_cloud_champions_students_v23', 'necn_cloud_champions_students_v24', 'necn_cloud_champions_students_v25', 'necn_cloud_champions_students_v26', 'necn_cloud_champions_vault_v26', 'necn_students'].forEach(k => {
+      ['necn_cloud_champions_students_v1', 'necn_cloud_champions_students_v2', 'necn_cloud_champions_students_v3', 'necn_cloud_champions_students_v4', 'necn_cloud_champions_students_v5', 'necn_cloud_champions_students_v6', 'necn_cloud_champions_students_v7', 'necn_cloud_champions_students_v8', 'necn_cloud_champions_students_v9', 'necn_cloud_champions_students_v10', 'necn_cloud_champions_students_v11', 'necn_cloud_champions_students_v12', 'necn_cloud_champions_students_v13', 'necn_cloud_champions_students_v14', 'necn_cloud_champions_students_v15', 'necn_cloud_champions_students_v16', 'necn_cloud_champions_students_v17', 'necn_cloud_champions_students_v18', 'necn_cloud_champions_students_v19', 'necn_cloud_champions_students_v20', 'necn_cloud_champions_students_v21', 'necn_cloud_champions_students_v22', 'necn_cloud_champions_students_v23', 'necn_cloud_champions_students_v24', 'necn_cloud_champions_students_v25', 'necn_cloud_champions_students_v26', 'necn_cloud_champions_vault_v26', 'necn_cloud_champions_students_v27', 'necn_cloud_champions_vault_v27', 'necn_cloud_champions_import_logs_v27', 'necn_cloud_champions_course_progress_v27', 'necn_students'].forEach(k => {
         try { localStorage.removeItem(k); } catch { }
       });
 
@@ -114,6 +114,11 @@ class StorageService {
   // Recalculate deterministic points and ranks
   public recalculateRanks() {
     this.students.forEach(student => {
+      // Students who completed all 10 labs are always verified as Redeemed
+      if ((student.skillBadgeCount || 0) >= 10 && student.redemptionStatus !== 'Redeemed') {
+        student.redemptionStatus = 'Redeemed';
+      }
+
       let pts = 0;
       if (student.milestone === 'Milestone 3') pts += 300;
       else if (student.milestone === 'Milestone 2') pts += 200;

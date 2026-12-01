@@ -355,40 +355,40 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
 
         <div className="max-w-[1180px] mx-auto px-5 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-center lg:min-h-[85vh]">
-          {/* Left Hero Column */}
-          <div className="space-y-4">
-            {/* Partners Bar */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-wrap text-xs font-bold text-slate-800">
-              {/* GDG */}
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-0 sm:py-0 rounded-full sm:rounded-none bg-white/80 sm:bg-transparent border border-amber-300/50 sm:border-0 shadow-2xs sm:shadow-none shrink-0">
-                <svg width="28" height="18" viewBox="0 0 38 22" className="shrink-0">
-                  <path d="M10 3 2 11l8 8" stroke="#EA4335" strokeWidth="5" fill="none" strokeLinecap="round" />
-                  <path d="m28 3 8 8-8 8" stroke="#34A853" strokeWidth="5" fill="none" strokeLinecap="round" />
-                  <path d="m22 2-6 18" stroke="#FBBC04" strokeWidth="5" strokeLinecap="round" />
-                </svg>
-                <span className="whitespace-nowrap">GDG On Campus</span>
+            {/* Left Hero Column */}
+            <div className="space-y-4">
+              {/* Partners Bar */}
+              <div className="flex items-center gap-2 sm:gap-3 flex-wrap text-xs font-bold text-slate-800">
+                {/* GDG */}
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-0 sm:py-0 rounded-full sm:rounded-none bg-white/80 sm:bg-transparent border border-amber-300/50 sm:border-0 shadow-2xs sm:shadow-none shrink-0">
+                  <svg width="28" height="18" viewBox="0 0 38 22" className="shrink-0">
+                    <path d="M10 3 2 11l8 8" stroke="#EA4335" strokeWidth="5" fill="none" strokeLinecap="round" />
+                    <path d="m28 3 8 8-8 8" stroke="#34A853" strokeWidth="5" fill="none" strokeLinecap="round" />
+                    <path d="m22 2-6 18" stroke="#FBBC04" strokeWidth="5" strokeLinecap="round" />
+                  </svg>
+                  <span className="whitespace-nowrap">GDG On Campus</span>
+                </div>
+                <i className="hidden sm:inline-block w-px h-4 bg-amber-400/40" />
+                {/* Narayana */}
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-0 sm:py-0 rounded-full sm:rounded-none bg-white/80 sm:bg-transparent border border-amber-300/50 sm:border-0 shadow-2xs sm:shadow-none shrink-0">
+                  <svg width="18" height="22" viewBox="0 0 22 26" className="shrink-0">
+                    <path d="M1 1h20v14c0 6-6 9-10 10C7 24 1 21 1 15z" fill="#1c3f94" />
+                    <path d="M6 18V8l10 10V8" stroke="#fff" strokeWidth="2.4" fill="none" />
+                  </svg>
+                  <span className="whitespace-nowrap">Narayana Engineering College</span>
+                </div>
+                <i className="hidden sm:inline-block w-px h-4 bg-amber-400/40" />
+                {/* Google Cloud */}
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-0 sm:py-0 rounded-full sm:rounded-none bg-white/80 sm:bg-transparent border border-amber-300/50 sm:border-0 shadow-2xs sm:shadow-none shrink-0">
+                  <svg width="26" height="18" viewBox="0 0 34 22" className="shrink-0">
+                    <circle cx="11" cy="13" r="7" fill="#EA4335" />
+                    <circle cx="19" cy="9" r="8" fill="#4285F4" />
+                    <circle cx="26" cy="14" r="6" fill="#34A853" />
+                    <circle cx="16" cy="15" r="5" fill="#FBBC04" />
+                  </svg>
+                  <span className="whitespace-nowrap">Google Cloud</span>
+                </div>
               </div>
-              <i className="hidden sm:inline-block w-px h-4 bg-amber-400/40" />
-              {/* Narayana */}
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-0 sm:py-0 rounded-full sm:rounded-none bg-white/80 sm:bg-transparent border border-amber-300/50 sm:border-0 shadow-2xs sm:shadow-none shrink-0">
-                <svg width="18" height="22" viewBox="0 0 22 26" className="shrink-0">
-                  <path d="M1 1h20v14c0 6-6 9-10 10C7 24 1 21 1 15z" fill="#1c3f94" />
-                  <path d="M6 18V8l10 10V8" stroke="#fff" strokeWidth="2.4" fill="none" />
-                </svg>
-                <span className="whitespace-nowrap">Narayana Engineering College</span>
-              </div>
-              <i className="hidden sm:inline-block w-px h-4 bg-amber-400/40" />
-              {/* Google Cloud */}
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-0 sm:py-0 rounded-full sm:rounded-none bg-white/80 sm:bg-transparent border border-amber-300/50 sm:border-0 shadow-2xs sm:shadow-none shrink-0">
-                <svg width="26" height="18" viewBox="0 0 34 22" className="shrink-0">
-                  <circle cx="11" cy="13" r="7" fill="#EA4335" />
-                  <circle cx="19" cy="9" r="8" fill="#4285F4" />
-                  <circle cx="26" cy="14" r="6" fill="#34A853" />
-                  <circle cx="16" cy="15" r="5" fill="#FBBC04" />
-                </svg>
-                <span className="whitespace-nowrap">Google Cloud</span>
-              </div>
-            </div>
 
             {/* Main Title with Dynamic Wave & Glow Animation */}
             <h1 className="luxury-serif font-black leading-[1.02] text-[clamp(34px,6.2vw,86px)] tracking-tight select-none">
@@ -405,90 +405,90 @@ export const Luxury3DView: React.FC<Luxury3DViewProps> = ({
               </div>
             </h1>
 
-            {/* Program Pill with Pure Rotating Border (Only Border Rotates) */}
-            <div className="rotating-border-box inline-flex items-center max-w-full">
-              {/* Spinning Conic Gradient (Border only) */}
-              <div className="rotating-border-spin" aria-hidden="true" />
+              {/* Program Pill with Pure Rotating Border (Only Border Rotates) */}
+              <div className="rotating-border-box inline-flex items-center max-w-full">
+                {/* Spinning Conic Gradient (Border only) */}
+                <div className="rotating-border-spin" aria-hidden="true" />
 
-              {/* Static Content (Stays upright, covers center so only border spins) */}
-              <div className="rotating-border-content px-3 min-[380px]:px-4 sm:px-5 py-1.5 sm:py-2 font-bold text-[10.5px] min-[380px]:text-xs sm:text-sm text-[#14182b] flex items-center justify-center gap-1 sm:gap-1.5 shadow-sm whitespace-nowrap select-none">
-                <span className="whitespace-nowrap">Google Cloud Learn with</span>
-                <span className="font-extrabold text-[#4285F4] whitespace-nowrap">Communities</span>
-                <span className="font-extrabold text-[#14182b] whitespace-nowrap">2026</span>
+                {/* Static Content (Stays upright, covers center so only border spins) */}
+                <div className="rotating-border-content px-3 min-[380px]:px-4 sm:px-5 py-1.5 sm:py-2 font-bold text-[10.5px] min-[380px]:text-xs sm:text-sm text-[#14182b] flex items-center justify-center gap-1 sm:gap-1.5 shadow-sm whitespace-nowrap select-none">
+                  <span className="whitespace-nowrap">Google Cloud Learn with</span>
+                  <span className="font-extrabold text-[#4285F4] whitespace-nowrap">Communities</span>
+                  <span className="font-extrabold text-[#14182b] whitespace-nowrap">2026</span>
+                </div>
+              </div>
+
+              {/* Tagline Colored Badges */}
+              <div className="flex gap-3 flex-wrap font-extrabold tracking-wide text-xs sm:text-sm pt-2">
+                <span className="border-b-4 border-[#4285F4] pb-1">Learn.</span>
+                <span className="border-b-4 border-[#EA4335] pb-1">Build.</span>
+                <span className="border-b-4 border-[#FBBC04] pb-1">Earn.</span>
+                <span className="border-b-4 border-[#34A853] pb-1">Achieve.</span>
+              </div>
+
+              {/* Script Text */}
+              <div className="luxury-script text-2xl sm:text-3xl text-[#C89B1D] font-bold">
+                Same Labs. Bigger Opportunities!
+              </div>
+
+              {/* Official Campaign Closure Announcement & Community Celebratory Showcase */}
+              <div className="pt-2 sm:pt-3 w-full max-w-lg">
+                <DeadlineCountdown
+                  variant="card"
+                />
+              </div>
+
+              {/* Dynamic Counter Stats: 280 Champions & 241 10-Badges */}
+              <div className="flex gap-8 pt-2">
+                <div>
+                  <b className="luxury-gold luxury-serif text-3xl sm:text-4xl block leading-tight font-black">
+                    {counter280}
+                  </b>
+                  <span className="text-[11px] text-slate-500 tracking-[0.15em] uppercase font-semibold">
+                    5–10 Badges Champions
+                  </span>
+                </div>
+                <div>
+                  <b className="luxury-gold luxury-serif text-3xl sm:text-4xl block leading-tight font-black">
+                    {counter241}
+                  </b>
+                  <span className="text-[11px] text-slate-500 tracking-[0.15em] uppercase font-semibold">
+                    10 Badges Completed
+                  </span>
+                </div>
+              </div>
+
+              {/* Call to Action Buttons */}
+              <div className="flex gap-3 flex-wrap pt-4">
+                <a
+                  href="#leaderboard"
+                  className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FDD35B] via-[#FED45C] to-[#E5B833] text-amber-950 font-black text-xs sm:text-sm tracking-wide shadow-[0_12px_32px_rgba(253,211,91,0.5)] border border-[#FFE88D] hover:-translate-y-1 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <span>🏆</span>
+                  <span>Explore Leaderboard</span>
+                </a>
+                <a
+                  href="#journey"
+                  className="px-6 py-3.5 rounded-2xl bg-white/70 backdrop-blur-md border border-amber-300/50 text-[#14182b] font-bold text-xs sm:text-sm shadow-sm hover:-translate-y-1 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Learning Path</span>
+                </a>
+                <a
+                  href="#awards"
+                  className="px-6 py-3.5 rounded-2xl bg-white/70 backdrop-blur-md border border-amber-300/50 text-[#14182b] font-bold text-xs sm:text-sm shadow-sm hover:-translate-y-1 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <span>🎁 Swag Rewards</span>
+                </a>
               </div>
             </div>
 
-            {/* Tagline Colored Badges */}
-            <div className="flex gap-3 flex-wrap font-extrabold tracking-wide text-xs sm:text-sm pt-2">
-              <span className="border-b-4 border-[#4285F4] pb-1">Learn.</span>
-              <span className="border-b-4 border-[#EA4335] pb-1">Build.</span>
-              <span className="border-b-4 border-[#FBBC04] pb-1">Earn.</span>
-              <span className="border-b-4 border-[#34A853] pb-1">Achieve.</span>
+            {/* Right Column: 3D Interactive WebGL Hero Canvas */}
+            <div className="relative w-full h-[400px] sm:h-[500px] lg:h-[560px] flex items-center justify-center">
+              <CloudChampionsScene className="w-full h-full" />
             </div>
-
-            {/* Script Text */}
-            <div className="luxury-script text-2xl sm:text-3xl text-[#C89B1D] font-bold">
-              Same Labs. Bigger Opportunities!
-            </div>
-
-            {/* Official Campaign Closure Announcement & Community Celebratory Showcase */}
-            <div className="pt-2 sm:pt-3 w-full max-w-lg">
-              <DeadlineCountdown
-                variant="card"
-              />
-            </div>
-
-            {/* Dynamic Counter Stats: 280 Champions & 241 10-Badges */}
-            <div className="flex gap-8 pt-2">
-              <div>
-                <b className="luxury-gold luxury-serif text-3xl sm:text-4xl block leading-tight font-black">
-                  {counter280}
-                </b>
-                <span className="text-[11px] text-slate-500 tracking-[0.15em] uppercase font-semibold">
-                  5–10 Badges Champions
-                </span>
-              </div>
-              <div>
-                <b className="luxury-gold luxury-serif text-3xl sm:text-4xl block leading-tight font-black">
-                  {counter241}
-                </b>
-                <span className="text-[11px] text-slate-500 tracking-[0.15em] uppercase font-semibold">
-                  10 Badges Completed
-                </span>
-              </div>
-            </div>
-
-            {/* Call to Action Buttons */}
-            <div className="flex gap-3 flex-wrap pt-4">
-              <a
-                href="#leaderboard"
-                className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FDD35B] via-[#FED45C] to-[#E5B833] text-amber-950 font-black text-xs sm:text-sm tracking-wide shadow-[0_12px_32px_rgba(253,211,91,0.5)] border border-[#FFE88D] hover:-translate-y-1 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
-              >
-                <span>🏆</span>
-                <span>Explore Leaderboard</span>
-              </a>
-              <a
-                href="#journey"
-                className="px-6 py-3.5 rounded-2xl bg-white/70 backdrop-blur-md border border-amber-300/50 text-[#14182b] font-bold text-xs sm:text-sm shadow-sm hover:-translate-y-1 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
-              >
-                <span>Learning Path</span>
-              </a>
-              <a
-                href="#awards"
-                className="px-6 py-3.5 rounded-2xl bg-white/70 backdrop-blur-md border border-amber-300/50 text-[#14182b] font-bold text-xs sm:text-sm shadow-sm hover:-translate-y-1 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
-              >
-                <span>🎁 Swag Rewards</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: 3D Interactive WebGL Hero Canvas */}
-          <div className="relative w-full h-[400px] sm:h-[500px] lg:h-[560px] flex items-center justify-center">
-            <CloudChampionsScene className="w-full h-full" />
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
       {/* =========================================================================
           SECTION 2: 3D TILT CARDS (LEARN · EARN · BUILD)

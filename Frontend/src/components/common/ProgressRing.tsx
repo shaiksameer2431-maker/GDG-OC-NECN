@@ -7,17 +7,23 @@ interface ProgressRingProps {
   color?: string;
   backgroundColor?: string;
   showLabel?: boolean;
+  label?: string;
   subLabel?: string;
+  labelClassName?: string;
+  subLabelClassName?: string;
 }
 
 export const ProgressRing: React.FC<ProgressRingProps> = ({
   progress,
   size = 64,
   strokeWidth = 6,
-  color = '#38BDF8',
-  backgroundColor = 'rgba(255, 255, 255, 0.08)',
+  color = '#C89B1D',
+  backgroundColor = '#EFE4CA',
   showLabel = true,
-  subLabel
+  label,
+  subLabel,
+  labelClassName = 'text-xs font-black text-[#C89B1D] tracking-tight leading-none',
+  subLabelClassName = 'text-[9px] font-bold text-amber-900 leading-tight mt-0.5'
 }) => {
   const normalizedProgress = Math.min(Math.max(progress, 0), 100);
   const radius = (size - strokeWidth) / 2;
@@ -49,12 +55,12 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
         />
       </svg>
       {showLabel && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="text-xs font-bold text-slate-100 font-mono tracking-tight leading-none">
-            {Math.round(normalizedProgress)}%
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-1">
+          <span className={labelClassName}>
+            {label ?? `${Math.round(normalizedProgress)}%`}
           </span>
           {subLabel && (
-            <span className="text-[9px] text-slate-400 leading-tight mt-0.5">
+            <span className={subLabelClassName}>
               {subLabel}
             </span>
           )}

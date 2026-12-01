@@ -4,16 +4,22 @@ import { Avatar } from '../components/common/Avatar';
 import { MilestonePill, RedemptionPill } from '../components/common/BadgePill';
 import { ProgressRing } from '../components/common/ProgressRing';
 import goldMilestoneMedal from '../assets/gdg-gold-medal.png';
-import { 
-  ArrowLeft, 
-  ExternalLink, 
-  Award, 
-  Check, 
-  Sparkles, 
-  Clock, 
-  CheckCircle2, 
+import {
+  downloadStudentProfilePdf,
+  OFFICIAL_REPORT_ATTRIBUTION,
+} from '../utils/profilePdfExporter';
+import {
+  ArrowLeft,
+  ExternalLink,
+  Award,
+  Check,
+  Sparkles,
+  Clock,
+  CheckCircle2,
   CircleDot,
-  Layers
+  Layers,
+  Download,
+  FileCheck2
 } from 'lucide-react';
 
 interface StudentProfilePageProps {
@@ -32,87 +38,87 @@ const DEFAULT_10_LABS: Array<{
   category: string;
   estimatedHours: string;
 }> = [
-  {
-    id: 1,
-    courseNumber: '01',
-    title: 'The Basics of Google Cloud Compute',
-    url: 'https://www.skills.google/course_templates/754',
-    category: 'Compute & Infrastructure',
-    estimatedHours: '4h',
-  },
-  {
-    id: 2,
-    courseNumber: '02',
-    title: 'Configure Service Accounts and IAM Roles for Google Cloud',
-    url: 'https://www.skills.google/course_templates/702',
-    category: 'Security & IAM',
-    estimatedHours: '5h',
-  },
-  {
-    id: 3,
-    courseNumber: '03',
-    title: 'Implement Speech and Language Solutions with Pre-trained APIs',
-    url: 'https://www.skills.google/course_templates/689',
-    category: 'AI & Machine Learning',
-    estimatedHours: '4h',
-  },
-  {
-    id: 4,
-    courseNumber: '04',
-    title: 'Develop AI-Powered Prototypes in Google AI Studio',
-    url: 'https://www.skills.google/course_templates/850',
-    category: 'Generative AI',
-    estimatedHours: '3h',
-  },
-  {
-    id: 5,
-    courseNumber: '05',
-    title: 'Analyze Images with the Cloud Vision API',
-    url: 'https://www.skills.google/course_templates/630',
-    category: 'Computer Vision',
-    estimatedHours: '4h',
-  },
-  {
-    id: 6,
-    courseNumber: '06',
-    title: 'Build a Website on Google Cloud',
-    url: 'https://www.skills.google/course_templates/644',
-    category: 'Web & App Hosting',
-    estimatedHours: '5h',
-  },
-  {
-    id: 7,
-    courseNumber: '07',
-    title: 'Create Your First Gemini Enterprise Application',
-    url: 'https://www.skills.google/course_templates/860',
-    category: 'Gemini Enterprise',
-    estimatedHours: '4h',
-  },
-  {
-    id: 8,
-    courseNumber: '08',
-    title: 'Store, Process, and Manage Data on Google Cloud - Console',
-    url: 'https://www.skills.google/course_templates/670',
-    category: 'Cloud Storage & Databases',
-    estimatedHours: '5h',
-  },
-  {
-    id: 9,
-    courseNumber: '09',
-    title: 'Using the Google Cloud Speech API',
-    url: 'https://www.skills.google/course_templates/695',
-    category: 'Speech & Audio AI',
-    estimatedHours: '4h',
-  },
-  {
-    id: 10,
-    courseNumber: '10',
-    title: 'Explore Generative AI in Agent Platform',
-    url: 'https://www.skills.google/course_templates/870',
-    category: 'Autonomous Agents',
-    estimatedHours: '5h',
-  },
-];
+    {
+      id: 1,
+      courseNumber: '01',
+      title: 'The Basics of Google Cloud Compute',
+      url: 'https://www.skills.google/course_templates/754',
+      category: 'Compute & Infrastructure',
+      estimatedHours: '4h',
+    },
+    {
+      id: 2,
+      courseNumber: '02',
+      title: 'Configure Service Accounts and IAM Roles for Google Cloud',
+      url: 'https://www.skills.google/course_templates/702',
+      category: 'Security & IAM',
+      estimatedHours: '5h',
+    },
+    {
+      id: 3,
+      courseNumber: '03',
+      title: 'Implement Speech and Language Solutions with Pre-trained APIs',
+      url: 'https://www.skills.google/course_templates/689',
+      category: 'AI & Machine Learning',
+      estimatedHours: '4h',
+    },
+    {
+      id: 4,
+      courseNumber: '04',
+      title: 'Develop AI-Powered Prototypes in Google AI Studio',
+      url: 'https://www.skills.google/course_templates/850',
+      category: 'Generative AI',
+      estimatedHours: '3h',
+    },
+    {
+      id: 5,
+      courseNumber: '05',
+      title: 'Analyze Images with the Cloud Vision API',
+      url: 'https://www.skills.google/course_templates/630',
+      category: 'Computer Vision',
+      estimatedHours: '4h',
+    },
+    {
+      id: 6,
+      courseNumber: '06',
+      title: 'Build a Website on Google Cloud',
+      url: 'https://www.skills.google/course_templates/644',
+      category: 'Web & App Hosting',
+      estimatedHours: '5h',
+    },
+    {
+      id: 7,
+      courseNumber: '07',
+      title: 'Create Your First Gemini Enterprise Application',
+      url: 'https://www.skills.google/course_templates/860',
+      category: 'Gemini Enterprise',
+      estimatedHours: '4h',
+    },
+    {
+      id: 8,
+      courseNumber: '08',
+      title: 'Store, Process, and Manage Data on Google Cloud - Console',
+      url: 'https://www.skills.google/course_templates/670',
+      category: 'Cloud Storage & Databases',
+      estimatedHours: '5h',
+    },
+    {
+      id: 9,
+      courseNumber: '09',
+      title: 'Using the Google Cloud Speech API',
+      url: 'https://www.skills.google/course_templates/695',
+      category: 'Speech & Audio AI',
+      estimatedHours: '4h',
+    },
+    {
+      id: 10,
+      courseNumber: '10',
+      title: 'Explore Generative AI in Agent Platform',
+      url: 'https://www.skills.google/course_templates/870',
+      category: 'Autonomous Agents',
+      estimatedHours: '5h',
+    },
+  ];
 
 export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
   student,
@@ -122,13 +128,13 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
   // Use official courses or fallback to 10 standard labs
   const baseLabs = (officialCourses && officialCourses.length >= 10)
     ? officialCourses.slice(0, 10).map((c, i) => ({
-        id: c.id,
-        courseNumber: String(i + 1).padStart(2, '0'),
-        title: c.title,
-        url: c.url,
-        category: c.category || 'Google Cloud',
-        estimatedHours: c.estimatedHours || '4h',
-      }))
+      id: c.id,
+      courseNumber: String(i + 1).padStart(2, '0'),
+      title: c.title,
+      url: c.url,
+      category: c.category || 'Google Cloud',
+      estimatedHours: c.estimatedHours || '4h',
+    }))
     : DEFAULT_10_LABS;
 
   // Student's completed badges set (case-insensitive for robust matching)
@@ -161,8 +167,8 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
   }
 
   // Active / Selected lab for spotlight card (defaults to the first completed lab, or latest, or Lab #1)
-  const defaultSelectedIndex = labs.findIndex(l => l.isCompleted) !== -1 
-    ? labs.findIndex(l => l.isCompleted) 
+  const defaultSelectedIndex = labs.findIndex(l => l.isCompleted) !== -1
+    ? labs.findIndex(l => l.isCompleted)
     : 0;
   const [selectedLabIndex, setSelectedLabIndex] = useState<number>(defaultSelectedIndex);
   const activeLab = labs[selectedLabIndex] || labs[0];
@@ -171,25 +177,25 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
   const hasGoldMilestone = completedCount >= 5;
   const trackTheme = hasGoldMilestone
     ? {
-        header: 'bg-gradient-to-br from-amber-400 to-yellow-600 shadow-amber-500/20',
-        points: 'bg-amber-50 text-amber-800 border-amber-200',
-        dot: 'bg-gradient-to-br from-amber-400 to-yellow-600',
-        line: 'bg-gradient-to-r from-amber-400 to-yellow-500',
-        circle: 'bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-700 text-white shadow-[0_6px_18px_rgba(217,119,6,0.38)] ring-4 ring-amber-100 border border-amber-300',
-        check: 'text-amber-700',
-        text: 'text-amber-800',
-        label: 'Completed Lab (Gold)',
-      }
+      header: 'bg-gradient-to-br from-amber-400 to-yellow-600 shadow-amber-500/20',
+      points: 'bg-amber-50 text-amber-800 border-amber-200',
+      dot: 'bg-gradient-to-br from-amber-400 to-yellow-600',
+      line: 'bg-gradient-to-r from-amber-400 to-yellow-500',
+      circle: 'bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-700 text-white shadow-[0_6px_18px_rgba(217,119,6,0.38)] ring-4 ring-amber-100 border border-amber-300',
+      check: 'text-amber-700',
+      text: 'text-amber-800',
+      label: 'Completed Lab (Gold)',
+    }
     : {
-        header: 'bg-gradient-to-br from-emerald-500 to-green-600 shadow-emerald-500/20',
-        points: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        dot: 'bg-gradient-to-br from-emerald-500 to-green-600',
-        line: 'bg-gradient-to-r from-emerald-500 to-green-500',
-        circle: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-green-700 text-white shadow-[0_6px_18px_rgba(16,185,129,0.38)] ring-4 ring-emerald-100 border border-emerald-400',
-        check: 'text-emerald-600',
-        text: 'text-emerald-700',
-        label: 'Completed Lab (Green)',
-      };
+      header: 'bg-gradient-to-br from-emerald-500 to-green-600 shadow-emerald-500/20',
+      points: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      dot: 'bg-gradient-to-br from-emerald-500 to-green-600',
+      line: 'bg-gradient-to-r from-emerald-500 to-green-500',
+      circle: 'bg-gradient-to-br from-emerald-500 via-emerald-600 to-green-700 text-white shadow-[0_6px_18px_rgba(16,185,129,0.38)] ring-4 ring-emerald-100 border border-emerald-400',
+      check: 'text-emerald-600',
+      text: 'text-emerald-700',
+      label: 'Completed Lab (Green)',
+    };
 
   // Achievement title based on milestone and badge points
   const getAchievementTitle = (s: Student) => {
@@ -202,8 +208,8 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
 
   return (
     <div className="space-y-6 pt-20 sm:pt-24 pb-16">
-      {/* BACK NAVIGATION */}
-      <div className="flex items-center justify-between">
+      {/* BACK NAVIGATION & DOWNLOAD PROFILE PDF */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <button
           onClick={onBack}
           className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-amber-700 transition-colors cursor-pointer"
@@ -212,10 +218,34 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
           <span>Back to Leaderboard</span>
         </button>
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FDD35B]/20 text-amber-950 border border-[#FDD35B]/60 shadow-2xs">
-          <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-          <span>Google Cloud Learner Profile</span>
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              downloadStudentProfilePdf({
+                student,
+                achievementTitle: getAchievementTitle(student),
+                labs: labs.map(l => ({
+                  courseNumber: l.courseNumber,
+                  title: l.title,
+                  category: l.category,
+                  estimatedHours: l.estimatedHours,
+                  url: l.url,
+                  isCompleted: l.isCompleted,
+                })),
+              })
+            }
+            className="neo-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black active:scale-95 transition-all cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download Profile PDF</span>
+          </button>
+
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FDD35B]/20 text-amber-950 border border-[#FDD35B]/60 shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+            <span>Google Cloud Learner Profile</span>
+          </span>
+        </div>
       </div>
 
       {/* PROFILE HEADER HERO (NEOMORPHIC GLASS FLUID CARD) */}
@@ -273,8 +303,8 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
             </div>
           </div>
 
-          {/* Overall Points and Progress Ring */}
-          <div className="flex items-center gap-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 shrink-0 w-full md:w-auto justify-between md:justify-start shadow-xs">
+          {/* Overall Points and Gold Verified Ring */}
+          <div className="flex items-center gap-5 p-4 rounded-2xl bg-[#FAF6EC]/90 border border-[#FDD35B]/60 shrink-0 w-full md:w-auto justify-between md:justify-start shadow-[inset_1px_1px_4px_rgba(255,255,255,0.9),3px_3px_10px_#E8DEC7]">
             <div className="space-y-0.5">
               <span className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">
                 VERIFIED POINTS
@@ -282,21 +312,30 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
               <div className="text-3xl font-black font-mono text-slate-900">
                 {student.points}
               </div>
-              <span className="text-[11px] text-amber-900 font-bold">
+              <span className="text-[11px] text-[#C89B1D] font-extrabold">
                 {student.skillBadgeCount} Badges • {student.milestone}
               </span>
             </div>
 
             <ProgressRing
               progress={badgePercentage}
-              size={70}
+              size={76}
               strokeWidth={7}
-              color="#10B981"
-              backgroundColor="#E2E8F0"
+              color="#C89B1D"
+              backgroundColor="#EFE4CA"
               showLabel={true}
-              subLabel="Badges"
+              label="Verified"
+              subLabel={`${badgePercentage}%`}
+              labelClassName="text-[11px] font-black text-[#C89B1D] tracking-tight leading-none"
+              subLabelClassName="text-[9px] font-bold text-amber-900 leading-tight mt-0.5"
             />
           </div>
+        </div>
+
+        {/* Official Report Attribution Notice */}
+        <div className="mt-4 pt-3 border-t border-amber-200/60 flex items-center gap-2 text-[11px] sm:text-xs font-semibold text-amber-950/90">
+          <FileCheck2 className="w-4 h-4 text-[#C89B1D] shrink-0" />
+          <span>{OFFICIAL_REPORT_ATTRIBUTION}</span>
         </div>
       </div>
 
@@ -390,7 +429,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
           <div className="relative mb-8 sm:mb-10">
             {/* Connecting progress track line */}
             <div className="absolute top-1/2 left-6 right-6 -translate-y-1/2 h-2.5 bg-slate-200/80 rounded-full z-0 hidden sm:block">
-              <div 
+              <div
                 className={`h-full rounded-full transition-all duration-500 ${trackTheme.line}`}
                 style={{
                   width: `${Math.min(100, (Math.min(completedCount, 5) / 5) * 100)}%`
@@ -403,8 +442,8 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
               {labs.slice(0, 5).map((lab, i) => {
                 const isSelected = selectedLabIndex === i;
                 return (
-                  <div 
-                    key={lab.id} 
+                  <div
+                    key={lab.id}
                     className="flex flex-col items-center group relative cursor-pointer"
                     onMouseEnter={() => setSelectedLabIndex(i)}
                     onClick={() => setSelectedLabIndex(i)}
@@ -416,9 +455,8 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                           <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">
                             Lab #{lab.courseNumber}
                           </span>
-                          <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-full ${
-                            lab.isCompleted ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300'
-                          }`}>
+                          <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-full ${lab.isCompleted ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300'
+                            }`}>
                             {lab.isCompleted ? '✓ Completed (+50 pts)' : 'Pending'}
                           </span>
                         </div>
@@ -434,12 +472,11 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                     </div>
 
                     {/* CIRCLE PIN WITH NUMBER */}
-                    <div 
-                      className={`w-11 h-11 sm:w-16 sm:h-16 rounded-full flex flex-col items-center justify-center transition-all duration-300 group-hover:scale-110 relative ${
-                        lab.isCompleted
-                          ? trackTheme.circle
-                          : 'bg-slate-100 text-slate-400 border-2 border-dashed border-slate-300 shadow-inner'
-                      } ${isSelected ? 'ring-4 ring-blue-400 scale-105' : ''}`}
+                    <div
+                      className={`w-11 h-11 sm:w-16 sm:h-16 rounded-full flex flex-col items-center justify-center transition-all duration-300 group-hover:scale-110 relative ${lab.isCompleted
+                        ? trackTheme.circle
+                        : 'bg-slate-100 text-slate-400 border-2 border-dashed border-slate-300 shadow-inner'
+                        } ${isSelected ? 'ring-4 ring-blue-400 scale-105' : ''}`}
                     >
                       {/* Top checkmark badge for completed labs */}
                       {lab.isCompleted && (
@@ -477,7 +514,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
           <div className="relative mt-4 sm:mt-6">
             {/* Connecting progress track line */}
             <div className="absolute top-1/2 left-6 right-6 -translate-y-1/2 h-2.5 bg-slate-200/80 rounded-full z-0 hidden sm:block">
-              <div 
+              <div
                 className={`h-full rounded-full transition-all duration-500 ${trackTheme.line}`}
                 style={{
                   width: `${completedCount > 5 ? Math.min(100, ((completedCount - 5) / 5) * 100) : 0}%`
@@ -491,8 +528,8 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                 const actualIndex = i + 5;
                 const isSelected = selectedLabIndex === actualIndex;
                 return (
-                  <div 
-                    key={lab.id} 
+                  <div
+                    key={lab.id}
                     className="flex flex-col items-center group relative cursor-pointer"
                     onMouseEnter={() => setSelectedLabIndex(actualIndex)}
                     onClick={() => setSelectedLabIndex(actualIndex)}
@@ -504,9 +541,8 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                           <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">
                             Lab #{lab.courseNumber}
                           </span>
-                          <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-full ${
-                            lab.isCompleted ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300'
-                          }`}>
+                          <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-full ${lab.isCompleted ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300'
+                            }`}>
                             {lab.isCompleted ? '✓ Completed (+50 pts)' : 'Pending'}
                           </span>
                         </div>
@@ -522,12 +558,11 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
                     </div>
 
                     {/* CIRCLE PIN WITH NUMBER */}
-                    <div 
-                      className={`w-11 h-11 sm:w-16 sm:h-16 rounded-full flex flex-col items-center justify-center transition-all duration-300 group-hover:scale-110 relative ${
-                        lab.isCompleted
-                          ? trackTheme.circle
-                          : 'bg-slate-100 text-slate-400 border-2 border-dashed border-slate-300 shadow-inner'
-                      } ${isSelected ? 'ring-4 ring-blue-400 scale-105' : ''}`}
+                    <div
+                      className={`w-11 h-11 sm:w-16 sm:h-16 rounded-full flex flex-col items-center justify-center transition-all duration-300 group-hover:scale-110 relative ${lab.isCompleted
+                        ? trackTheme.circle
+                        : 'bg-slate-100 text-slate-400 border-2 border-dashed border-slate-300 shadow-inner'
+                        } ${isSelected ? 'ring-4 ring-blue-400 scale-105' : ''}`}
                     >
                       {/* Top checkmark badge for completed labs */}
                       {lab.isCompleted && (
@@ -564,11 +599,10 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
         <div className="p-4 sm:p-5 rounded-2xl bg-white shadow-inner border border-slate-200/80 transition-all space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
-              <span className={`w-8 h-8 rounded-xl font-mono font-black text-xs flex items-center justify-center shrink-0 shadow-xs ${
-                activeLab.isCompleted
-                  ? 'bg-emerald-500 text-white'
-                  : 'bg-slate-200 text-slate-600'
-              }`}>
+              <span className={`w-8 h-8 rounded-xl font-mono font-black text-xs flex items-center justify-center shrink-0 shadow-xs ${activeLab.isCompleted
+                ? 'bg-emerald-500 text-white'
+                : 'bg-slate-200 text-slate-600'
+                }`}>
                 {activeLab.courseNumber}
               </span>
               <div>
@@ -582,11 +616,10 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
             </div>
 
             <div className="flex items-center gap-2 self-start sm:self-auto">
-              <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold ${
-                activeLab.isCompleted
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  : 'bg-slate-100 text-slate-500 border border-slate-200'
-              }`}>
+              <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold ${activeLab.isCompleted
+                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                : 'bg-slate-100 text-slate-500 border border-slate-200'
+                }`}>
                 {activeLab.isCompleted ? (
                   <>
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />

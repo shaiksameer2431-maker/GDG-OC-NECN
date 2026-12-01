@@ -60,11 +60,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
     <>
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-2.5 sm:px-4 pt-2.5 sm:pt-4 transition-all duration-300 pointer-events-none">
         <nav
-          className={`pointer-events-auto flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 lg:px-6 py-2 sm:py-2.5 rounded-full border transition-all duration-300 max-w-6xl w-full overflow-hidden ${
-            isScrolled
-              ? 'bg-[#FFFDF7]/95 backdrop-blur-2xl border-amber-300/60 shadow-[0_4px_24px_-2px_rgba(253,211,91,0.25)]'
-              : 'bg-[#FAF6EC]/95 backdrop-blur-xl border-amber-300/50 shadow-[6px_6px_18px_#E8DEC7,-6px_-6px_18px_#FFFDF7]'
-          }`}
+          className={`pointer-events-auto flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 lg:px-6 py-2 sm:py-2.5 rounded-full border transition-all duration-300 max-w-6xl w-full overflow-hidden ${isScrolled
+            ? 'bg-[#FFFDF7]/95 backdrop-blur-2xl border-amber-300/60 shadow-[0_4px_24px_-2px_rgba(253,211,91,0.25)]'
+            : 'bg-[#FAF6EC]/95 backdrop-blur-xl border-amber-300/50 shadow-[6px_6px_18px_#E8DEC7,-6px_-6px_18px_#FFFDF7]'
+            }`}
         >
           {/* Brand / Logo */}
           <button
@@ -86,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
             {/* Adaptive Brand Typography across breakpoints */}
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span 
+                <span
                   className="text-xs sm:text-xs lg:text-sm font-black tracking-tight text-[#C89B1D] whitespace-nowrap select-none transition-all"
                 >
                   <span className="hidden min-[380px]:inline">NECN </span>CLOUD CHAMPIONS
@@ -111,11 +110,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link.id)}
-                  className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] xl:text-xs font-bold transition-all duration-200 select-none shrink-0 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#FDD35B] via-[#FED45C] to-[#E5B833] text-amber-950 font-black shadow-[0_2px_12px_rgba(253,211,91,0.5)] border border-[#FFE88D]'
-                      : 'text-slate-700 hover:text-amber-950 hover:bg-[#FDD35B]/20 active:scale-95'
-                  }`}
+                  className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-full text-[11px] xl:text-xs font-bold transition-all duration-200 select-none shrink-0 ${isActive
+                    ? 'bg-gradient-to-r from-[#FDD35B] via-[#FED45C] to-[#E5B833] text-amber-950 font-black shadow-[0_2px_12px_rgba(253,211,91,0.5)] border border-[#FFE88D]'
+                    : 'text-slate-700 hover:text-amber-950 hover:bg-[#FDD35B]/20 active:scale-95'
+                    }`}
                 >
                   <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-amber-950 stroke-[2.5]' : 'text-slate-500'}`} />
                   <span className="whitespace-nowrap">
@@ -186,11 +184,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
               <button
                 key={link.id}
                 onClick={() => handleNavClick(link.id)}
-                className={`flex items-center justify-between px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all select-none ${
-                  isActive
-                    ? 'neo-pressed text-amber-950 font-black'
-                    : 'neo-btn text-slate-700 hover:text-amber-950 active:scale-98'
-                }`}
+                className={`flex items-center justify-between px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all select-none ${isActive
+                  ? 'neo-pressed text-amber-950 font-black'
+                  : 'neo-btn text-slate-700 hover:text-amber-950 active:scale-98'
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <div className={`p-1.5 rounded-xl ${isActive ? 'bg-gradient-to-r from-[#FDD35B] to-[#E5B833] text-amber-950 shadow-xs' : 'bg-amber-100/60 text-slate-600'}`}>
