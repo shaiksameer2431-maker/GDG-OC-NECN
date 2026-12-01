@@ -29,8 +29,9 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
   officialCourses,
   onSelectStudent
 }) => {
-  const milestone3Champions = students.filter(s => s.milestone === 'Milestone 3');
-  const bronzeAchieversCount = students.filter(s => (s.skillBadgeCount || 0) >= 5).length;
+  const milestone2Champions = students.filter(s => s.skillBadgeCount >= 10 || s.milestone === 'Milestone 2');
+  const goldAchieversCount = students.filter(s => (s.skillBadgeCount || 0) >= 5).length;
+  const totalSkillBadgesEarned = stats.totalSkillBadges || students.reduce((sum, s) => sum + (s.skillBadgeCount || 0), 0);
   const goldAchievers = students
     .filter(s => (s.skillBadgeCount || 0) >= 5)
     .sort((a, b) => a.rank - b.rank);
@@ -39,14 +40,14 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
     { name: 'Silver Milestone', threshold: '3+ Labs completed', completedCount: '100 students completed', tier: 'silver' },
     { name: 'Bronze Milestone', threshold: '1+ Lab completed', completedCount: '50 students completed', tier: 'bronze' },
   ];
-  const bronzeTargetPercentage = Math.round((bronzeAchieversCount / 50) * 100);
+  const goldTargetPercentage = Math.round((goldAchieversCount / 280) * 100);
 
   // Configured Reward Tiers for Google Cloud Learn with Communities
   const rewardTiers = [
     {
       id: 'tier-3',
       name: 'Complete 10 Skill Badges',
-      milestone: 'Milestone 3',
+      milestone: 'Milestone 2',
       badgeCount: '10 Badges',
       rewardHeadline: 'Earn an exclusive Developer Kit with a T-Shirt.',
       accentBg: 'bg-emerald-500/10 text-emerald-800 border-emerald-300',
@@ -63,7 +64,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
     {
       id: 'tier-2',
       name: 'Complete 5 Skill Badges',
-      milestone: 'Milestone 2',
+      milestone: 'Milestone 1',
       badgeCount: '5 Badges',
       rewardHeadline: 'Earn an official branded Water Bottle.',
       accentBg: 'bg-amber-500/10 text-amber-800 border-amber-300',
@@ -162,7 +163,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
               <div className="flex items-center gap-3">
                 <Avatar name={student.fullName} size="md" />
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-black text-amber-800">{student.fullName}</h3>
+                  <h3 className="truncate text-sm font-black text-[#C89B1D]">{student.fullName}</h3>
                   <p className="text-[11px] font-mono text-slate-500">{student.points} pts</p>
                 </div>
                 <img src={goldMilestoneMedal} alt="Gold milestone" className="h-10 w-10 object-contain drop-shadow-[0_3px_4px_rgba(113,70,0,0.24)]" />
@@ -176,57 +177,61 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
         </div>
       </section>
 
-      {/* OFFICIAL GDG ON CAMPUS CHAPTER BRONZE MILESTONE ANNOUNCEMENT */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#FFFDF7] via-[#FAF5E8] to-[#FFFDF7] border border-amber-300/80 p-5 sm:p-6 shadow-[8px_8px_20px_#E8DEC7,-8px_-8px_20px_#FFFDF7]">
+      {/* OFFICIAL GDG ON CAMPUS CHAPTER GOLD MILESTONE ANNOUNCEMENT */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#FFFDF7] via-[#FAF5E8] to-[#FFFDF7] border border-[#FDD35B]/70 p-5 sm:p-6 shadow-[8px_8px_20px_#E8DEC7,-8px_-8px_20px_#FFFDF7]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-900 border border-amber-400/40">
-              <span>✦</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#FDD35B]/20 text-amber-950 border border-[#FDD35B]/50">
+              <span className="text-[#C89B1D]">✦</span>
               <span>OFFICIAL COMMUNITY MILESTONE</span>
-              <span className="text-amber-400">•</span>
+              <span className="text-[#C89B1D]">•</span>
               <span>GDG ON CAMPUS NECN</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black italic text-[#7A4320] tracking-tight uppercase">
-              BRONZE MILESTONE ACHIEVED
+            <h3 className="text-xl sm:text-2xl font-black italic text-[#C89B1D] tracking-tight uppercase">
+              GOLD MILESTONE ACHIEVED
             </h3>
             <p className="text-xs sm:text-sm font-semibold text-slate-600">
-              <strong className="text-slate-900">50+ Students Completed 5 Badges!</strong>
+              <strong className="text-slate-900">280+ Students Completed 5+ Badges ({totalSkillBadgesEarned.toLocaleString()} Total Badges)!</strong>
               <span className="mx-2 text-slate-300">|</span>
               Together, we <span className="text-[#4285F4] font-bold">Learn.</span> We <span className="text-[#EA4335] font-bold">Build.</span> We <span className="text-[#34A853] font-bold">Grow.</span>
             </p>
           </div>
-          <div className="shrink-0 flex items-center gap-3">
-            <div className="px-4 py-2 rounded-xl bg-white/90 border border-amber-300/50 shadow-xs text-center">
-              <span className="block text-lg font-black text-[#7A4320]">{bronzeAchieversCount}</span>
+          <div className="shrink-0 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="px-4 py-2 rounded-xl bg-white/95 border border-[#FDD35B]/60 shadow-xs text-center">
+              <span className="block text-lg font-black text-[#C89B1D]">{goldAchieversCount}</span>
               <span className="text-[10px] font-bold text-slate-500 uppercase">Achievers (5+ Badges)</span>
             </div>
+            <div className="px-4 py-2 rounded-xl bg-white/95 border border-[#FDD35B]/60 shadow-xs text-center">
+              <span className="block text-lg font-black text-[#C89B1D]">{totalSkillBadgesEarned.toLocaleString()}</span>
+              <span className="text-[10px] font-bold text-slate-500 uppercase">Skill Badges</span>
+            </div>
             <div className="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
-              <span className="block text-xs font-bold text-emerald-800">{bronzeTargetPercentage}%</span>
+              <span className="block text-xs font-bold text-emerald-800">{goldTargetPercentage}%</span>
               <span className="text-[10px] font-semibold text-emerald-600">Target Unlocked</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* WALL OF CHAMPIONS - MILESTONE 3 LEADERS (NEOMORPHIC CARDS) */}
+      {/* WALL OF CHAMPIONS - MILESTONE 2 LEADERS (NEOMORPHIC CARDS) */}
       <section className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 uppercase tracking-wider">
               <Flame className="w-4 h-4 text-amber-500" />
-              <span>WALL OF CHAMPIONS (MILESTONE 3)</span>
+              <span>WALL OF CHAMPIONS (MILESTONE 2)</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              Elite 10-Badge Master Achievers ({milestone3Champions.length})
+              Elite 10-Badge Master Achievers ({milestone2Champions.length})
             </h2>
           </div>
           <span className="text-xs text-amber-800 font-mono font-bold bg-amber-50 px-3 py-1 rounded-full border border-amber-200 shadow-2xs">
-            Maximum 820 Points Tier
+            Maximum 720 Points Tier
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {milestone3Champions.map(champ => (
+          {milestone2Champions.map(champ => (
             <div
               key={champ.id}
               onClick={() => onSelectStudent(champ.id)}
@@ -236,7 +241,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
                 <div className="flex items-center gap-3 min-w-0">
                   <Avatar name={champ.fullName} rank={champ.rank} size="md" />
                   <div className="min-w-0">
-                    <h3 className="text-xs font-extrabold text-[#FED45C] drop-shadow-[0_1px_1.5px_rgba(100,70,0,0.35)] transition-colors truncate">
+                    <h3 className="text-xs font-extrabold text-[#C89B1D] group-hover:text-[#A67F12] transition-colors truncate">
                       {champ.fullName}
                     </h3>
                     <span className="text-[10px] font-mono text-slate-500 block truncate">

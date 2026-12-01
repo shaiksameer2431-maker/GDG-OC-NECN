@@ -193,9 +193,9 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
 
   // Achievement title based on milestone and badge points
   const getAchievementTitle = (s: Student) => {
-    if (s.skillBadgeCount >= 10 || s.milestone === 'Milestone 3') return 'Google Cloud Architect';
-    if (s.skillBadgeCount >= 5 || s.milestone === 'Milestone 2') return 'Cloud Specialist';
-    if (s.skillBadgeCount >= 2 || s.milestone === 'Milestone 1') return 'Cloud Practitioner';
+    if (s.skillBadgeCount >= 10 || s.milestone === 'Milestone 2' || s.milestone === 'Milestone 3') return 'Google Cloud Architect';
+    if (s.skillBadgeCount >= 5 || s.milestone === 'Milestone 1') return 'Cloud Specialist';
+    if (s.skillBadgeCount >= 2) return 'Cloud Practitioner';
     if (s.redemptionStatus === 'Redeemed') return 'Cloud Explorer';
     return 'Registered Learner';
   };
@@ -226,7 +226,7 @@ export const StudentProfilePage: React.FC<StudentProfilePageProps> = ({
 
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#FED45C] drop-shadow-[0_1px_1.5px_rgba(100,70,0,0.35)] tracking-tight">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#C89B1D] tracking-tight">
                   {student.fullName}
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FDD35B]/25 text-amber-950 border border-[#FDD35B]/60 shadow-2xs">

@@ -62,9 +62,9 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
     }
 
     const activeLearners = cumulativeCounts[1] || 0; // >= 1 badge
-    const milestone3Count = exactCounts[10] || 0; // 10 badges
-    const milestone2Count = cumulativeCounts[5] || 0; // >= 5 badges
-    const milestone1Count = cumulativeCounts[3] || 0; // >= 3 badges
+    const milestone2Count = exactCounts[10] || 0; // 10 badges (Milestone 2)
+    const milestone1PlusCount = cumulativeCounts[5] || 0; // >= 5 badges (Milestone 1+)
+    const milestone3PlusCount = cumulativeCounts[3] || 0; // >= 3 badges
 
     // 3. Course badge-by-badge completion counts (Courses 01 to 10)
     const courseBreakdown = officialCourses.map(course => {
@@ -89,9 +89,9 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
       totalStudents,
       totalBadgesSum,
       activeLearners,
-      milestone3Count,
       milestone2Count,
-      milestone1Count,
+      milestone1PlusCount,
+      milestone3PlusCount,
       exactCounts,
       cumulativeCounts,
       courseBreakdown
@@ -102,7 +102,7 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
   const getTierMeta = (count: number) => {
     if (count === 10) {
       return {
-        label: 'Milestone 3 (Elite)',
+        label: 'Milestone 2 (10 Badges)',
         bg: 'bg-emerald-50 text-emerald-800 border-emerald-300',
         badgeBg: 'bg-emerald-600',
         barGradient: 'from-emerald-500 via-teal-500 to-cyan-500',
@@ -112,7 +112,7 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
     }
     if (count >= 5) {
       return {
-        label: count === 5 ? 'Milestone 2 (Unlocked)' : 'Advanced (6-9)',
+        label: count === 5 ? 'Milestone 1 (Unlocked)' : 'Milestone 1 (6-9)',
         bg: 'bg-amber-50 text-amber-800 border-amber-300',
         badgeBg: 'bg-amber-600',
         barGradient: 'from-amber-500 via-orange-500 to-yellow-500',
@@ -122,12 +122,12 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
     }
     if (count >= 3) {
       return {
-        label: count === 3 ? 'Milestone 1 (Unlocked)' : 'Intermediate (4)',
-        bg: 'bg-blue-50 text-blue-800 border-blue-300',
-        badgeBg: 'bg-blue-600',
-        barGradient: 'from-blue-500 via-indigo-500 to-sky-500',
+        label: count === 3 ? 'In Progress (3)' : 'In Progress (4)',
+        bg: 'bg-[#FDD35B]/20 text-amber-950 border-[#FDD35B]/60',
+        badgeBg: 'bg-[#C89B1D]',
+        barGradient: 'from-[#FDD35B] via-[#FED45C] to-[#C89B1D]',
         icon: Award,
-        perk: 'Certificate of Cloud Excellence'
+        perk: '5 Badges unlocks Milestone 1'
       };
     }
     return {
@@ -257,45 +257,45 @@ export const BadgeAnalyticsReport: React.FC<BadgeAnalyticsReportProps> = ({
           </p>
         </div>
 
-        {/* Metric 3: Milestone 3 (10 Badges) */}
+        {/* Metric 3: Milestone 2 (10 Badges) */}
         <div className="p-3.5 sm:p-4 rounded-2xl bg-white/90 border border-slate-200/60 shadow-[inset_1px_1px_3px_#FFFFFF,3px_3px_10px_#D0DCED] space-y-1">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
-              10-Badge Masters
+              10-Badge Masters (M2)
             </span>
             <div className="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200/60">
               <Crown className="w-4 h-4" />
             </div>
           </div>
           <div className="text-xl sm:text-2xl font-black text-emerald-700 font-mono">
-            {analytics.milestone3Count}{' '}
-            <span className="text-xs font-semibold text-slate-500">
-              ({Math.round((analytics.milestone3Count / analytics.totalStudents) * 1000) / 10}%)
-            </span>
-          </div>
-          <p className="text-[11px] text-emerald-600 font-medium truncate">
-            Completed all 10 official badges
-          </p>
-        </div>
-
-        {/* Metric 4: Milestone 2 Tier (>= 5 Badges) */}
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-white/90 border border-slate-200/60 shadow-[inset_1px_1px_3px_#FFFFFF,3px_3px_10px_#D0DCED] space-y-1">
-          <div className="flex items-center justify-between text-slate-500">
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
-              5+ Badges (M2+)
-            </span>
-            <div className="w-7 h-7 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-200/60">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-xl sm:text-2xl font-black text-purple-700 font-mono">
             {analytics.milestone2Count}{' '}
             <span className="text-xs font-semibold text-slate-500">
               ({Math.round((analytics.milestone2Count / analytics.totalStudents) * 1000) / 10}%)
             </span>
           </div>
-          <p className="text-[11px] text-purple-600 font-medium truncate">
-            Bronze Milestone Chapter Target Met!
+          <p className="text-[11px] text-emerald-600 font-medium truncate">
+            Completed all 10 official badges (Milestone 2)
+          </p>
+        </div>
+
+        {/* Metric 4: Milestone 1 Tier (>= 5 Badges) */}
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-white/90 border border-slate-200/60 shadow-[inset_1px_1px_3px_#FFFFFF,3px_3px_10px_#D0DCED] space-y-1">
+          <div className="flex items-center justify-between text-slate-500">
+            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+              5+ Badges (Gold Tier)
+            </span>
+            <div className="w-7 h-7 rounded-xl bg-[#FDD35B]/20 text-[#C89B1D] flex items-center justify-center border border-[#FDD35B]/50">
+              <CheckCircle2 className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="text-xl sm:text-2xl font-black text-[#C89B1D] font-mono">
+            {analytics.milestone1PlusCount}{' '}
+            <span className="text-xs font-semibold text-slate-500">
+              ({Math.round((analytics.milestone1PlusCount / analytics.totalStudents) * 1000) / 10}%)
+            </span>
+          </div>
+          <p className="text-[11px] text-[#C89B1D] font-semibold truncate">
+            Gold Milestone Chapter Target Met!
           </p>
         </div>
       </div>

@@ -15,7 +15,7 @@ export const AboutPage: React.FC = () => {
     },
     {
       q: "How are student rankings calculated on the leaderboard?",
-      a: "Rankings are deterministic and based strictly on verified achievements: Milestone 3 awards 300 pts, Milestone 2 awards 200 pts, Milestone 1 awards 100 pts, and each completed Skill Badge awards 50 pts, plus profile verification bonuses. Verified cohort access code redemption is required for top podium placement."
+      a: "Rankings are deterministic and based strictly on verified achievements: Milestone 2 (10 Skill Badges) awards 200 pts, Milestone 1 (5+ Skill Badges) awards 100 pts, and each completed Skill Badge awards 50 pts, plus profile verification bonuses. Verified cohort access code redemption is required for top podium placement."
     },
     {
       q: "Why do some course modules show as 'Not Tracked'?",

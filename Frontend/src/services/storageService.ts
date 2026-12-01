@@ -241,16 +241,32 @@ class StorageService {
     };
   }
 
+  // Derive Milestone tier consistently: 10+ badges -> Milestone 2, 5+ badges -> Milestone 1
+  private deriveMilestone(badgeCount: number, explicitMilestone?: string): Student['milestone'] {
+    if (explicitMilestone && explicitMilestone !== 'No Milestone') {
+      return explicitMilestone as Student['milestone'];
+    }
+    if (badgeCount >= 10) return 'Milestone 2';
+    if (badgeCount >= 5) return 'Milestone 1';
+    return 'No Milestone';
+  }
+
   // Update a student record
   public updateStudent(updatedStudent: Partial<Student> & { id: string }): boolean {
     const idx = this.students.findIndex(s => s.id === updatedStudent.id);
     if (idx === -1) return false;
 
-    this.students[idx] = {
+    const merged = {
       ...this.students[idx],
       ...updatedStudent,
       updatedAt: new Date().toISOString()
     };
+
+    if (updatedStudent.skillBadgeCount !== undefined && updatedStudent.milestone === undefined) {
+      merged.milestone = this.deriveMilestone(merged.skillBadgeCount);
+    }
+
+    this.students[idx] = merged;
 
     this.recalculateRanks();
     return true;
@@ -456,8 +472,9 @@ class StorageService {
           existingStudent.redemptionStatus = redemptionStatus;
           hasChanges = true;
         }
-        if (milestoneRaw && existingStudent.milestone !== milestoneRaw) {
-          existingStudent.milestone = (milestoneRaw as any) || 'No Milestone';
+        const resolvedMilestone = this.deriveMilestone(badgeCount, milestoneRaw);
+        if (existingStudent.milestone !== resolvedMilestone) {
+          existingStudent.milestone = resolvedMilestone;
           hasChanges = true;
         }
         if (badgeCount !== existingStudent.skillBadgeCount) {
@@ -497,7 +514,7 @@ class StorageService {
           googleDeveloperProfileUrl: devUrl,
           googleDeveloperProfileStatus: devStatus,
           redemptionStatus,
-          milestone: (milestoneRaw as any) || 'No Milestone',
+          milestone: this.deriveMilestone(badgeCount, milestoneRaw),
           gearBadges,
           skillBadgeCount: badgeCount,
           skillBadges: parsedBadges,

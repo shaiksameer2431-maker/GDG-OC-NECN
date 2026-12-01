@@ -208,7 +208,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
               <div className="flex items-center gap-3">
                 <Avatar name={eyeStudent.fullName} size="md" />
                 <div>
-                  <h3 className="text-sm sm:text-base font-extrabold text-[#FED45C] drop-shadow-[0_1px_1.5px_rgba(100,70,0,0.35)] leading-tight">
+                  <h3 className="text-sm sm:text-base font-extrabold text-[#C89B1D] leading-tight">
                     {eyeStudent.fullName}
                   </h3>
                   <span className="text-[10px] font-mono text-slate-400">
@@ -382,9 +382,8 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                   <span>Points Calculation Formula</span>
                 </h4>
                 <ul className="list-disc list-inside space-y-1.5 pl-1 text-slate-600">
-                  <li><strong className="text-emerald-700">Milestone 3 (10 Badges):</strong> +300 points · <em>Earn an exclusive Developer Kit with a T-Shirt</em></li>
-                  <li><strong className="text-amber-700">Milestone 2 (5 Badges):</strong> +200 points · <em>Earn an official branded Water Bottle</em></li>
-                  <li><strong className="text-cyan-700">Milestone 1 (2 Badges):</strong> +100 points</li>
+                  <li><strong className="text-emerald-700">Milestone 2 (10 Badges):</strong> +200 points · <em>Earn an exclusive Developer Kit with a T-Shirt</em></li>
+                  <li><strong className="text-[#C89B1D]">Milestone 1 (5 Badges):</strong> +100 points · <em>Earn an official branded Water Bottle</em></li>
                   <li><strong className="text-amber-800">Industry-Recognized Credentials:</strong> +50 points per completed Skill Badge for resume &amp; LinkedIn</li>
                   <li><strong className="text-emerald-700">Google Skills Profile All Good:</strong> +20 points</li>
                   <li><strong className="text-emerald-700">Google Developer Profile All Good:</strong> +20 points</li>
@@ -399,7 +398,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                 <ol className="list-decimal list-inside space-y-1.5 pl-1 text-slate-600">
                   <li><strong>Higher Total Verified Points</strong></li>
                   <li><strong>Total Verified Skill Badges Completed</strong></li>
-                  <li><strong>Highest Milestone Tier Achieved (M3 &gt; M2 &gt; M1)</strong></li>
+                  <li><strong>Highest Milestone Tier Achieved (M2 &gt; M1)</strong></li>
                   <li><strong>Verified Cohort Access Code Redemption Status:</strong> Students who actively redeemed their official access code are prioritized over unredeemed accounts.</li>
                   <li><strong>Profile Health Status</strong> (All Good profiles prioritized)</li>
                   <li><strong>Deterministic Alphabetical Sorting:</strong> Unambiguous tie-breaker.</li>
@@ -483,9 +482,8 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
               className="neo-inset w-full px-3 py-1.5 sm:py-2 rounded-xl text-xs text-slate-700 focus:outline-none cursor-pointer"
             >
               <option value="all">All Milestones ({stats.totalRegistered || students.length})</option>
-              <option value="Milestone 3">Milestone 3 ({stats.milestone3Count})</option>
-              <option value="Milestone 2">Milestone 2 ({stats.milestone2Count})</option>
-              <option value="Milestone 1">Milestone 1 ({stats.milestone1Count})</option>
+              <option value="Milestone 2">Milestone 2 · 10 Badges ({stats.milestone2Count})</option>
+              <option value="Milestone 1">Milestone 1 · 5+ Badges ({stats.milestone1Count})</option>
               <option value="none">No Milestone ({(stats.totalRegistered || students.length) - (stats.milestone1Count + stats.milestone2Count + stats.milestone3Count)})</option>
             </select>
           </div>
@@ -599,7 +597,7 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                   <div className="flex-1 min-w-0 pr-1">
                     <div className="flex items-center gap-1 truncate">
                       <span 
-                        className="font-extrabold text-xs truncate transition-colors text-[#FED45C] hover:brightness-110 drop-shadow-[0_1px_1.5px_rgba(100,70,0,0.35)]"
+                        className="font-extrabold text-xs truncate transition-colors text-[#C89B1D] hover:text-[#A67F12]"
                         title={student.fullName}
                       >
                         {student.fullName}
@@ -705,8 +703,8 @@ export const LeaderboardPage: React.FC<LeaderboardPageProps> = ({
                           </div>
                           <div className="space-y-0.5 min-w-0">
                             <div className="flex items-center gap-2">
-                              <span 
-                                className="font-extrabold transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block text-[#FED45C] group-hover:brightness-110 drop-shadow-[0_1px_1.5px_rgba(100,70,0,0.35)]"
+                              <span
+                                className="font-extrabold transition-colors whitespace-nowrap truncate max-w-[190px] sm:max-w-xs md:max-w-sm block text-[#C89B1D] group-hover:text-[#A67F12]"
                                 title={student.fullName}
                               >
                                 {student.fullName}

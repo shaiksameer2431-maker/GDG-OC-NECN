@@ -17,25 +17,25 @@ export const MilestonePill: React.FC<MilestonePillProps> = ({ milestone, size = 
         <span
           className={`inline-flex items-center gap-1.5 font-black rounded-full bg-[#FDD35B]/25 text-amber-950 border border-[#FDD35B]/60 shadow-2xs ${sizeClass}`}
         >
-          <Award className={isSm ? 'w-3 h-3 text-amber-700' : 'w-4 h-4 text-amber-700'} />
+          <Award className={isSm ? 'w-3 h-3 text-[#C89B1D]' : 'w-4 h-4 text-[#C89B1D]'} />
           Milestone 3
         </span>
       );
     case 'Milestone 2':
       return (
         <span
-          className={`inline-flex items-center gap-1.5 font-semibold rounded-full bg-blue-50 text-blue-800 border border-blue-200 shadow-sm ${sizeClass}`}
+          className={`inline-flex items-center gap-1.5 font-black rounded-full bg-[#FDD35B]/25 text-amber-950 border border-[#FDD35B]/60 shadow-2xs ${sizeClass}`}
         >
-          <Award className={isSm ? 'w-3 h-3 text-blue-600' : 'w-4 h-4 text-blue-600'} />
+          <Award className={isSm ? 'w-3 h-3 text-[#C89B1D]' : 'w-4 h-4 text-[#C89B1D]'} />
           Milestone 2
         </span>
       );
     case 'Milestone 1':
       return (
         <span
-          className={`inline-flex items-center gap-1.5 font-semibold rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 shadow-sm ${sizeClass}`}
+          className={`inline-flex items-center gap-1.5 font-bold rounded-full bg-amber-50 text-amber-900 border border-amber-300/80 shadow-2xs ${sizeClass}`}
         >
-          <Award className={isSm ? 'w-3 h-3 text-cyan-600' : 'w-4 h-4 text-cyan-600'} />
+          <Award className={isSm ? 'w-3 h-3 text-[#C89B1D]' : 'w-4 h-4 text-[#C89B1D]'} />
           Milestone 1
         </span>
       );

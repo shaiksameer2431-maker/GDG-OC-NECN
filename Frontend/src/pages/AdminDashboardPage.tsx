@@ -154,9 +154,9 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   ];
 
   const milestoneBarData = [
-    { name: 'Milestone 3', count: stats.milestone3Count, fill: '#D97706' },
-    { name: 'Milestone 2', count: stats.milestone2Count, fill: '#2563EB' },
-    { name: 'Milestone 1', count: stats.milestone1Count, fill: '#0891B2' },
+    ...(stats.milestone3Count > 0 ? [{ name: 'Milestone 3', count: stats.milestone3Count, fill: '#B45309' }] : []),
+    { name: 'Milestone 2 (10 Badges)', count: stats.milestone2Count, fill: '#C89B1D' },
+    { name: 'Milestone 1 (5+ Badges)', count: stats.milestone1Count, fill: '#FDD35B' },
     { name: 'No Milestone', count: stats.totalRegistered - stats.totalMilestonesCount, fill: '#94A3B8' }
   ];
 
