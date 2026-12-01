@@ -26,31 +26,73 @@ function getCredlyBadgeMetadata(title: string, fallbackCategory: string): {
 } {
   const t = title.toLowerCase();
   if (t.includes('basics of google cloud compute') || t.includes('build a website')) {
-    return { domain: 'Infrastructure Modernization', levelLabel: 'SKILL BADGE • INTRODUCTORY' };
+    return { domain: 'Infrastructure Modernization', levelLabel: 'SKILL BADGE  •  INTRODUCTORY' };
   }
   if (t.includes('service accounts') || t.includes('iam')) {
-    return { domain: 'Security', levelLabel: 'SKILL BADGE • INTRODUCTORY' };
+    return { domain: 'Security', levelLabel: 'SKILL BADGE  •  INTRODUCTORY' };
   }
-  if (t.includes('prototypes in google ai studio') || t.includes('gemini enterprise') || t.includes('speech and language solutions')) {
-    return { domain: 'Artificial Intelligence', levelLabel: 'SKILL BADGE • INTRODUCTORY' };
+  if (
+    t.includes('prototypes in google ai studio') ||
+    t.includes('gemini enterprise') ||
+    t.includes('speech and language solutions')
+  ) {
+    return { domain: 'Artificial Intelligence', levelLabel: 'SKILL BADGE  •  INTRODUCTORY' };
   }
   if (t.includes('cloud vision') || t.includes('speech api')) {
-    return { domain: 'Machine Learning & AI', levelLabel: 'SKILL BADGE • INTRODUCTORY' };
+    return { domain: 'Machine Learning & AI', levelLabel: 'SKILL BADGE  •  INTRODUCTORY' };
   }
   if (t.includes('store, process, and manage data')) {
-    return { domain: 'Data Management', levelLabel: 'SKILL BADGE • INTRODUCTORY' };
+    return { domain: 'Data Management', levelLabel: 'SKILL BADGE  •  INTRODUCTORY' };
   }
   if (t.includes('agent platform') || t.includes('vertex ai')) {
-    return { domain: 'Machine Learning & AI', levelLabel: 'SKILL BADGE • INTERMEDIATE' };
+    return { domain: 'Machine Learning & AI', levelLabel: 'SKILL BADGE  •  INTERMEDIATE' };
   }
-  return { domain: fallbackCategory || 'Google Cloud', levelLabel: 'SKILL BADGE • INTRODUCTORY' };
+  return { domain: fallbackCategory || 'Google Cloud', levelLabel: 'SKILL BADGE  •  INTRODUCTORY' };
 }
 
 /**
- * Draws a Credly-style Google Cloud Skill Badge certificate card at (x, y)
- * matching the official Google Cloud Credly digital credential design.
+ * Draws centered "Google Cloud" text with authentic per-letter Google brand colors.
  */
-function drawCredlyCertificateCard(
+function drawGoogleCloudHeader(doc: jsPDF, centerX: number, baselineY: number) {
+  const parts: Array<{ text: string; color: [number, number, number]; bold: boolean }> = [
+    { text: 'G', color: [66, 133, 244], bold: true },
+    { text: 'o', color: [234, 67, 53], bold: true },
+    { text: 'o', color: [251, 188, 4], bold: true },
+    { text: 'g', color: [66, 133, 244], bold: true },
+    { text: 'l', color: [52, 168, 83], bold: true },
+    { text: 'e', color: [234, 67, 53], bold: true },
+    { text: ' Cloud', color: [95, 99, 104], bold: false },
+  ];
+
+  doc.setFontSize(10.5);
+  let totalWidth = 0;
+  const widths = parts.map((p) => {
+    doc.setFont('helvetica', p.bold ? 'bold' : 'normal');
+    const w = doc.getTextWidth(p.text);
+    totalWidth += w;
+    return w;
+  });
+
+  let cursorX = centerX - totalWidth / 2;
+  parts.forEach((p, idx) => {
+    doc.setFont('helvetica', p.bold ? 'bold' : 'normal');
+    doc.setTextColor(p.color[0], p.color[1], p.color[2]);
+    doc.text(p.text, cursorX, baselineY);
+    cursorX += widths[idx];
+  });
+}
+
+/**
+ * Draws an exact Google Cloud Skill Badge card matching the official Credly certificate layout:
+ * - Clean white rounded card with subtle slate border
+ * - Multi-color "Google Cloud" header
+ * - Centered dark-grey title
+ * - Centered track domain
+ * - Short centered hairline divider
+ * - "SKILL BADGE • INTRODUCTORY" (or INTERMEDIATE)
+ * - Exact bottom 4-color bar: Red (29.4%), Blue (41.1%), Green (10.3%), Yellow (19.2%)
+ */
+function drawGoogleCloudSkillBadgeCard(
   doc: jsPDF,
   x: number,
   y: number,
@@ -59,98 +101,79 @@ function drawCredlyCertificateCard(
   badge: ProfileLabSummary
 ) {
   const { domain, levelLabel } = getCredlyBadgeMetadata(badge.title, badge.category);
-  const completed = badge.isCompleted;
+  const centerX = x + w / 2;
+  const radius = 2.6;
 
-  // Outer Credly Card Container
+  // Clip interior elements cleanly to the rounded card corners
+  doc.saveGraphicsState();
+  doc.roundedRect(x, y, w, h, radius, radius, null);
+  doc.clip();
+  doc.discardPath();
+
+  // Pure white card background
   doc.setFillColor(255, 255, 255);
-  if (completed) {
-    doc.setDrawColor(229, 184, 51); // Warm Gold border for verified badges
-    doc.setLineWidth(0.5);
-  } else {
-    doc.setDrawColor(226, 232, 240);
-    doc.setLineWidth(0.35);
-  }
-  doc.roundedRect(x, y, w, h, 3, 3, 'FD');
+  doc.rect(x, y, w, h, 'F');
 
-  // Inner Google Cloud Miniature Certificate Graphic
-  const certW = 48;
-  const certH = 26;
-  const certX = x + (w - certW) / 2;
-  const certY = y + 3.5;
+  // Bottom 4-color Google Cloud stripe bar (exact proportions from official Credly card)
+  const barH = 2.1;
+  const barY = y + h - barH;
+  const redW = w * 0.294;
+  const blueW = w * 0.411;
+  const greenW = w * 0.103;
+  const yellowW = w - (redW + blueW + greenW);
 
-  doc.setFillColor(completed ? 255 : 248, completed ? 255 : 250, completed ? 255 : 252);
-  doc.setDrawColor(226, 232, 240);
-  doc.setLineWidth(0.25);
-  doc.roundedRect(certX, certY, certW, certH, 1.2, 1.2, 'FD');
+  doc.setFillColor(234, 67, 53); // Red #EA4335
+  doc.rect(x, barY, redW + 0.15, barH + 0.5, 'F');
+  doc.setFillColor(66, 133, 244); // Blue #4285F4
+  doc.rect(x + redW, barY, blueW + 0.15, barH + 0.5, 'F');
+  doc.setFillColor(52, 168, 83); // Green #34A853
+  doc.rect(x + redW + blueW, barY, greenW + 0.15, barH + 0.5, 'F');
+  doc.setFillColor(251, 188, 4); // Yellow #FBBC04
+  doc.rect(x + redW + blueW + greenW, barY, yellowW + 0.5, barH + 0.5, 'F');
 
-  // "Google Cloud" micro-header centered inside certificate thumbnail
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(5.5);
-  doc.setTextColor(completed ? 66 : 148, completed ? 133 : 163, completed ? 244 : 184);
-  doc.text('Google', certX + certW / 2 - 4.2, certY + 4.2, { align: 'center' });
-  doc.setTextColor(completed ? 95 : 148, completed ? 99 : 163, completed ? 104 : 184);
-  doc.text('Cloud', certX + certW / 2 + 4.5, certY + 4.2, { align: 'center' });
+  doc.restoreGraphicsState();
 
-  // Certificate Badge Title inside thumbnail
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(5.4);
-  doc.setTextColor(completed ? 32 : 148, completed ? 33 : 163, completed ? 36 : 184);
-  const thumbTitleLines = doc.splitTextToSize(badge.title, certW - 5).slice(0, 3);
-  doc.text(thumbTitleLines, certX + certW / 2, certY + 9.2, { align: 'center' });
+  // Subtle rounded border around the card
+  doc.setDrawColor(196, 203, 212);
+  doc.setLineWidth(0.35);
+  doc.roundedRect(x, y, w, h, radius, radius, 'S');
 
-  // Track Domain inside thumbnail
+  // 1. Top "Google Cloud" Brand Mark
+  drawGoogleCloudHeader(doc, centerX, y + 9.5);
+
+  // 2. Centered Badge Title (always set font BEFORE splitTextToSize)
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(4.4);
-  doc.setTextColor(completed ? 95 : 148, completed ? 99 : 163, completed ? 104 : 184);
-  doc.text(domain, certX + certW / 2, certY + 19.6, { align: 'center' });
-
-  // Skill Badge Level micro-caption
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(3.9);
-  doc.setTextColor(completed ? 120 : 160, completed ? 125 : 170, completed ? 132 : 180);
-  doc.text(levelLabel, certX + certW / 2, certY + 23.4, { align: 'center' });
-
-  // Bottom 4-Color Google Cloud Stripe Bar inside Certificate Thumbnail
-  const barY = certY + certH - 1.4;
-  const segW = certW / 4;
-  if (completed) {
-    doc.setFillColor(66, 133, 244); // Blue
-    doc.rect(certX, barY, segW, 1.4, 'F');
-    doc.setFillColor(234, 67, 53); // Red
-    doc.rect(certX + segW, barY, segW, 1.4, 'F');
-    doc.setFillColor(251, 188, 4); // Yellow
-    doc.rect(certX + segW * 2, barY, segW, 1.4, 'F');
-    doc.setFillColor(52, 168, 83); // Green
-    doc.rect(certX + segW * 3, barY, segW, 1.4, 'F');
-  } else {
-    doc.setFillColor(203, 213, 225);
-    doc.rect(certX, barY, certW, 1.4, 'F');
+  let titleFontSize = 11;
+  doc.setFontSize(titleFontSize);
+  let titleLines = doc.splitTextToSize(badge.title, w - 16);
+  if (titleLines.length > 2) {
+    titleFontSize = 9.6;
+    doc.setFontSize(titleFontSize);
+    titleLines = doc.splitTextToSize(badge.title, w - 14).slice(0, 3);
   }
+  doc.setTextColor(74, 78, 84); // #4A4E54
+  const lineH = titleFontSize * 0.43;
+  const titleStartY = titleLines.length <= 2 ? y + 19.5 : y + 17.5;
+  doc.text(titleLines, centerX, titleStartY, { align: 'center', lineHeightFactor: 1.2 });
 
-  // Below Thumbnail: Full Certificate Title, Issuer & Verification Status
-  const infoY = certY + certH + 4.5;
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8.2);
-  doc.setTextColor(completed ? 20 : 100, completed ? 24 : 116, completed ? 43 : 139);
-  const fullCertName = `${badge.title} Skill Badge`;
-  const cardTitleLines = doc.splitTextToSize(fullCertName, w - 8).slice(0, 2);
-  doc.text(cardTitleLines, x + 4, infoY);
-
+  // 3. Track Domain Label
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.2);
-  doc.setTextColor(71, 85, 105);
-  doc.text('Google Cloud  •  Credly Digital Certificate', x + 4, infoY + 8.5);
+  doc.setFontSize(7.8);
+  doc.setTextColor(95, 99, 104); // #5F6368
+  const domainY = Math.max(titleStartY + titleLines.length * lineH + 4.5, y + 34.5);
+  doc.text(domain, centerX, domainY, { align: 'center' });
 
-  // Bottom Status Row inside Card
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.2);
-  if (completed) {
-    doc.setTextColor(200, 155, 29); // #C89B1D Gold
-    doc.text('VERIFIED • REPORT & CREDLY (+50 pts)', x + 4, y + h - 3.2);
-  } else {
-    doc.setTextColor(148, 163, 184);
-    doc.text('NOT YET EARNED', x + 4, y + h - 3.2);
-  }
+  // 4. Centered Hairline Divider
+  const dividerY = domainY + 4.2;
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.3);
+  doc.line(centerX - 6.5, dividerY, centerX + 6.5, dividerY);
+
+  // 5. Skill Badge Level Caption
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(6.8);
+  doc.setTextColor(95, 99, 104);
+  doc.text(levelLabel, centerX, y + h - 6.8, { align: 'center' });
 }
 
 /**
@@ -211,36 +234,40 @@ export function downloadStudentProfilePdf({
   );
   y += 27;
 
-  // 2. Official Verification Note RIGHT ON PAGE 1 (Report + Credly Badges)
+  // 2. Official Verification Note RIGHT ON PAGE 1 (Set bold font BEFORE splitTextToSize!)
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.8);
+  const noticeLines = doc.splitTextToSize(OFFICIAL_REPORT_ATTRIBUTION, contentWidth - 12);
+  const noticeHeight = noticeLines.length * 4.2 + 5.5;
+
   doc.setFillColor(255, 250, 235);
   doc.setDrawColor(200, 155, 29);
   doc.setLineWidth(0.45);
-  const noticeLines = doc.splitTextToSize(OFFICIAL_REPORT_ATTRIBUTION, contentWidth - 10);
-  const noticeHeight = noticeLines.length * 4.2 + 5.5;
   doc.roundedRect(margin, y, contentWidth, noticeHeight, 2.2, 2.2, 'FD');
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.8);
   doc.setTextColor(140, 104, 11);
   doc.text(noticeLines, margin + 5, y + 5.2);
   y += noticeHeight + 4;
 
-  // 3. Student Identity Card
+  // 3. Student Identity Card (Set bold font BEFORE splitTextToSize!)
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(15);
+  const nameLines = doc.splitTextToSize(student.fullName, contentWidth - 52);
+  const cardExtraHeight = Math.max(0, nameLines.length - 1) * 5.5;
+  const identityCardH = 36 + cardExtraHeight;
+
   doc.setFillColor(255, 253, 247); // #FFFDF7
   doc.setDrawColor(253, 211, 91); // #FDD35B
   doc.setLineWidth(0.5);
-  doc.roundedRect(margin, y, contentWidth, 36, 3, 3, 'FD');
+  doc.roundedRect(margin, y, contentWidth, identityCardH, 3, 3, 'FD');
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(15);
   doc.setTextColor(200, 155, 29);
-  const nameLines = doc.splitTextToSize(student.fullName, contentWidth - 52);
   doc.text(nameLines, margin + 5, y + 8.5);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.6);
   doc.setTextColor(71, 85, 105);
-  const metaY = y + 8.5 + (nameLines.length - 1) * 5.5 + 5.5;
+  const metaY = y + 8.5 + cardExtraHeight + 5.5;
   doc.text(
     `Student ID: ${student.id}   |   Cohort Rank: #${student.rank}   |   Title: ${achievementTitle}`,
     margin + 5,
@@ -275,7 +302,7 @@ export function downloadStudentProfilePdf({
   doc.setTextColor(140, 104, 11);
   doc.text('VERIFIED', pageWidth - margin - 23.5, y + 28.4, { align: 'center' });
 
-  y += 41;
+  y += identityCardH + 5;
 
   // 4. Profile Credentials & Links Section
   doc.setFont('helvetica', 'bold');
@@ -295,32 +322,33 @@ export function downloadStudentProfilePdf({
     ['GEAR Digital Badges', student.gearBadges || 'Not applicable'],
   ];
 
-  doc.setFontSize(8);
   for (const [label, value] of profileRows) {
-    ensureSpace(8);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    const wrappedVal = doc.splitTextToSize(value, contentWidth - 56);
+    ensureSpace(Math.max(wrappedVal.length * 4, 5));
+
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(71, 85, 105);
     doc.text(`${label}:`, margin, y);
 
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(30, 41, 59);
-    const wrappedVal = doc.splitTextToSize(value, contentWidth - 55);
     doc.text(wrappedVal, margin + 55, y);
     y += Math.max(wrappedVal.length * 4, 4.8);
   }
   y += 4;
 
-  // 5. Verified Google Cloud Credly Skill Badge Certificates Grid (2-Column Certificates)
+  // 5. Verified Google Cloud Skill Badge Certificates Grid (Exact Credly Certificate Cards)
   const completedBadges = labs.filter(l => l.isCompleted);
   const pendingBadges = labs.filter(l => !l.isCompleted);
-  const orderedBadges = [...completedBadges, ...pendingBadges];
 
-  ensureSpace(58);
+  ensureSpace(64);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10.5);
   doc.setTextColor(20, 24, 43);
   doc.text(
-    `Google Cloud Skill Badge Certificates — Credly & Official Report (${completedBadges.length}/10 Earned)`,
+    `Verified Google Cloud Skill Badge Certificates (${completedBadges.length}/10 Earned)`,
     margin,
     y
   );
@@ -329,20 +357,52 @@ export function downloadStudentProfilePdf({
   doc.line(margin, y, pageWidth - margin, y);
   y += 4.5;
 
-  const colGap = 6;
-  const cardW = (contentWidth - colGap) / 2;
-  const cardH = 49;
+  const colGap = 8;
+  const cardW = (contentWidth - colGap) / 2; // 87mm
+  const cardH = 54; // Clean ~1.6:1 / 1.4:1 Google Cloud Skill Badge Card proportions
 
-  for (let i = 0; i < orderedBadges.length; i += 2) {
-    ensureSpace(cardH + 4);
-    const leftBadge = orderedBadges[i];
-    const rightBadge = orderedBadges[i + 1];
+  if (completedBadges.length === 0) {
+    doc.setFont('helvetica', 'italic');
+    doc.setFontSize(8.5);
+    doc.setTextColor(100, 116, 139);
+    doc.text('No skill badges earned yet.', margin, y + 4);
+    y += 10;
+  } else {
+    for (let i = 0; i < completedBadges.length; i += 2) {
+      ensureSpace(cardH + 5);
+      const leftBadge = completedBadges[i];
+      const rightBadge = completedBadges[i + 1];
 
-    drawCredlyCertificateCard(doc, margin, y, cardW, cardH, leftBadge);
-    if (rightBadge) {
-      drawCredlyCertificateCard(doc, margin + cardW + colGap, y, cardW, cardH, rightBadge);
+      drawGoogleCloudSkillBadgeCard(doc, margin, y, cardW, cardH, leftBadge);
+      if (rightBadge) {
+        drawGoogleCloudSkillBadgeCard(doc, margin + cardW + colGap, y, cardW, cardH, rightBadge);
+      }
+      y += cardH + 5;
     }
-    y += cardH + 4.5;
+  }
+
+  // Remaining Pending Modules (only shown if student has < 10 completed badges)
+  if (pendingBadges.length > 0) {
+    y += 2;
+    ensureSpace(16);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(71, 85, 105);
+    doc.text(`Remaining Curriculum Badges (${pendingBadges.length} Pending)`, margin, y);
+    y += 2.5;
+    doc.setDrawColor(226, 232, 240);
+    doc.line(margin, y, pageWidth - margin, y);
+    y += 4.5;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(100, 116, 139);
+    pendingBadges.forEach((b) => {
+      const lines = doc.splitTextToSize(`${b.courseNumber}. ${b.title} (${b.category}) — Pending`, contentWidth - 4);
+      ensureSpace(lines.length * 4 + 1.5);
+      doc.text(lines, margin + 2, y);
+      y += lines.length * 4 + 1.2;
+    });
   }
 
   const safeFileName = student.fullName
