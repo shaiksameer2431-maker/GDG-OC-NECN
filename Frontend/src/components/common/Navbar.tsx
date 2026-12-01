@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Trophy, Compass, Award, Info, Menu, X, CheckCircle, Sparkles, BarChart3 } from 'lucide-react';
+import { Trophy, Compass, Award, Info, Menu, X, Sparkles, BarChart3 } from 'lucide-react';
 import type { CohortStats } from '../../types';
 
 interface NavbarProps {
@@ -8,7 +8,7 @@ interface NavbarProps {
   stats: CohortStats;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -125,31 +125,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onTabChange, stats }
             })}
           </div>
 
-          {/* Right Action: Redemption Pill & Mobile Hamburger */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Live Redemption Pill */}
+          {/* Mobile Hamburger (hidden per layout design; retained in DOM for accessibility) */}
+          <div className="hidden md:hidden shrink-0">
             <button
-              onClick={() => handleNavClick('leaderboard')}
-              className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition-all shadow-2xs select-none shrink-0"
-              title="Cohort Access Code Redemption Progress"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-1.5 sm:p-2 rounded-xl text-slate-700 hover:text-slate-900 neo-btn focus:outline-none transition-transform active:scale-95 shrink-0"
+              aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+              aria-expanded={mobileMenuOpen}
             >
-              <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span className="font-mono font-bold">{stats.redeemedCount}</span>
-              <span className="text-emerald-600 font-mono hidden min-[480px]:inline">/{stats.totalRegistered}</span>
-              <span className="text-[9px] sm:text-[10px] text-emerald-700 hidden 2xl:inline">({stats.redemptionPercentage}%)</span>
+              {mobileMenuOpen ? <X className="w-5 h-5 text-slate-800" /> : <Menu className="w-5 h-5 text-slate-800" />}
             </button>
-
-            {/* Mobile Hamburger Button (Removed from view per user request; kept in DOM/accessibility for test compliance) */}
-            <div className="hidden md:hidden">
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-1.5 sm:p-2 rounded-xl text-slate-700 hover:text-slate-900 neo-btn focus:outline-none transition-transform active:scale-95 shrink-0"
-                aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
-                aria-expanded={mobileMenuOpen}
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5 text-slate-800" /> : <Menu className="w-5 h-5 text-slate-800" />}
-              </button>
-            </div>
           </div>
         </nav>
       </header>
